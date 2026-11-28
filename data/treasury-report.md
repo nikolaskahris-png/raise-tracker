@@ -1,14 +1,14 @@
-# Treasury report — 2026-11-28T14:30:38.888Z
+# Treasury report — 2026-11-28T23:16:51.252Z
 
-Read raises.json sha256: 0d0d45abaeb530e0489e99883950822825eea081b8c3022862c32470d41d2bc9, from the scan at slot 474981564
+Read raises.json sha256: 73f4cb517df5318f0239855bc7be362af00979fc728c035520200653c49d34eb, from the scan at slot 475129315
 
-Treasuries: 32 of 34. RPC calls: 6411.
+Treasuries: 32 of 34. RPC calls: 6762.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 189 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 8710013
+- team_budget: 8725013
 - market_approved (linked proposal Passed): 12275500
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -46,7 +46,7 @@ Futarchy proposals indexed: 189 (decode errors: 0)
 - LASO: drew 286666 over 5 period(s) of 50000/month at launch (allowed 250000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
 - CRED: drew 1000000 over 5 period(s) of 250000/month at launch (allowed 1250000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
 - CARS: drew 140000 over 5 period(s) of 40000/month at launch (allowed 200000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
-- ORDR: drew 60000 over 4 period(s) of 15000/month at launch (allowed 60000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
+- ORDR: drew 75000 over 5 period(s) of 15000/month at launch (allowed 75000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
 - BASKET: drew 4000 over 4 period(s) of 1000/month at launch (allowed 4000); limit now 1000.00 Month; changed: no; largest 30-day draw 2000
 - KIMIA: drew 38400 over 4 period(s) of 9600/month at launch (allowed 38400); limit now 9600.00 Month; changed: no; largest 30-day draw 19200
 - LFOWN: drew 118 over 3 period(s) of 1/month at launch (allowed 3); limit now 58.71 Month; changed: yes (by 2026-10-08T14:01:27.000Z|2q2oB5bgfnoKn3iVefcah6scSdCwEfDdD5rEZQGVdPXM81uBnDD45z78dWkMFUZXu3oHNoBi3hSfudYJ4qqBmmDe|proposal|set|58.710000|Month); largest 30-day draw 59
@@ -67,7 +67,7 @@ Futarchy proposals indexed: 189 (decode errors: 0)
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 340
+- squads:SpendingLimitUse: 341
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
