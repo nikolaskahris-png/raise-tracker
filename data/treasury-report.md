@@ -1,15 +1,15 @@
-# Treasury report — 2026-11-29T14:32:52.367Z
+# Treasury report — 2026-11-29T23:40:38.605Z
 
-Read raises.json sha256: a9d531c7cdd9a3a0f268ced5a1af6c6ec405652da1468cbddac509fc89ec0d24, from the scan at slot 475387179
+Read raises.json sha256: 8edbcf42a33554b41b18cda87a1f97a971214bec91ad5730a078054b3064bbbc, from the scan at slot 475540735
 
-Treasuries: 32 of 34. RPC calls: 6414.
+Treasuries: 32 of 34. RPC calls: 6425.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 189 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 8825013
-- market_approved (linked proposal Passed): 12275500
+- team_budget: 8993346
+- market_approved (linked proposal Passed): 12275501
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
 - admin_vote_no_finalize (admin key; a Passed proposal whose FinalizeProposal was not found): 0
@@ -35,15 +35,15 @@ Futarchy proposals indexed: 189 (decode errors: 0)
 - LOYAL: drew 656035 over 14 period(s) of 60000/month at launch (allowed 840000); limit now 60000.00 Month; changed: no; largest 30-day draw 120000
 - ZKFG: drew 400000 over 14 period(s) of 50000/month at launch (allowed 700000); limit now ? ; changed: unknown (by 2026-02-24T20:00:54.000Z|3fBHz3BFjs1Mp3SKPq846XH4wiFr3SC14K7k8FKn3UK1RnwJyQs6K8vEDhSx7yz7vfU8726ARcVxYJ4qy1jYDJoj|admin|set|50000.000000|Month 2026-06-23T00:46:09.000Z|3f9gjjy5DhRPZvhSd35932BTBeKrqtKgdcBsQyzx9wEH3Q3B1LxCF9EjfwKTSTHHkWUmfpKejo1dkCBaGBcvvh52|admin|removed||); largest 30-day draw 100000
 - PAYS: drew 279500 over 14 period(s) of 33500/month at launch (allowed 469000); limit now ? ; changed: unknown (by 2026-06-21T23:44:42.000Z|wwYEQmcqQWmvCszMZABUDYmHdZULo7g5vJuzAC4o6TYcCCoARMpfwH85Xuh4JKJ77WN3FuNT4nDtkhzWWTcx8FQ|admin|removed|| 2026-07-29T22:23:26.000Z|5zmDF9Yp1UPstbgYk7ZrDqWW2F7kBQ9n6qLz8WC2UjHzphCcLPP9ooc3f4MeovsgE4SwjwVxt28mx5s8Qz4SaamS|admin|set|11500.000000|Month 2026-09-01T22:32:29.000Z|65mghNNUj74uP886PHiazrELTv3pmMLiprBe4X8oCwWFFxQ4236PXHkEHQzjkSbvSjqiUHhhbXEdvBAauGkeT8EM|admin|removed||); largest 30-day draw 67000
-- SOLO: drew 1200000 over 13 period(s) of 100000/month at launch (allowed 1300000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
+- SOLO: drew 1300000 over 13 period(s) of 100000/month at launch (allowed 1300000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
 - RNGR: drew 500000 over 11 period(s) of 250000/month at launch (allowed 2750000); limit now 250000.00 Month; changed: no; largest 30-day draw 250000
-- FUTARDIO: drew 400 over 9 period(s) of 2500/month at launch (allowed 22500); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
+- FUTARDIO: drew 400 over 10 period(s) of 2500/month at launch (allowed 25000); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
 - SUPER: drew 39998 over 9 period(s) of 5000/month at launch (allowed 45000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - P2P: drew 1400000 over 9 period(s) of 175000/month at launch (allowed 1575000); limit now 175000.00 Month; changed: no; largest 30-day draw 350000
 - RAWR: drew 56000 over 7 period(s) of 8000/month at launch (allowed 56000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
 - GSIM: drew 27600 over 6 period(s) of 4600/month at launch (allowed 27600); limit now 4600.00 Month; changed: no; largest 30-day draw 9200
 - ARL: drew 8000 over 6 period(s) of 1650/month at launch (allowed 9900); limit now 1650.00 Month; changed: no; largest 30-day draw 3300
-- LASO: drew 286666 over 5 period(s) of 50000/month at launch (allowed 250000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
+- LASO: drew 354999 over 5 period(s) of 50000/month at launch (allowed 250000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
 - CRED: drew 1000000 over 5 period(s) of 250000/month at launch (allowed 1250000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
 - CARS: drew 140000 over 5 period(s) of 40000/month at launch (allowed 200000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - ORDR: drew 75000 over 5 period(s) of 15000/month at launch (allowed 75000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
@@ -67,11 +67,11 @@ Futarchy proposals indexed: 189 (decode errors: 0)
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 343
+- squads:SpendingLimitUse: 345
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
-- squads:VaultTransactionExecute: 68
+- squads:VaultTransactionExecute: 69
 - spl_token:GetAccountDataSize: 62
 - spl_token:InitializeImmutableOwner: 62
 - jupiter:Route: 58
@@ -94,15 +94,16 @@ Futarchy proposals indexed: 189 (decode errors: 0)
 - LBUZKhRx:Swap: 12
 - whirLbMi:SwapV2: 10
 - DCA265Vj:OpenDcaV2: 9
+- LBUZKhRx:PlaceLimitOrder: 9
 - futarchy:WithdrawLiquidity: 8
 - launchpad_v06:CompleteLaunch: 6
 - pbPPQH7j:InitializePerformancePackage: 6
 - spl_token:SetAuthority: 6
 - SMRTzfY6:ExecuteTransactionSyncV2: 6
 - spl_token:CloseAccount: 5
+- futarchy:SpotSwap: 5
 - CAMMCzo5:Swap: 5
 - cpamdpZC:RemoveAllLiquidity: 4
-- futarchy:SpotSwap: 4
 - futarchy:UpdateDao: 3
 - squads:ProposalApprove: 3
 - 9W959DqE:Swap: 3

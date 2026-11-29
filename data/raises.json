@@ -1,6 +1,6 @@
 {
- "scanned_at": "2026-11-29T14:11:42.515Z",
- "scanned_slot": 475387179,
+ "scanned_at": "2026-11-29T23:19:26.908Z",
+ "scanned_slot": 475540735,
  "programs": {
   "v08": "moonDJUoHteKkGATejA5bdJVwJ6V6Dg74gyqyJTx73n",
   "v07": "moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM",
@@ -10,7 +10,7 @@
  },
  "counts": {
   "v08": 0,
-  "v07": 179,
+  "v07": 180,
   "v06": 41,
   "v05": 7,
   "v041": 6
@@ -207,6 +207,38 @@
    "metadata_symbol": "RNGR",
    "token_decimals": 6,
    "performance_package_tokens": "7600000"
+  },
+  {
+   "version": "v07",
+   "launch": "AskLVmFEkkUKyHMYL5rpDxCbUaQWXZxWZVPzEtNbXpLu",
+   "decoded": "yes",
+   "base_mint": "p8DESJB1Ek34K6FzxiZdzYPfFehJCcx2naUsGivmeta",
+   "state": "Initialized",
+   "launch_authority": "LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt",
+   "track": "permissionless",
+   "started_utc": "",
+   "closed_utc": "",
+   "completed_utc": "",
+   "duration_days": 7,
+   "minimum_raise_usd": "150000",
+   "committed_usd": "0",
+   "raised_usd": "",
+   "oversubscription": "",
+   "monthly_budget_usd": "25000",
+   "budget_wallets": 1,
+   "budget_wallet_list": "3E9TFenCoasNYjcoB5dMJEKsEERwzniECXjGNTWkVG5C",
+   "performance_package_raw": "12900000000000",
+   "insider_lock_months": 18,
+   "dao": "",
+   "dao_vault": "",
+   "team_address": "3E9TFenCoasNYjcoB5dMJEKsEERwzniECXjGNTWkVG5C",
+   "bytes": 785,
+   "checks": "OK",
+   "metadata_account": "BQkvXkyEtSq9rfns8eFVJ1JY8cmsYBnh6DyM6XqLWKvN",
+   "metadata_name": "Bhumi",
+   "metadata_symbol": "BHUMI",
+   "token_decimals": 6,
+   "performance_package_tokens": "12900000"
   },
   {
    "version": "v07",
