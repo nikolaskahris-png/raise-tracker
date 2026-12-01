@@ -1,6 +1,6 @@
 {
- "scanned_at": "2026-11-30T16:51:26.883Z",
- "scanned_slot": 475835639,
+ "scanned_at": "2026-12-01T00:19:37.619Z",
+ "scanned_slot": 475961253,
  "programs": {
   "v08": "moonDJUoHteKkGATejA5bdJVwJ6V6Dg74gyqyJTx73n",
   "v07": "moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM",
@@ -7147,7 +7147,7 @@
    "completed_utc": "",
    "duration_days": 4,
    "minimum_raise_usd": "150000",
-   "committed_usd": "920",
+   "committed_usd": "4624",
    "raised_usd": "",
    "oversubscription": "",
    "monthly_budget_usd": "15000",
