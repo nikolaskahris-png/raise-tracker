@@ -1,8 +1,8 @@
-# Scan report — 2026-12-01T00:19:37.620Z
+# Scan report — 2026-12-01T07:53:42.044Z
 
-Slot at the start of the scan: 475961253
+Slot at the start of the scan: 476088537
 
-raises.json sha256: 07a5f26458a2a6aa21cc7de582b1462614b702bd859ffe6186268147592ae193
+raises.json sha256: 04d149e9e9a624f0aa447b3a69ebe6a5a5ae73251828de42a8976773e6dbd02a
 raises.csv sha256: ef86cc2cf54f2b089a26f1cae1d7fd4b8ac4a9794a75dfa36010fd15871da091
 
 ## Launch accounts per program
