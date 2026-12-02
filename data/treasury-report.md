@@ -1,11 +1,11 @@
-# Treasury report — 2026-12-01T08:14:41.419Z
+# Treasury report — 2026-12-02T00:10:06.157Z
 
-Read raises.json sha256: 04d149e9e9a624f0aa447b3a69ebe6a5a5ae73251828de42a8976773e6dbd02a, from the scan at slot 476088537
+Read raises.json sha256: 909e370ca70b7fccabff7178bc3f7f648d1dbdac350bd321a5632e7099cdea19, from the scan at slot 476355783
 
-Treasuries: 32 of 34. RPC calls: 6583.
+Treasuries: 32 of 34. RPC calls: 6396.
 Reconciled (history sums exactly to today's balance): 32/32
 
-Futarchy proposals indexed: 189 (decode errors: 0)
+Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
 - team_budget: 9338446
@@ -43,7 +43,7 @@ Futarchy proposals indexed: 189 (decode errors: 0)
 - RAWR: drew 56000 over 7 period(s) of 8000/month at launch (allowed 56000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
 - GSIM: drew 27600 over 6 period(s) of 4600/month at launch (allowed 27600); limit now 4600.00 Month; changed: no; largest 30-day draw 9200
 - ARL: drew 8000 over 6 period(s) of 1650/month at launch (allowed 9900); limit now 1650.00 Month; changed: no; largest 30-day draw 3300
-- LASO: drew 354999 over 5 period(s) of 50000/month at launch (allowed 250000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
+- LASO: drew 354999 over 6 period(s) of 50000/month at launch (allowed 300000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
 - CRED: drew 1000000 over 5 period(s) of 250000/month at launch (allowed 1250000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
 - CARS: drew 180000 over 5 period(s) of 40000/month at launch (allowed 200000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - ORDR: drew 75000 over 5 period(s) of 15000/month at launch (allowed 75000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
