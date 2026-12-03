@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-02T18:31:09.540Z
+# Treasury report — 2026-12-03T05:17:41.696Z
 
-Read raises.json sha256: 0fb224f724a61b37a85b4c7e64096c1e39d671d4b391a060d344678ca688cb97, from the scan at slot 476664087
+Read raises.json sha256: 06256a88304cc0bc1ec84749e7c50efe4af2988be78acd1ce4f6610203432efc, from the scan at slot 476844673
 
-Treasuries: 32 of 34. RPC calls: 6777.
+Treasuries: 32 of 34. RPC calls: 6770.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 191 (decode errors: 0)
@@ -16,7 +16,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - admin_no_vote_found (admin key; no passed proposal on this DAO in the 60 days before): 0
 - admin_against_market (admin key, linked proposal not Passed): 0
 - liquidation: 0
-- other_out: 2976
+- other_out: 5644
 
 ## Every movement approved through an admin key
 - 2026-05-04T20:27:15.000Z UMBRA -250000.000000 USDC to 5AeN744ZH5qeeszMqQREMRCYeTwA2yKYJFv2VWe2u4LS — class admin_after_vote, proposal #4 2a5qE2E8pSv2EqHAfDvAuKHqMpMubBVjGPZr7bChiZKy finalized 2026-05-04T20:17:01.000Z (4HNQP2nQ2wh3rD2R1Aws8d9HLCHjVxJVpHNypQFp5u6E7BegSXTR2zGJkMfPWG6jMNhVVDab9FPzsAKwz9t7jP8F) — admin_approved by CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2 proposal=E8DedCK1CArsruzbJkjc8CdPaDW2oK1AW5K2XRbAhoxw
@@ -65,13 +65,14 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Unclassified outflows
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
+- 2026-12-03T04:59:01.000Z DFD -2668.000000 USDC to B5fbNcvPTCZijLLc4UbCCfGYWXNbTownUa5RkDh4LSb — market_approved proposal=8LjtEVLZJyFYugu3dJDr1PogrCGud1c3sqMedb5VZiMQ
 
 ## Instruction names seen on treasury movements (for review)
 - squads:SpendingLimitUse: 350
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
-- squads:VaultTransactionExecute: 70
+- squads:VaultTransactionExecute: 71
 - spl_token:GetAccountDataSize: 62
 - spl_token:InitializeImmutableOwner: 62
 - jupiter:Route: 58
