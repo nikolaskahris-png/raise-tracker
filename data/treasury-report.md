@@ -1,22 +1,22 @@
-# Treasury report — 2026-12-03T05:17:41.696Z
+# Treasury report — 2026-12-03T14:09:28.478Z
 
-Read raises.json sha256: 06256a88304cc0bc1ec84749e7c50efe4af2988be78acd1ce4f6610203432efc, from the scan at slot 476844673
+Read raises.json sha256: 5e474dea8a3a8fcb2d18da0d398ed033d691303c917bc3196c609d2271e14df6, from the scan at slot 476993215
 
-Treasuries: 32 of 34. RPC calls: 6770.
+Treasuries: 32 of 34. RPC calls: 6788.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
 - team_budget: 9338446
-- market_approved (linked proposal Passed): 12279500
+- market_approved (linked proposal Passed): 12282168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
 - admin_vote_no_finalize (admin key; a Passed proposal whose FinalizeProposal was not found): 0
 - admin_no_vote_found (admin key; no passed proposal on this DAO in the 60 days before): 0
 - admin_against_market (admin key, linked proposal not Passed): 0
 - liquidation: 0
-- other_out: 5644
+- other_out: 2976
 
 ## Every movement approved through an admin key
 - 2026-05-04T20:27:15.000Z UMBRA -250000.000000 USDC to 5AeN744ZH5qeeszMqQREMRCYeTwA2yKYJFv2VWe2u4LS — class admin_after_vote, proposal #4 2a5qE2E8pSv2EqHAfDvAuKHqMpMubBVjGPZr7bChiZKy finalized 2026-05-04T20:17:01.000Z (4HNQP2nQ2wh3rD2R1Aws8d9HLCHjVxJVpHNypQFp5u6E7BegSXTR2zGJkMfPWG6jMNhVVDab9FPzsAKwz9t7jP8F) — admin_approved by CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2 proposal=E8DedCK1CArsruzbJkjc8CdPaDW2oK1AW5K2XRbAhoxw
@@ -65,7 +65,6 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Unclassified outflows
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
-- 2026-12-03T04:59:01.000Z DFD -2668.000000 USDC to B5fbNcvPTCZijLLc4UbCCfGYWXNbTownUa5RkDh4LSb — market_approved proposal=8LjtEVLZJyFYugu3dJDr1PogrCGud1c3sqMedb5VZiMQ
 
 ## Instruction names seen on treasury movements (for review)
 - squads:SpendingLimitUse: 350
@@ -121,6 +120,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - Eo7WjKq6:Swap: 2
 - 24Uqj9JC:Deposit: 2
 - 24Uqj9JC:Withdraw: 2
+- GV1FMGHR:Swap: 2
 - cpamdpZC:ClosePosition: 1
 - TokenzQd:Burn: 1
 - futarchy:AdminApproveExecuteMultisigProposal: 1
