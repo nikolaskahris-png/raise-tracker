@@ -1,34 +1,35 @@
-# Scan report — 2026-12-05T14:17:53.136Z
+# Scan report — 2026-12-05T23:26:44.465Z
 
-Slot at the start of the scan: 477807753
+Slot at the start of the scan: 477961867
 
-raises.json sha256: 6b77f65251cfbf2b566fb5ea327e20621ccf9f1f3a3950e72e292b07275d7290
-raises.csv sha256: 564c74ada313286c26acd51e1bba6188ff067f872fdb82b8ecce85e557cdea5e
+raises.json sha256: 0c38e1208592e40be13e55cec675353c297f555b8aa33f1267d97c24c1d8e0f7
+raises.csv sha256: bf13fb3f7ac4ba9a8aa1c678116ff94cdd65aa6f925d80e61f7e1c14e9d0590c
 
 ## Launch accounts per program
 - v08 (moonDJUoHteKkGATejA5bdJVwJ6V6Dg74gyqyJTx73n): 0
-- v07 (moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM): 182
+- v07 (moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM): 183
 - v06 (MooNyh4CBUYEKyXVnjGYQ8mEiJDpGvJMdvrZx1iGeHV): 41
 - v05 (mooNhciQJi1LqHDmse2JPic2NqG2PXCanbE3ZYzP3qA): 7 — not decoded (older layout)
 - v041 (AfJJJ5UqxhBKoE3grkKAZZsoXDE9kncbMKvqSHGsCNrE): 6 — not decoded (older layout)
 
 ## By track
-- curated: 24 raises, 14 complete, 3 refunding, 7 other, success 82.4% of finished
+- curated: 25 raises, 14 complete, 3 refunding, 8 other, success 82.4% of finished
 - permissionless: 132 raises, 20 complete, 107 refunding, 5 other, success 15.7% of finished
 - test: 67 raises, 40 complete, 11 refunding, 16 other, success 78.4% of finished
 
 ## Decoded raises by state
-- Initialized: 12
+- Initialized: 13
 - Live: 11
 - Closed: 5
 - Complete: 74
 - Refunding: 121
 
-## Rows failing a check: 182
+## Rows failing a check: 183
 - LjbLC9UMGYrtDzjY8UnfwW7hu9Gkdbkt577jqbePeW9 GITSW: trailing_bytes
 - 3JQhDFCgi7a2JtzhRZnUe1UBWjq1hMSt8v8ciafCiCWC KOTU: trailing_bytes
 - 3v2y6wZA46qwkiuYR9nn7fucHxC5qjW4BNBH5qdmzLSx TEST: trailing_bytes
 - 6xDCFgvytMs2kxNcM4hhGwbUKbzrTrxEh9F2hKeY17o5 TEST: trailing_bytes
+- 7JabTTUUvzX21QTSyNF68WgcT6xnDftFPbsDnwi34Dzo GARDEN: trailing_bytes
 - 7hun6BXRSxSciuUZcEPtnK6HVuK9GfNNgr8s6HCRGmBG RNGR: trailing_bytes
 - 9K5dMoY2tXWzjqLxHJxKhYvgfhxUZx4yfg2MP1dcrUQC GARDEN: trailing_bytes
 - AXAG2hTfdb7kPjuVbdwNLZhKjgh3geiyX2Qw1xuUQ5fZ PEPPER: trailing_bytes
