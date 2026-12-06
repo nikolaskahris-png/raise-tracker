@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-06T14:43:30.805Z
+# Treasury report — 2026-12-06T19:13:15.001Z
 
-Read raises.json sha256: ec52a30f337a40aacc6bdad80a54daf681651c52a0c0943d7ac4639d33640c9c, from the scan at slot 478213572
+Read raises.json sha256: ae6e7608bb81d5e2f7656362129045296598c2f29b177d20e980f90c3bd2e810, from the scan at slot 478289348
 
-Treasuries: 32 of 34. RPC calls: 6630.
+Treasuries: 32 of 34. RPC calls: 6809.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 191 (decode errors: 0)
@@ -36,7 +36,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - ZKFG: drew 400000 over 14 period(s) of 50000/month at launch (allowed 700000); limit now ? ; changed: unknown (by 2026-02-24T20:00:54.000Z|3fBHz3BFjs1Mp3SKPq846XH4wiFr3SC14K7k8FKn3UK1RnwJyQs6K8vEDhSx7yz7vfU8726ARcVxYJ4qy1jYDJoj|admin|set|50000.000000|Month 2026-06-23T00:46:09.000Z|3f9gjjy5DhRPZvhSd35932BTBeKrqtKgdcBsQyzx9wEH3Q3B1LxCF9EjfwKTSTHHkWUmfpKejo1dkCBaGBcvvh52|admin|removed||); largest 30-day draw 100000
 - PAYS: drew 279500 over 14 period(s) of 33500/month at launch (allowed 469000); limit now ? ; changed: unknown (by 2026-06-21T23:44:42.000Z|wwYEQmcqQWmvCszMZABUDYmHdZULo7g5vJuzAC4o6TYcCCoARMpfwH85Xuh4JKJ77WN3FuNT4nDtkhzWWTcx8FQ|admin|removed|| 2026-07-29T22:23:26.000Z|5zmDF9Yp1UPstbgYk7ZrDqWW2F7kBQ9n6qLz8WC2UjHzphCcLPP9ooc3f4MeovsgE4SwjwVxt28mx5s8Qz4SaamS|admin|set|11500.000000|Month 2026-09-01T22:32:29.000Z|65mghNNUj74uP886PHiazrELTv3pmMLiprBe4X8oCwWFFxQ4236PXHkEHQzjkSbvSjqiUHhhbXEdvBAauGkeT8EM|admin|removed||); largest 30-day draw 67000
 - SOLO: drew 1300000 over 13 period(s) of 100000/month at launch (allowed 1300000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
-- RNGR: drew 500000 over 11 period(s) of 250000/month at launch (allowed 2750000); limit now 250000.00 Month; changed: no; largest 30-day draw 250000
+- RNGR: drew 500000 over 12 period(s) of 250000/month at launch (allowed 3000000); limit now 250000.00 Month; changed: no; largest 30-day draw 250000
 - FUTARDIO: drew 450 over 10 period(s) of 2500/month at launch (allowed 25000); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
 - SUPER: drew 39998 over 10 period(s) of 5000/month at launch (allowed 50000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - P2P: drew 1575000 over 9 period(s) of 175000/month at launch (allowed 1575000); limit now 175000.00 Month; changed: no; largest 30-day draw 350000
