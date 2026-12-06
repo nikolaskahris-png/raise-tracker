@@ -38,6 +38,8 @@ export const PROGRAMS = {
 };
 export const DECODABLE = new Set(['v06', 'v07', 'v08']);
 const STATES = ['Initialized', 'Live', 'Closed', 'Complete', 'Refunding'];
+// Launch::MIGRATED_SIZE in programs/v07_launchpad/src/state/launch.rs (MetaDAO's resize script checks for 793 bytes).
+const V07_MIGRATED_SIZE = 793;
 
 export function decodeLaunch(data, v) {
   const dv = new DataView(data.buffer, data.byteOffset, data.byteLength); let o = 8;
@@ -70,6 +72,10 @@ export function decodeLaunch(data, v) {
     d.unix_timestamp_completed = opt(i64);
     if (v === 'v07') d.is_performance_package_initialized = bool(); else d.is_finalized = bool();
     d.accumulator_activation_delay_seconds = u32(); d.has_bid_wall = bool();
+    // Added on 4 Dec 2026 (metaDAOproject/programs#509): tokens put one-sided into the Meteora pool at completion.
+    // MetaDAO's resize_launch grew every v0.7 account from 785 to 793 bytes on 5 Dec 2026 and wrote the default
+    // (900,000 tokens) into old launches. A snapshot taken before that has no such field, so it reads as null.
+    if (v === 'v07') d.damm_v2_liquidity_token_amount = data.length >= V07_MIGRATED_SIZE ? u64() : null;
     if (v === 'v08') d.mint_governor = pk();
   }
   d._bytes_used = o; d._bytes_total = data.length; d._trailing_nonzero = data.slice(o).some(x => x !== 0);

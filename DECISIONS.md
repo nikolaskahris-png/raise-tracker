@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-12-06: v0.7 Launch has a new last field; the layout pin moves to 62ce615
+
+MetaDAO added `damm_v2_liquidity_token_amount` (u64, tokens put one-sided into the Meteora pool at completion) to the v0.7 `Launch` in metaDAOproject/programs#509 (commit 26a70f9, 4 Dec 2026) and resized every v0.7 account from 785 to 793 bytes on 5 Dec. Our decoder stopped 8 bytes short, so all v0.7 rows failed `trailing_bytes`; the publication gate held the site at its last good version from 5 Dec 04:35 UTC until this fix. The gate worked as intended.
+
+- The decoder reads the field; snapshots older than the resize (785 bytes) read it as null, not 0.
+- `scripts/layouts/launch.json` now pins 62ce615 (newest commit, 5 Dec). Only v0.7's file changed since 74aec75: one new field, and every v0.7 line moved down by 2. v0.6 and v0.8 are unchanged.
+- Checked against the stored raw accounts of 1, 4, 5 and 6 Dec: 0 rows fail a check. On 6 Dec, 181 launches hold the default 900,000 tokens and 2 hold 3,000,000.
+- `MD_COMMIT` (the futarchy admin-path claims) stays at 74aec75: those claims were checked at that commit.
+
 ## 2026-11-17: shipped work from the GitHub API, as counts
 
 | Source | Used for | Allowed? | Basis |
