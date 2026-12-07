@@ -1,6 +1,6 @@
 {
- "scanned_at": "2026-12-06T18:51:54.612Z",
- "scanned_slot": 478289348,
+ "scanned_at": "2026-12-07T04:11:25.174Z",
+ "scanned_slot": 478446717,
  "programs": {
   "v08": "moonDJUoHteKkGATejA5bdJVwJ6V6Dg74gyqyJTx73n",
   "v07": "moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM",
@@ -7171,11 +7171,11 @@
    "launch": "AskLVmFEkkUKyHMYL5rpDxCbUaQWXZxWZVPzEtNbXpLu",
    "decoded": "yes",
    "base_mint": "p8DESJB1Ek34K6FzxiZdzYPfFehJCcx2naUsGivmeta",
-   "state": "Live",
+   "state": "Refunding",
    "launch_authority": "LRrTQLqFzAPxjschuAKQAqH1XHBuBgHqwhybENStARt",
    "track": "permissionless",
    "started_utc": "2026-11-30T00:00:21.000Z",
-   "closed_utc": "",
+   "closed_utc": "2026-12-07T00:00:56.000Z",
    "completed_utc": "",
    "duration_days": 7,
    "minimum_raise_usd": "150000",
