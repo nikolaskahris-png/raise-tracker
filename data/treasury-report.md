@@ -1,14 +1,14 @@
-# Treasury report — 2026-12-07T04:32:47.065Z
+# Treasury report — 2026-12-07T17:17:27.218Z
 
-Read raises.json sha256: 95cfef6e9c1740972583023b651d6f5c7cce4392b024633d9a803dd06ead4da1, from the scan at slot 478446717
+Read raises.json sha256: feb353cad37bf91250a90007c6e46e3081ea83689157c6476f58d85c45ae8433, from the scan at slot 478662215
 
-Treasuries: 32 of 34. RPC calls: 6642.
+Treasuries: 32 of 34. RPC calls: 6465.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 9358696
+- team_budget: 9363696
 - market_approved (linked proposal Passed): 12282168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -49,7 +49,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - ORDR: drew 75000 over 5 period(s) of 15000/month at launch (allowed 75000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
 - BASKET: drew 5000 over 5 period(s) of 1000/month at launch (allowed 5000); limit now 1000.00 Month; changed: no; largest 30-day draw 2000
 - KIMIA: drew 48000 over 5 period(s) of 9600/month at launch (allowed 48000); limit now 9600.00 Month; changed: no; largest 30-day draw 19200
-- LFOWN: drew 118 over 3 period(s) of 1/month at launch (allowed 3); limit now 58.71 Month; changed: yes (by 2026-10-08T14:01:27.000Z|2q2oB5bgfnoKn3iVefcah6scSdCwEfDdD5rEZQGVdPXM81uBnDD45z78dWkMFUZXu3oHNoBi3hSfudYJ4qqBmmDe|proposal|set|58.710000|Month); largest 30-day draw 59
+- LFOWN: drew 118 over 4 period(s) of 1/month at launch (allowed 4); limit now 58.71 Month; changed: yes (by 2026-10-08T14:01:27.000Z|2q2oB5bgfnoKn3iVefcah6scSdCwEfDdD5rEZQGVdPXM81uBnDD45z78dWkMFUZXu3oHNoBi3hSfudYJ4qqBmmDe|proposal|set|58.710000|Month); largest 30-day draw 59
 - NECTAR: drew 30000 over 3 period(s) of 10000/month at launch (allowed 30000); limit now 10000.00 Month; changed: no; largest 30-day draw 20000
 - PREDICT: drew 0 over 3 period(s) of 1/month at launch (allowed 3); limit now 1.00 Month; changed: no; largest 30-day draw 0
 - GANG: drew 83332 over 2 period(s) of 41666/month at launch (allowed 83332); limit now 41666.00 Month; changed: no; largest 30-day draw 83332
@@ -57,7 +57,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - ORENDAL: drew 6000 over 2 period(s) of 3000/month at launch (allowed 6000); limit now 3000.00 Month; changed: no; largest 30-day draw 3000
 - DRAWUP: drew 4000 over 2 period(s) of 2000/month at launch (allowed 4000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
 - POKER: drew 50000 over 2 period(s) of 25000/month at launch (allowed 50000); limit now 25000.00 Month; changed: no; largest 30-day draw 50000
-- COPE: drew 5000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
+- COPE: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - SAT: drew 16000 over 1 period(s) of 16000/month at launch (allowed 16000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - MORI: drew 0 over 1 period(s) of 40000/month at launch (allowed 40000); limit now 40000.00 Month; changed: no; largest 30-day draw 0
@@ -67,7 +67,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 355
+- squads:SpendingLimitUse: 356
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
@@ -90,7 +90,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - launchpad_v07:CompleteLaunch: 26
 - SMRTzfY6:LogEvent: 22
 - whirLbMi:Swap: 17
-- GV1FMGHR:Swap: 14
+- GV1FMGHR:Swap: 16
 - cpamdpZC:ClaimPositionFee: 13
 - LBUZKhRx:Swap: 12
 - whirLbMi:SwapV2: 10
