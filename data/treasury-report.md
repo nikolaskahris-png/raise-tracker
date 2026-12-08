@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-08T01:06:21.297Z
+# Treasury report — 2026-12-08T08:29:45.231Z
 
-Read raises.json sha256: 27e95d706eb930f998880388cd90fc1e40d2b1fef528fbf98aaac70f0ef709a7, from the scan at slot 478794066
+Read raises.json sha256: 697a0c8e22e0ffe8001d1dc25ec6b64fe990e05f6fd480330a9793330499bf7f, from the scan at slot 478918649
 
-Treasuries: 32 of 34. RPC calls: 6869.
+Treasuries: 32 of 34. RPC calls: 6468.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 191 (decode errors: 0)
@@ -88,8 +88,8 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - TokenzQd:InitializeAccount3: 31
 - TokenzQd:MintTo: 31
 - launchpad_v07:CompleteLaunch: 26
+- GV1FMGHR:Swap: 24
 - SMRTzfY6:LogEvent: 22
-- GV1FMGHR:Swap: 22
 - whirLbMi:Swap: 17
 - cpamdpZC:ClaimPositionFee: 13
 - LBUZKhRx:Swap: 12
