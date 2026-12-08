@@ -1,0 +1,427 @@
+{
+  "_rules": "Names and titles exactly as each team wrote them in Section 02 'Known Project Team' of its own Blockworks Token Transparency filing, read by hand. Prior experience is not copied: follow the filing link. Pseudonyms as published. 'status': named (people listed) | none_named (filing read, no people) | no_filing_found (no issuer-filed disclosure found; nothing guessed). See DECISIONS.md 2026-12-07.",
+  "teams": {
+    "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": {
+      "company": "Avici",
+      "ticker": "AVICI",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/avici-money/disclosures",
+      "filing_version": "B1 v1.4, current as of 23 Sep 2026",
+      "people": [
+        {
+          "name": "Sitaram Kakarlamudi",
+          "title": "Co-founder & CEO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Abhishek Tiwari",
+          "title": "Co-founder & COO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Varun Lohade",
+          "title": "Co-founder & founding engineer",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Sitaram Kakarlamudi",
+          "title": "Initial Member and Princeps",
+          "table": "DAO / Onchain Governance"
+        }
+      ],
+      "note": null,
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta": {
+      "company": "Solomon",
+      "ticker": "SOLO",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/solomon-labs/disclosures",
+      "filing_version": "B1 v1.3, current as of 21 Jul 2026",
+      "people": [
+        {
+          "name": "Hamza Choudhry",
+          "title": "CEO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Joshua Richardson",
+          "title": "CTO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Stephen Ptucha",
+          "title": "Head of Growth",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Cobus Pietersen",
+          "title": "Director",
+          "table": "Foundation"
+        },
+        {
+          "name": "Hamza Choudhry",
+          "title": "Head Steward",
+          "table": "DAO / Onchain Governance"
+        }
+      ],
+      "note": null,
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": {
+      "company": "P2P Protocol",
+      "ticker": "P2P",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/p2p-protocol/disclosures",
+      "filing_version": "B1 v1.1, 13 May 2026",
+      "people": [
+        {
+          "name": "Sheldon",
+          "title": "CEO and Co-founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Bytes",
+          "title": "CTO and Co-founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Gitchad",
+          "title": "Co-CEO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Donkey",
+          "title": "COO",
+          "table": "Labs / DevCo"
+        }
+      ],
+      "note": "pseudonyms, as published; DAO row: no appointed DAO leadership",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta": {
+      "company": "Credible Finance",
+      "ticker": "CRED",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/credible-finance/disclosures",
+      "filing_version": "B2 v2.1, 27 Jul 2026",
+      "people": [
+        {
+          "name": "Shrikant Bhalereao",
+          "title": "Founder and CEO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Akshay Soam",
+          "title": "Founder and CTO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Shrikant Bhalerao",
+          "title": "Contributor",
+          "table": "Foundation"
+        },
+        {
+          "name": "Shrikant Bhalerao",
+          "title": "Contributor",
+          "table": "DAO / Onchain Governance"
+        }
+      ],
+      "note": "the filing spells the surname 'Bhalereao' in one table and 'Bhalerao' in two; both kept as written",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
+      "company": "Umbra",
+      "ticker": "UMBRA",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/umbra/disclosures",
+      "filing_version": "B1 v1.4, current as of 29 Sep 2026",
+      "people": [
+        {
+          "name": "Krutarth Shah",
+          "title": "CEO / Co-Founder",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Pranay Milind Bagde",
+          "title": "CPO / Co-Founder",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Abbas Shaikh",
+          "title": "COO",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Calisto Abel",
+          "title": "CTO / Co-Founder",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Arihant Bansal",
+          "title": "Strategic Advisor",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Asim Shaikh",
+          "title": "Core Team / Contributor",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Piyush Panpaliya",
+          "title": "Core Team / Contributor",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Shivani Singh",
+          "title": "Contributor",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Arnav Jindal",
+          "title": "Team Member / Contributor",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Lim U-Chyung",
+          "title": "Team Member / Contributor",
+          "table": "DAO / Onchain Governance"
+        }
+      ],
+      "note": null,
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
+      "company": "Loyal",
+      "ticker": "LOYAL",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/loyal/disclosures",
+      "filing_version": "B2 v2.0, 06 Apr 2026 (the version Blockworks shows as current)",
+      "people": [
+        {
+          "name": "Chris Cherniakov",
+          "title": "Initial member / Co-founder",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Rodion Aleksandrov",
+          "title": "Initial member / Co-founder",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Basil Tiselko",
+          "title": "Initial member / Co-founder",
+          "table": "DAO / Onchain Governance"
+        },
+        {
+          "name": "Vasiliy Kondyrev",
+          "title": "Initial member / Co-founder",
+          "table": "DAO / Onchain Governance"
+        }
+      ],
+      "note": "an older B1 v1.0 filing (15 Apr 2026) lists different titles and the name 'Vasiliy Tiselko'; the current filing is used",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta": {
+      "company": "ZKFG (Turbine Cash)",
+      "ticker": "ZKFG",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/zklsol/disclosures",
+      "filing_version": "B1 v1.1, 14 Jun 2026 (filed as Turbine Cash)",
+      "people": [
+        {
+          "name": "Ohad Dahan",
+          "title": "Founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Amir Cohen",
+          "title": "Front End",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Vadym Pasternak",
+          "title": "Marketing Lead",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Libi Directovich",
+          "title": "COO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Ohad Dahan",
+          "title": "Managing Member",
+          "table": "Foundation"
+        }
+      ],
+      "note": "DAO: no designated governance leadership",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta": {
+      "company": "The Syndicate",
+      "ticker": "GANG",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/the-syndicate/disclosures",
+      "filing_version": "B1 v1.4, 4 Nov 2026",
+      "people": [
+        {
+          "name": "Tim Williams",
+          "title": "CEO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Jonathan Williams",
+          "title": "CFO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Joseph Williams",
+          "title": "COO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Jason Heron",
+          "title": "Head of Marketing and Growth",
+          "table": "Labs / DevCo"
+        }
+      ],
+      "note": "no separate foundation; no appointed DAO leaders",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
+      "company": "Laso Finance",
+      "ticker": "LASO",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/laso-finance/disclosures",
+      "filing_version": "B1 v1.4, 6 Aug 2026",
+      "people": [
+        {
+          "name": "Hunter Monk",
+          "title": "Founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Daniel Kelly",
+          "title": "Marketing and UX",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Hunter Monk",
+          "title": "Founder",
+          "table": "DAO / Onchain Governance"
+        }
+      ],
+      "note": "Foundation: N/A",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta": {
+      "company": "Ranger",
+      "ticker": "RNGR",
+      "status": "no_filing_found",
+      "filing": null,
+      "people": [],
+      "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
+      "read": "2026-12-07"
+    },
+    "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta": {
+      "company": "Paystream",
+      "ticker": "PAYS",
+      "status": "no_filing_found",
+      "filing": null,
+      "people": [],
+      "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
+      "read": "2026-12-07"
+    },
+    "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta": {
+      "company": "Rip Cars",
+      "ticker": "CARS",
+      "status": "no_filing_found",
+      "filing": null,
+      "people": [],
+      "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
+      "read": "2026-12-07"
+    },
+    "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta": {
+      "company": "Mori Finance",
+      "ticker": "MORI",
+      "status": "no_filing_found",
+      "filing": null,
+      "people": [],
+      "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
+      "read": "2026-12-07"
+    },
+    "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta": {
+      "company": "SAT (1609SAT)",
+      "ticker": "SAT",
+      "status": "no_filing_found",
+      "filing": null,
+      "people": [],
+      "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
+      "read": "2026-12-07"
+    },
+    "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta": {
+      "company": "Jurassic",
+      "ticker": "RAWR",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/jurassic-finance/disclosures",
+      "filing_version": "B2 v2.2, 24 Nov 2026",
+      "people": [
+        {
+          "name": "Aleksandar Pavlovic",
+          "title": "CEO",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Vukan Ljubojevic",
+          "title": "COO",
+          "table": "Labs / DevCo"
+        }
+      ],
+      "note": "Foundation: does not exist; DAO: does not exist",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    },
+    "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta": {
+      "company": "ORDR",
+      "ticker": "ORDR",
+      "status": "named",
+      "filing": "https://app.blockworks.com/projects/ordr/disclosures",
+      "filing_version": "B2 v2.2, 23 Oct 2026",
+      "people": [
+        {
+          "name": "Vinaya Prasad R",
+          "title": "CEO & Co-Founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Avhi Mazumder",
+          "title": "CTO & Co-Founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Manoj Dasari",
+          "title": "CIO & Co-Founder",
+          "table": "Labs / DevCo"
+        },
+        {
+          "name": "Arjun Cheviri",
+          "title": "COO & Co-Founder",
+          "table": "Labs / DevCo"
+        }
+      ],
+      "note": "filing: four-person founding team without a formal corporate entity; no foundation entity",
+      "read": "2026-12-07",
+      "checked": "2026-12-08"
+    }
+  }
+}
