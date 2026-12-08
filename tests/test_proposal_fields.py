@@ -19,7 +19,8 @@ TEXT2 = "We ask for $120,000 USDC to pay the engineers."
 
 
 @pytest.fixture(autouse=True)
-def no_network(monkeypatch):
+def no_network(monkeypatch, tmp_path):
+    monkeypatch.setattr(ex, "BATCH_DIR", str(tmp_path / "batches"), raising=False)   # never write open-batch files into the real .cache
     def boom(*a, **k):
         raise AssertionError("a real network request was attempted")
     monkeypatch.setattr(urllib.request, "urlopen", boom)
@@ -155,3 +156,70 @@ def test_the_registry_file_holds_fields_and_quotes_only_never_page_text(tmp_path
     store = pf.empty_store()
     pf.run(store, cache, client=FakeClient())
     assert "secret-page-text" not in json.dumps(store)
+
+
+def test_limit_sends_only_that_many_proposals_and_leaves_the_rest_for_later(tmp_path):
+    cache = str(tmp_path / "cache")
+    cache_page(cache, A1, TEXT1)
+    cache_page(cache, A2, TEXT2, number=2)
+    store, c = pf.empty_store(), FakeClient()
+    res, changed = pf.run(store, cache, client=c, limit=1)
+    assert changed and len(c.sent) == 1 and len(store["proposals"]) == 1 and res["pending"] == 1 and res["left_over"] == 1
+    c2 = FakeClient()
+    pf.run(store, cache, client=c2)                                            # without --limit the other one follows
+    assert len(c2.sent) == 1 and c2.sent != c.sent and len(store["proposals"]) == 2
+
+
+def test_main_passes_limit_through_and_rejects_nonsense(monkeypatch, capsys):
+    seen = {}
+
+    def fake_run(store, **kw):
+        seen.update(kw)
+        return {"status": "skipped", "pending": 0}, False
+    monkeypatch.setattr(pf, "run", fake_run)
+    monkeypatch.setattr(pf, "load", lambda *a: pf.empty_store())
+    assert pf.main(["--limit", "3"]) == 0 and seen["limit"] == 3
+    assert pf.main([]) == 0 and seen["limit"] is None
+    for bad in ("0", "-2", "x"):
+        with pytest.raises(SystemExit):
+            pf.main(["--limit", bad])
+
+
+def test_a_batch_that_is_still_running_does_not_fail_the_scan_and_is_continued_next_time(tmp_path, monkeypatch, capsys):
+    cache = str(tmp_path / "cache")
+    cache_page(cache, A1, TEXT1)
+
+    class Slow(FakeClient):
+        def wait(self, bid):
+            raise ex.BatchError("batch b1 not ended after 3600s")
+    store = pf.empty_store()
+    res, changed = pf.run(store, cache, client=Slow())
+    assert res["status"] == "waiting" and not changed and store == pf.empty_store()
+    assert len([n for n in os.listdir(ex.BATCH_DIR) if n.endswith(".json")]) == 1
+    monkeypatch.setattr(pt, "CACHE_DIR", cache)
+    monkeypatch.setattr(pf, "STORE_PATH", str(tmp_path / "proposal-fields.json"))
+    monkeypatch.setattr(ex, "BatchClient", lambda key: Slow())
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    assert pf.main([]) == 0                                                    # still waiting: exit 0, nothing written
+    assert not os.path.exists(tmp_path / "proposal-fields.json")
+    c = FakeClient()
+    c.texts = {A1: f"<proposal>\n{TEXT1}\n</proposal>"}          # what the batch "b1" holds; create() must not be called
+    c.create = lambda requests: (_ for _ in ()).throw(AssertionError("new batch although one is open"))
+    res, changed = pf.run(store, cache, client=c)
+    assert changed and res["batch_id"] == "b1" and store["proposals"][A1]["current"]["fields"]["amount"]["value"] == "$105,000"
+
+
+def test_limit_is_not_applied_to_a_batch_that_is_already_open(tmp_path):
+    cache = str(tmp_path / "cache")
+    cache_page(cache, A1, TEXT1)
+    cache_page(cache, A2, TEXT2, number=2)
+
+    class Slow(FakeClient):
+        def wait(self, bid):
+            raise ex.BatchError("not ended")
+    store = pf.empty_store()
+    pf.run(store, cache, client=Slow())                                         # both sent, wait gave up
+    c = FakeClient()
+    c.texts = {A1: f"<proposal>\n{TEXT1}\n</proposal>", A2: f"<proposal>\n{TEXT2}\n</proposal>"}
+    res, changed = pf.run(store, cache, client=c, limit=1)
+    assert changed and set(store["proposals"]) == {A1, A2}                      # the open batch is collected whole, not cut to 1

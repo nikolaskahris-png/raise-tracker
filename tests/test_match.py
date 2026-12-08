@@ -35,7 +35,7 @@ def test_end_of_voting():
 
 def test_matched_gives_the_transaction_link():
     r = m.match_proposal(PROPOSAL, fields(), [flow(105000)], ASOF)
-    assert r["status"] == "matched" and r["text"] == "ταιριάζει: https://explorer.solana.com/tx/SIG1"
+    assert r["status"] == "matched" and r["text"] == "matches: https://explorer.solana.com/tx/SIG1"
     assert r["recipient_checked"] is True and r["linked_by_proposal"] is False
 
 
@@ -46,7 +46,7 @@ def test_amount_within_one_percent(paid, ok):
 
 def test_not_found_says_as_of_when():
     r = m.match_proposal(PROPOSAL, fields(), [], ASOF)
-    assert r == {"status": "not_found", "text": "δεν βρέθηκε μεταφορά ως 2026-12-08"}
+    assert r == {"status": "not_found", "text": "no transfer found as of 2026-12-08"}
 
 
 def test_the_transfer_must_come_after_the_vote_and_be_an_outflow_of_that_company():
@@ -61,10 +61,10 @@ def test_the_transfer_must_come_after_the_vote_and_be_an_outflow_of_that_company
 
 def test_equal_amount_alone_is_not_a_match():
     """Found on real data: a made-up "$5,000" 'matched' another proposal's $5,000 payment. Without a wallet address in the text
-    or a chain link to this proposal, the result is 'unconfirmed' and shows the link, never 'ταιριάζει'."""
+    or a chain link to this proposal, the result is 'unconfirmed' and shows the link, never 'matches'."""
     for rec in ("the core team", None):
         r = m.match_proposal(PROPOSAL, fields(recipient=rec), [flow(105000, to=OTHER)], ASOF)
-        assert r["status"] == "unconfirmed" and r["url"].endswith("SIG1") and not r["text"].startswith("ταιριάζει")
+        assert r["status"] == "unconfirmed" and r["url"].endswith("SIG1") and not r["text"].startswith("matches")
     linked = flow(105000, to=OTHER, ref=f"#1 {PROP}")
     r = m.match_proposal(PROPOSAL, fields(recipient="the core team"), [linked], ASOF)   # no address in the text, but the chain links it
     assert r["status"] == "matched" and r["recipient_checked"] is False and r["linked_by_proposal"] is True
@@ -88,7 +88,7 @@ def test_paid_in_installments_adds_up_only_flows_the_chain_links_to_this_proposa
     b = flow(1000, sig="S2", prior=PROP, when="2025-11-21T00:00:00.000Z", cls="admin_after_vote")
     r = m.match_proposal(PROPOSAL, fields(amount="$2,000"), [b, a], ASOF)
     assert r["status"] == "matched" and r["signatures"] == ["S1", "S2"] and r["usdc"] == "-2000.000000"
-    assert r["text"].startswith("ταιριάζει (2 μεταφορές, σύνολο 2000.000000 USDC): https://explorer.solana.com/tx/S1 ")
+    assert r["text"].startswith("matches (2 transfers, total 2000.000000 USDC): https://explorer.solana.com/tx/S1 ")
     unlinked = flow(1000, sig="S2", when="2025-11-21T00:00:00.000Z")           # looks similar but the chain does not link it
     assert m.match_proposal(PROPOSAL, fields(amount="$2,000"), [a, unlinked], ASOF)["status"] == "not_found"
     two_wallets = flow(1000, sig="S2", prior=PROP, to=OTHER, when="2025-11-21T00:00:00.000Z")
@@ -98,7 +98,7 @@ def test_paid_in_installments_adds_up_only_flows_the_chain_links_to_this_proposa
 @pytest.mark.parametrize("amount", [None, "", "a lot", "$50k-$100k", "1.200.000", "1,5M", "$100 and $200", "0"])
 def test_no_usable_amount_is_not_checkable(amount):
     r = m.match_proposal(PROPOSAL, fields(amount=amount), [flow(105000)], ASOF)
-    assert r["status"] == "not_checkable" and "ποσό" in r["text"]
+    assert r["status"] == "not_checkable" and "amount" in r["text"]
 
 
 @pytest.mark.parametrize("token", [None, "META", "SOL", "ETH"])
@@ -121,3 +121,40 @@ def test_parse_amount(text, value):
 
 def test_parse_amount_rejects_non_strings():
     assert m.parse_amount(None) is None and m.parse_amount(105000) is None
+
+
+def test_all_statements_are_english_because_the_site_is():
+    texts = [m.match_proposal({**PROPOSAL, "state": "Failed"}, fields(), [], ASOF)["text"],
+             m.match_proposal(PROPOSAL, fields(amount=None), [], ASOF)["text"],
+             m.match_proposal(PROPOSAL, fields(token="SOL"), [], ASOF)["text"],
+             m.match_proposal(PROPOSAL, fields(), [], ASOF)["text"],
+             m.match_proposal(PROPOSAL, fields(), [flow(105000)], ASOF)["text"],
+             m.match_proposal(PROPOSAL, fields(recipient=None), [flow(105000)], ASOF)["text"]]
+    assert texts[0] == "did not pass (Failed): no transfer expected"
+    assert texts[1] == "not checked: the text does not state a single clear amount"
+    assert texts[2].startswith("not checked: the token is not USDC")
+    assert texts[3] == "no transfer found as of 2026-12-08"
+    assert texts[4] == "matches: https://explorer.solana.com/tx/SIG1"
+    assert texts[5].startswith("not confirmed: a transfer of the same amount exists (https://explorer.solana.com/tx/SIG1)")
+    for t in texts:
+        assert t.isascii(), t                                     # no Greek (or any non-English) letters left
+
+
+def test_a_counterparty_with_several_addresses_is_compared_as_a_set():
+    """treasury-flows.csv joins all receiving accounts of one transaction with a space (28 such rows in the real data)."""
+    for cp in (f"{OTHER} {WALLET}", f"{WALLET} {OTHER}", f"{OTHER}  {WALLET} "):
+        r = m.match_proposal(PROPOSAL, fields(), [flow(105000, to=cp)], ASOF)
+        assert r["status"] == "matched" and r["recipient_checked"] is True, cp
+    assert m.match_proposal(PROPOSAL, fields(), [flow(105000, to=f"{OTHER} {OTHER[::-1]}")], ASOF)["status"] == "not_found"
+    assert m.match_proposal(PROPOSAL, fields(), [flow(105000, to=WALLET[:-1])], ASOF)["status"] == "not_found"   # a prefix is not the address
+    assert m.match_proposal(PROPOSAL, fields(), [flow(105000, to="")], ASOF)["status"] == "not_found"
+
+
+def test_installments_to_a_counterparty_with_several_addresses():
+    cp = f"{OTHER} {WALLET}"
+    a = flow(1000, sig="S1", to=cp, ref=f"#1 {PROP}", when="2025-11-20T00:00:00.000Z")
+    b = flow(1000, sig="S2", to=cp, prior=PROP, when="2025-11-21T00:00:00.000Z", cls="admin_after_vote")
+    r = m.match_proposal(PROPOSAL, fields(amount="$2,000"), [a, b], ASOF)
+    assert r["status"] == "matched" and r["signatures"] == ["S1", "S2"] and r["recipient_checked"] is True
+    r = m.match_proposal(PROPOSAL, fields(amount="$2,000", recipient=OTHER[::-1][:44]), [a, b], ASOF)   # text names a different wallet
+    assert r["status"] == "not_found"

@@ -78,14 +78,20 @@ def pending_from_cache(store, cache_dir=None, accounts=None):
     return pending, hashes
 
 
-def run(store, cache_dir=None, key=None, client=None, now=None, log=print):
-    """Extract what is missing and record it. Returns (result, changed)."""
+def run(store, cache_dir=None, key=None, client=None, now=None, log=print, limit=None):
+    """Extract what is missing and record it. Returns (result, changed).
+    limit: send at most this many proposals (the first by account), for the first live trial. It does not apply while a batch from
+    an earlier run is still open: that batch is continued whole, so its results are not thrown away."""
     pending, hashes = pending_from_cache(store, cache_dir)
-    if not pending:
+    if not pending and not extract.open_batches():
         log("nothing to extract: every cached proposal text already has its fields")
         return {"status": "done", "extracted": {}, "failed": {}, "usage": {}, "pending": 0}, False
+    total = len(pending)
+    if limit is not None and not extract.open_batches():
+        pending = {a: pending[a] for a in sorted(pending)[:limit]}
     res = extract.run_batch(pending, key=key, client=client, log=log)
-    if res["status"] == "skipped":
+    res["left_over"] = total - len(pending)
+    if res["status"] != "done":               # skipped (no key) or waiting (batch still running): nothing to record, scan does not fail
         res["pending"] = len(pending)
         return res, False
     stamp = (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds")
@@ -99,12 +105,22 @@ def run(store, cache_dir=None, key=None, client=None, now=None, log=print):
     return res, changed
 
 
+def _positive_int(text):
+    n = int(text)
+    if n < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return n
+
+
 def main(argv=None):
-    argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args(argv)
-    store = load()
-    res, changed = run(store)
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--limit", type=_positive_int, default=None, metavar="N",
+                    help="send only N proposals (for the first live trial); the rest wait for a later run")
+    args = ap.parse_args(argv)
+    store = load(STORE_PATH)
+    res, changed = run(store, limit=args.limit)
     if changed:
-        save(store)
+        save(store, STORE_PATH)
     print(json.dumps({k: (len(v) if isinstance(v, dict) and k in ("extracted", "failed") else v)
                       for k, v in res.items() if k != "message"}))
     return 0   # a skipped or partly failed extraction never fails the scan; failures are in the printed counts

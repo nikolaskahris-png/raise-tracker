@@ -3,12 +3,13 @@ Input: the verified fields of a proposal (collector/extract.py) and the treasury
 (data/treasury-flows.csv). Output, per proposal, one plain statement and nothing else: no judgement, no score.
 
   matched       an outflow of the same company, after the proposal's voting ended, whose USDC amount is within 1% of the amount asked
-                AND either the text names a wallet address and the counterparty is that address, or the chain links the transfer to
-                this proposal (decision_ref / prior_vote_address) -> "ταιριάζει: <transaction link>". Several chain-linked transfers
-                to one counterparty are added up (installments).
+                AND either the text names a wallet address and that address is among the transfer's counterparty addresses (a
+                counterparty can hold several, space-separated), or the chain links the transfer to this proposal (decision_ref /
+                prior_vote_address) -> "matches: <transaction link>". Several chain-linked transfers to one counterparty are added
+                up (installments).
   unconfirmed   a transfer of the same amount exists, but the text gives no wallet address and the chain does not link it to this
                 proposal: shown with its link, never as a match
-  not_found     the proposal is checkable and no such outflow exists in the data as of <date> -> "δεν βρέθηκε μεταφορά ως <ημερομηνία>"
+  not_found     the proposal is checkable and no such outflow exists in the data as of <date> -> "no transfer found as of <date>"
   not_checkable the text gives no usable amount, or the token is not USDC (the treasury data is USDC only) -> says why
   not_applicable the proposal did not pass, so no transfer is expected
 
@@ -62,6 +63,11 @@ def proposal_end_utc(p):
     return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def _addresses(counterparty):
+    """treasury-flows.csv joins every receiving account of one transaction with a space: compare as a set, not as one string."""
+    return set((counterparty or "").split())
+
+
 def _linked(flow, address):
     return address in (flow.get("decision_ref", "").split()[-1:] + [flow.get("prior_vote_address", "")])
 
@@ -75,7 +81,7 @@ def _installments(proposal, amount, address, flows, after):
                 and _linked(f, proposal["address"]) and -Decimal(f["usdc"]) > 0):
             by_counterparty.setdefault(f["counterparty"], []).append(f)
     for cp, parts in sorted(by_counterparty.items()):
-        if len(parts) > 1 and (address is None or cp == address) \
+        if len(parts) > 1 and (address is None or address in _addresses(cp)) \
                 and abs(sum(-Decimal(f["usdc"]) for f in parts) - amount) <= amount * TOLERANCE:
             return sorted(parts, key=lambda f: f["time_utc"])
     return None
@@ -85,12 +91,12 @@ def match_proposal(proposal, fields, flows, as_of):
     """proposal: {address, ticker, state, enqueued, duration_seconds}; fields: verify_fields() output (name -> {value, quote} | None);
     flows: dict rows of treasury-flows.csv; as_of: 'YYYY-MM-DD', the date of the data (shown in the not_found text)."""
     if proposal["state"] != "Passed":
-        return {"status": "not_applicable", "text": f"δεν πέρασε ({proposal['state']}): δεν αναμένεται μεταφορά"}
+        return {"status": "not_applicable", "text": f"did not pass ({proposal['state']}): no transfer expected"}
     amount = parse_amount((fields.get("amount") or {}).get("value"))
     if amount is None:
-        return {"status": "not_checkable", "text": "δεν ελέγχεται: το κείμενο δεν δίνει ένα σαφές ποσό"}
+        return {"status": "not_checkable", "text": "not checked: the text does not state a single clear amount"}
     if not is_usdc(fields.get("token")):
-        return {"status": "not_checkable", "text": "δεν ελέγχεται: το νόμισμα δεν είναι USDC ή δεν αναφέρεται (τα δεδομένα ταμείου είναι μόνο USDC)"}
+        return {"status": "not_checkable", "text": "not checked: the token is not USDC or is not stated (the treasury data is USDC only)"}
     address = recipient_address(fields.get("recipient"))
     after = proposal_end_utc(proposal)
     hits = []
@@ -100,7 +106,7 @@ def match_proposal(proposal, fields, flows, as_of):
         paid = -Decimal(f["usdc"])
         if paid <= 0 or abs(paid - amount) > amount * TOLERANCE:
             continue
-        if address is not None and f["counterparty"] != address:
+        if address is not None and address not in _addresses(f["counterparty"]):
             continue
         hits.append(f)
     hits.sort(key=lambda f: (not _linked(f, proposal["address"]), f["time_utc"]))
@@ -111,21 +117,21 @@ def match_proposal(proposal, fields, flows, as_of):
         f = hits[0]
         return {"status": "unconfirmed", "signature": f["signature"], "url": EXPLORER_TX + f["signature"], "time_utc": f["time_utc"],
                 "usdc": f["usdc"], "counterparty": f["counterparty"], "other_candidates": len(hits) - 1,
-                "text": f"δεν επιβεβαιώνεται: υπάρχει μεταφορά ίδιου ποσού ({EXPLORER_TX}{f['signature']}), αλλά το κείμενο δεν δίνει "
-                        "διεύθυνση παραλήπτη και η αλυσίδα δεν τη συνδέει με αυτό το proposal"}
+                "text": f"not confirmed: a transfer of the same amount exists ({EXPLORER_TX}{f['signature']}), but the text gives no "
+                        "recipient address and the chain does not link it to this proposal"}
     hits = confirmed
     if not hits:
         parts = _installments(proposal, amount, address, flows, after)
         if parts:
             total = sum(-Decimal(f["usdc"]) for f in parts)
             urls = [EXPLORER_TX + f["signature"] for f in parts]
-            return {"status": "matched", "text": f"ταιριάζει ({len(parts)} μεταφορές, σύνολο {total:f} USDC): " + " ".join(urls),
+            return {"status": "matched", "text": f"matches ({len(parts)} transfers, total {total:f} USDC): " + " ".join(urls),
                     "signatures": [f["signature"] for f in parts], "urls": urls, "usdc": f"{-total:.6f}",
                     "counterparty": parts[0]["counterparty"], "linked_by_proposal": True, "recipient_checked": address is not None,
                     "other_candidates": 0}
-        return {"status": "not_found", "text": f"δεν βρέθηκε μεταφορά ως {as_of}"}
+        return {"status": "not_found", "text": f"no transfer found as of {as_of}"}
     f = hits[0]
-    return {"status": "matched", "text": f"ταιριάζει: {EXPLORER_TX}{f['signature']}", "signature": f["signature"],
+    return {"status": "matched", "text": f"matches: {EXPLORER_TX}{f['signature']}", "signature": f["signature"],
             "url": EXPLORER_TX + f["signature"], "time_utc": f["time_utc"], "usdc": f["usdc"], "counterparty": f["counterparty"],
             "linked_by_proposal": _linked(f, proposal["address"]), "recipient_checked": address is not None,
             "other_candidates": len(hits) - 1}

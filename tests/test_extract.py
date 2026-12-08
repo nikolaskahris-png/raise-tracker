@@ -23,7 +23,8 @@ GOOD = {
 
 
 @pytest.fixture(autouse=True)
-def no_network(monkeypatch):
+def no_network(monkeypatch, tmp_path):
+    monkeypatch.setattr(ex, "BATCH_DIR", str(tmp_path / "default-batches"), raising=False)   # never write into the real .cache
     def boom(*a, **k):
         raise AssertionError("a real network request was attempted")
     monkeypatch.setattr(urllib.request, "urlopen", boom)
@@ -76,9 +77,52 @@ def test_nulls_missing_keys_and_wrong_shapes():
     assert "amount" not in dict(dropped) and "token" not in dict(dropped)     # the model said "not stated": not a failure
 
 
-def test_a_numeric_value_is_kept_as_text():
-    fields, _ = ex.verify_fields({"amount": {"value": 105000, "quote": "We ask for $105,000 USDC"}}, TEXT)
+def test_a_numeric_value_is_kept_as_text_when_it_is_inside_its_quote():
+    page = "We ask for 105000 USDC to pay the engineers."
+    fields, _ = ex.verify_fields({"amount": {"value": 105000, "quote": "We ask for 105000 USDC"}}, page)
     assert fields["amount"]["value"] == "105000"
+    fields, dropped = ex.verify_fields({"amount": {"value": 105000, "quote": "We ask for $105,000 USDC"}}, TEXT)
+    assert fields["amount"] is None and dropped == [("amount", "value not in quote")]     # "105000" is not written in that quote
+
+
+WALLET = "8XYwAvd4xvZKXcFA8WUtDEtpfNYqGgEfkpkVA8XBBe9e"
+
+
+def test_a_value_that_is_not_inside_its_quote_makes_the_field_null():
+    """Found by the Opus review of PR #45: only the quote was checked, so a wrong value rode in on a true quote."""
+    bad = dict(GOOD, amount={"value": "$500,000", "quote": "We ask for $105,000 USDC"},
+               recipient={"value": WALLET, "quote": "to pay the engineers"})
+    fields, dropped = ex.verify_fields(bad, TEXT)
+    assert fields["amount"] is None and fields["recipient"] is None
+    assert dict(dropped) == {"amount": "value not in quote", "recipient": "value not in quote"}
+    assert fields["token"] is not None and fields["deadline"] is not None      # the others are judged on their own
+
+
+@pytest.mark.parametrize("name,value,quote", [
+    ("amount", "$500,000", "We ask for $105,000 USDC"),
+    ("token", "SOL", "$105,000 USDC"),
+    ("recipient", WALLET, "to pay the engineers"),
+    ("deadline", "28 February 2026", "must be paid by 31 January 2026"),
+    ("amount", "$105,000 USDC to pay", "We ask for $105,000 USDC"),      # longer than the quote
+    ("token", "usdc", "$105,000 USDC"),                                    # case differs: not word for word
+])
+def test_value_must_occur_word_for_word_inside_the_quote(name, value, quote):
+    fields, dropped = ex.verify_fields({name: {"value": value, "quote": quote}}, TEXT)
+    assert fields[name] is None and dropped == [(name, "value not in quote")]
+
+
+def test_whitespace_is_the_only_difference_allowed_between_value_and_quote():
+    fields, _ = ex.verify_fields({"deadline": {"value": "31  January\n2026", "quote": "must be paid by 31 January 2026"}}, TEXT)
+    assert fields["deadline"] == {"value": "31 January 2026", "quote": "must be paid by 31 January 2026"}
+
+
+def test_purpose_keeps_its_quote_the_value_of_purpose_is_not_shown_anywhere():
+    fields, dropped = ex.verify_fields({"purpose": {"value": "engineering salaries", "quote": "to pay the engineers"}}, TEXT)
+    assert dropped == [] and fields["purpose"]["quote"] == "to pay the engineers"
+
+
+def test_the_prompt_tells_the_model_to_copy_the_value_from_inside_the_quote():
+    assert "INSIDE the quote" in ex.SYSTEM
 
 
 def test_parse_response_variants():
@@ -95,6 +139,9 @@ def test_request_shape():
     assert r["custom_id"] == "ACCT" and p["model"] == "claude-haiku-5-5"
     assert "<proposal>\nsome text\n</proposal>" == p["messages"][0]["content"]
     assert not {"temperature", "top_p", "top_k"} & set(p)     # Haiku 5.5 rejects non-default sampling
+    assert "thinking" not in p                                # disabled is not documented for Haiku 5.5 and is a 400 on Sonnet/Opus 5.5
+    assert p["output_config"] == {"effort": "low"}
+    assert p["max_tokens"] == 16000 == ex.MAX_TOKENS          # thinking counts toward max_tokens; only used tokens are billed
     assert "CHARACTER FOR CHARACTER" in p["system"] and "several" in p["system"]
 
 
@@ -156,3 +203,101 @@ def test_batch_that_never_ends_raises():
     c = ex.BatchClient("k", http=Stuck([]), sleep=lambda s: None, poll_seconds=30, max_wait_seconds=60)
     with pytest.raises(ex.BatchError):
         c.wait(c.create([]))
+
+
+# --- the batch_id survives a wait that gives up (the batch itself runs up to 24 hours; results stay 29 days) ---------------
+
+def _saved(batch_dir):
+    names = sorted(n for n in os.listdir(batch_dir) if n.endswith(".json")) if os.path.isdir(batch_dir) else []
+    return [json.load(open(os.path.join(batch_dir, n), encoding="utf-8")) for n in names]
+
+
+class Recorder:
+    """A client that can be told what to do; remembers every call."""
+
+    def __init__(self, batch_id="msgbatch_1", wait_error=None, results=None, create_error=None):
+        self.batch_id, self.wait_error, self._results, self.create_error = batch_id, wait_error, results or {}, create_error
+        self.calls, self.seen_on_wait = [], None
+        self.batch_dir = None
+
+    def create(self, requests):
+        self.calls.append(("create", [r["custom_id"] for r in requests]))
+        if self.create_error:
+            raise AssertionError(self.create_error)
+        return self.batch_id
+
+    def wait(self, bid):
+        self.calls.append(("wait", bid))
+        self.seen_on_wait = _saved(self.batch_dir)          # what is on disk at the moment we start waiting
+        if self.wait_error:
+            raise self.wait_error
+        return {}
+
+    def results(self, bid):
+        self.calls.append(("results", bid))
+        return self._results
+
+
+def _answer(text=TEXT):
+    return {"text": json.dumps(GOOD), "usage": {"input_tokens": 10, "output_tokens": 5}, "stop_reason": "end_turn"}
+
+
+def test_the_batch_id_and_accounts_are_written_before_waiting(tmp_path):
+    bd = str(tmp_path / "batches")
+    c = Recorder(results={"A": _answer(), "B": _answer()})
+    c.batch_dir = bd
+    res = ex.run_batch({"A": TEXT, "B": TEXT}, client=c, batch_dir=bd)
+    assert res["status"] == "done" and set(res["extracted"]) == {"A", "B"}
+    assert [(e["batch_id"], e["accounts"], e["status"]) for e in c.seen_on_wait] == [("msgbatch_1", ["A", "B"], "open")]
+    assert [e["status"] for e in _saved(bd)] == ["collected"]            # kept as a record, no longer open
+
+
+def test_a_wait_that_gives_up_leaves_the_batch_open_and_the_next_run_continues_it(tmp_path):
+    bd = str(tmp_path / "batches")
+    first = Recorder(wait_error=ex.BatchError("batch msgbatch_1 not ended after 3600s"))
+    first.batch_dir = bd
+    res = ex.run_batch({"A": TEXT, "B": TEXT}, client=first, batch_dir=bd)
+    assert res["status"] == "waiting" and res["batch_id"] == "msgbatch_1" and "msgbatch_1" in res["message"]
+    assert [(e["batch_id"], e["status"]) for e in _saved(bd)] == [("msgbatch_1", "open")]
+    second = Recorder(create_error="a new batch was created although one is still open", results={"A": _answer(), "B": _answer()})
+    second.batch_dir = bd
+    res = ex.run_batch({"A": TEXT, "B": TEXT}, client=second, batch_dir=bd)
+    assert res["status"] == "done" and res["batch_id"] == "msgbatch_1" and set(res["extracted"]) == {"A", "B"}
+    assert [c[0] for c in second.calls] == ["wait", "results"] and second.calls[0][1] == "msgbatch_1"
+    assert [e["status"] for e in _saved(bd)] == ["collected"]
+    third = Recorder(batch_id="msgbatch_2", results={"A": _answer()})                  # nothing open any more: a new batch is fine
+    third.batch_dir = bd
+    res = ex.run_batch({"A": TEXT}, client=third, batch_dir=bd)
+    assert res["batch_id"] == "msgbatch_2" and third.calls[0] == ("create", ["A"])
+
+
+def test_a_resumed_batch_only_gives_back_accounts_that_are_still_pending(tmp_path):
+    bd = str(tmp_path / "batches")
+    first = Recorder(wait_error=ex.BatchError("not ended"))
+    first.batch_dir = bd
+    ex.run_batch({"A": TEXT, "B": TEXT}, client=first, batch_dir=bd)
+    second = Recorder(results={"A": _answer(), "B": _answer()})
+    second.batch_dir = bd
+    res = ex.run_batch({"B": TEXT, "C": TEXT}, client=second, batch_dir=bd)       # A was extracted elsewhere meanwhile; C is new
+    assert set(res["extracted"]) == {"B"} and ("create", ["C"]) not in second.calls
+
+
+def test_a_batch_the_api_no_longer_knows_is_dropped_and_a_new_one_is_sent(tmp_path):
+    bd = str(tmp_path / "batches")
+    first = Recorder(wait_error=ex.BatchError("not ended"))
+    first.batch_dir = bd
+    ex.run_batch({"A": TEXT}, client=first, batch_dir=bd)
+    second = Recorder(batch_id="msgbatch_2", wait_error=ex.BatchError("HTTP 404 GET https://api.anthropic.com/v1/messages/batches/msgbatch_1: not found"))
+    second.batch_dir = bd
+    res = ex.run_batch({"A": TEXT}, client=second, batch_dir=bd)
+    # msgbatch_1 was lost -> a new batch (msgbatch_2) was created; its own wait then fails the same way in this fake, so it waits
+    assert ("create", ["A"]) in second.calls and res["status"] in ("waiting", "done")
+    assert sorted(e["status"] for e in _saved(bd) if e["batch_id"] == "msgbatch_1") == ["lost"]
+
+
+def test_a_request_that_could_not_be_created_leaves_no_open_batch(tmp_path):
+    bd = str(tmp_path / "batches")
+    c = Recorder(create_error="boom")
+    with pytest.raises(AssertionError):
+        ex.run_batch({"A": TEXT}, client=c, batch_dir=bd)
+    assert _saved(bd) == []
