@@ -1,14 +1,5 @@
 # Decisions
 
-## 2026-12-06: v0.7 Launch has a new last field; the layout pin moves to 62ce615
-
-MetaDAO added `damm_v2_liquidity_token_amount` (u64, tokens put one-sided into the Meteora pool at completion) to the v0.7 `Launch` in metaDAOproject/programs#509 (commit 26a70f9, 4 Dec 2026) and resized every v0.7 account from 785 to 793 bytes on 5 Dec. Our decoder stopped 8 bytes short, so all v0.7 rows failed `trailing_bytes`; the publication gate held the site at its last good version from 5 Dec 04:35 UTC until this fix. The gate worked as intended.
-
-- The decoder reads the field; snapshots older than the resize (785 bytes) read it as null, not 0.
-- `scripts/layouts/launch.json` now pins 62ce615 (newest commit, 5 Dec). Only v0.7's file changed since 74aec75: one new field, and every v0.7 line moved down by 2. v0.6 and v0.8 are unchanged.
-- Checked against the stored raw accounts of 1, 4, 5 and 6 Dec: 0 rows fail a check. On 6 Dec, 181 launches hold the default 900,000 tokens and 2 hold 3,000,000.
-- `MD_COMMIT` (the futarchy admin-path claims) stays at 74aec75: those claims were checked at that commit.
-
 ## 2026-12-08: token price and pool liquidity from the DAO account onchain
 
 | Source | Used for | Allowed? | Basis |
@@ -21,6 +12,32 @@ A DAO whose spot pool is empty, or whose quote token is not USDC, gets no price 
 **While a proposal is live** (`PoolState::Futarchy`, tag 1) the decoder reads the pass pool too, not only the spot pool. Source, `metaDAOproject/programs` develop: `launch_proposal.rs` lines 161–186 move **half** of the spot reserves into the pass/fail pools (`base_to_lp = spot.base_reserves / 2`, `quote_to_lp = …`); the spot pool keeps the other half and is not emptied. `futarchy_amm.rs` `get_total_reserves` counts a DAO's total as spot + conditional. So USDC in pool = `spot.quote_reserves + pass.quote_reserves` (fee balances not counted); the price stays the spot pool's. The page says "a proposal is live" when `pool_state` is `futarchy`. Pinned by a synthetic Futarchy-state Dao in both `tests/test_decode.py` and `scripts/test/market.test.mjs` (same values). Not yet seen live: 0 of 101 DAOs on 8 Dec.
 
 **Label (decision of Nikolas, 2026-12-08):** the page says **"USDC in pool: $Y"** (1×, what you can read straight off the pool, comparable with Jupiter's "liquidity"), not "Pool liquidity" at 2×. The earlier 2× figure was the pool's value at its own price, about twice what Jupiter shows.
+
+## 2026-12-08: proposal text from metadao.fi decision pages, with MetaDAO's permission
+
+| Source | Used for | Allowed? | Basis |
+|---|---|---|---|
+| `metadao.fi` decision pages (`/decisions/{ticker}-{nnn}`, reached from each on-chain Proposal account), server-rendered HTML | Reading each proposal's text so a model can extract fixed fields (amount, recipient, purpose, deadline), each with a short exact quote that code checks is present word for word in the page | ✅ read, with permission | MetaDAO gave written permission to read the site (received by Nikolas by email, 2026-12; a copy is to be saved in `erevna/` before anything from this source goes live). Nikolas states (2026-12-08) that the permission allows publishing anything from these pages, including full text; until the copy is saved, the site shows our own extracted fields, short quotes and a link to the decision page. Polite collection: one request at a time, only pages not already read. No `robots.txt` was found (404, 2026-12-08) |
+
+Changes the "nothing from metadao.fi without written permission" rule for this one use only. Everything else from metadao.fi (prices, holders, launch pages) is still excluded until the permission is read and its scope recorded here.
+
+## 2026-12-07: team names and titles from each team's own Blockworks filing
+
+| Source | Used for | Allowed? | Basis |
+|---|---|---|---|
+| Blockworks Token Transparency filing, Section 02 "Known Project Team" (`app.blockworks.com/projects/{slug}/disclosures`), read by hand | Each person's name and official title exactly as the team wrote them, with the filing link and the date read | ✅ by hand, names and titles only | The team itself wrote and published this section so that its team is known. Names and titles are declared facts, not copied text. The prior-experience text is **not** copied: the filing link is the source for it (Blockworks terms forbid copying and republishing). No automated collection |
+
+Changes the 2026-11-14 rule "a founder's history is never compiled about them without asking": that rule was written for Colosseum and Superteam, whose terms forbid publishing others' personal information. A team naming itself in its own public disclosure for a public token raise is a different case, and RFS #10 asks for founder history from traceable sources. Still excluded: personal X accounts, LinkedIn, Colosseum, Superteam, metadao.fi, and anything a team did not publish itself. Pseudonyms are written as published. A team with no named people is recorded as such, never guessed.
+
+## 2026-12-06: v0.7 Launch has a new last field; the layout pin moves to 62ce615
+
+MetaDAO added `damm_v2_liquidity_token_amount` (u64, tokens put one-sided into the Meteora pool at completion) to the v0.7 `Launch` in metaDAOproject/programs#509 (commit 26a70f9, 4 Dec 2026) and resized every v0.7 account from 785 to 793 bytes on 5 Dec. Our decoder stopped 8 bytes short, so all v0.7 rows failed `trailing_bytes`; the publication gate held the site at its last good version from 5 Dec 04:35 UTC until this fix. The gate worked as intended.
+
+- The decoder reads the field; snapshots older than the resize (785 bytes) read it as null, not 0.
+- `scripts/layouts/launch.json` now pins 62ce615 (newest commit, 5 Dec). Only v0.7's file changed since 74aec75: one new field, and every v0.7 line moved down by 2. v0.6 and v0.8 are unchanged.
+- Checked against the stored raw accounts of 1, 4, 5 and 6 Dec: 0 rows fail a check. On 6 Dec, 181 launches hold the default 900,000 tokens and 2 hold 3,000,000.
+- `MD_COMMIT` (the futarchy admin-path claims) stays at 74aec75: those claims were checked at that commit.
+
 
 ## 2026-11-17: shipped work from the GitHub API, as counts
 
