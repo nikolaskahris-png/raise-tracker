@@ -1,11 +1,11 @@
 // Loads every input file and joins them into the shape the pages render.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { sum, type Micro } from './money.ts';
 import {
-  FLOW_CLASSES, parseCommits, parseFlows, parseProjects, parseShipped, parseNames, parseReadings, parseRaises, parseScanReport, parseTreasury, parseTreasuryReport,
-  type CommitRow, type Project, type ShippedRow, type PressName, type Reading, type Flow, type FlowClass, type Raise, type ScanReport, type TreasuryReport, type TreasuryRow, type UndecodedLaunch,
+  FLOW_CLASSES, parseCommits, parseFlows, parseProjects, parseShipped, parseNames, parseReadings, parseMarket, parseRaises, parseScanReport, parseTreasury, parseTreasuryReport,
+  type CommitRow, type MarketRow, type Project, type ShippedRow, type PressName, type Reading, type Flow, type FlowClass, type Raise, type ScanReport, type TreasuryReport, type TreasuryRow, type UndecodedLaunch,
 } from './schema.ts';
 
 export { MIN_REAL_RAISE } from './constants.ts';
@@ -21,6 +21,8 @@ export type Inputs = {
   readonly readings: ReadonlyMap<string, Reading>;
   readonly commits: readonly CommitRow[];
   readonly shipped: readonly ShippedRow[];
+  /** Token price and pool liquidity per company (market.csv); empty when the scan has not written the file yet. */
+  readonly market: readonly MarketRow[];
   readonly projects: readonly Project[];
   /** sha256 of raises.csv exactly as the site read it (line endings normalised to LF, as the scan wrote it). */
   readonly raisesCsvSha: string;
@@ -39,6 +41,7 @@ export function readInputs(dataDir: string, registryDir: string): Inputs {
     readings: parseReadings(readFileSync(join(registryDir, 'names.json'), 'utf8')),
     commits: parseCommits(f('commits-monthly.csv')),
     shipped: parseShipped(f('shipped.csv')),
+    market: existsSync(join(dataDir, 'market.csv')) ? parseMarket(f('market.csv')) : [],
     projects: parseProjects(readFileSync(join(registryDir, 'projects.json'), 'utf8')),
   };
 }
@@ -122,6 +125,7 @@ export type Company = {
   readonly reading: Reading | null;
   readonly code: CodeInfo;
   readonly shipped: Shipped | null;
+  readonly market: MarketRow | null; // null: no market.csv row for this company
 };
 
 export type Site = {
@@ -188,7 +192,7 @@ export function buildSite(inputs: Inputs): Site {
         const totalOut = -sum(flows.filter((f) => f.usdc < 0n).map((f) => f.usdc));
         treasury = { row, flows, byClass, totalIn, totalOut, net: totalIn - totalOut };
       }
-      return { raise: r, name, displayName, treasury, reading: inputs.readings.get(r.mint) ?? null, code: codeOf(r.mint, inputs.projects, inputs.commits), shipped: shippedOf(r.mint, inputs.shipped), problem: row ? null : problemFor(r.metadataSymbol ?? r.mint.slice(0, 8)) ?? problemFor(r.mint.slice(0, 8)) };
+      return { raise: r, name, displayName, treasury, reading: inputs.readings.get(r.mint) ?? null, code: codeOf(r.mint, inputs.projects, inputs.commits), shipped: shippedOf(r.mint, inputs.shipped), market: inputs.market.find((m) => m.mint === r.mint) ?? null, problem: row ? null : problemFor(r.metadataSymbol ?? r.mint.slice(0, 8)) ?? problemFor(r.mint.slice(0, 8)) };
     })
     .sort((a, b) => Number((b.raise.raised ?? 0n) - (a.raise.raised ?? 0n)) || a.raise.mint.localeCompare(b.raise.mint));
 

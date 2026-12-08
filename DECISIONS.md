@@ -9,6 +9,19 @@ MetaDAO added `damm_v2_liquidity_token_amount` (u64, tokens put one-sided into t
 - Checked against the stored raw accounts of 1, 4, 5 and 6 Dec: 0 rows fail a check. On 6 Dec, 181 launches hold the default 900,000 tokens and 2 hold 3,000,000.
 - `MD_COMMIT` (the futarchy admin-path claims) stays at 74aec75: those claims were checked at that commit.
 
+## 2026-12-08: token price and pool liquidity from the DAO account onchain
+
+| Source | Used for | Allowed? | Basis |
+|---|---|---|---|
+| The futarchy `Dao` account we already read (Solana RPC), its spot pool reserves. Method from [`metaDAOproject/futarchy-external-api`](https://github.com/metaDAOproject/futarchy-external-api/blob/master/src/services/priceService.ts) (MIT), `src/services/priceService.ts` | `price_usdc` = the **spot** pool's quote reserve / base reserve, decimals adjusted; `pool_usdc` = the USDC in the pool, **1×** (not their `calculateLiquidityUSD`, which doubles it): the spot pool's USDC reserve, plus the pass pool's while a proposal is live. Written to `data/market.csv` at each scan | ✅ | Public blockchain; the method is MIT-licensed code, read and re-implemented (`collector/decode.py`, `scripts/decode.mjs`), not used as a service. No price comes from a third-party site |
+| `jup.ag` (Jupiter) | A **link** "Trade" on each company page, to `jup.ag/tokens/{mint}`. The browser makes no request to Jupiter | ✅ link only | A link is a navigation by the visitor, like the explorer links. Once, by hand (2026-12-08), Jupiter's public price endpoint was read to check our price within 1% for the test fixture; nothing collects from it |
+
+A DAO whose spot pool is empty, or whose quote token is not USDC, gets no price (the row says why). The price is the pool's last state at the scan, not a quote you can trade at.
+
+**While a proposal is live** (`PoolState::Futarchy`, tag 1) the decoder reads the pass pool too, not only the spot pool. Source, `metaDAOproject/programs` develop: `launch_proposal.rs` lines 161–186 move **half** of the spot reserves into the pass/fail pools (`base_to_lp = spot.base_reserves / 2`, `quote_to_lp = …`); the spot pool keeps the other half and is not emptied. `futarchy_amm.rs` `get_total_reserves` counts a DAO's total as spot + conditional. So USDC in pool = `spot.quote_reserves + pass.quote_reserves` (fee balances not counted); the price stays the spot pool's. The page says "a proposal is live" when `pool_state` is `futarchy`. Pinned by a synthetic Futarchy-state Dao in both `tests/test_decode.py` and `scripts/test/market.test.mjs` (same values). Not yet seen live: 0 of 101 DAOs on 8 Dec.
+
+**Label (decision of Nikolas, 2026-12-08):** the page says **"USDC in pool: $Y"** (1×, what you can read straight off the pool, comparable with Jupiter's "liquidity"), not "Pool liquidity" at 2×. The earlier 2× figure was the pool's value at its own price, about twice what Jupiter shows.
+
 ## 2026-11-17: shipped work from the GitHub API, as counts
 
 | Source | Used for | Allowed? | Basis |
