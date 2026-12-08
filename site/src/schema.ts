@@ -564,7 +564,8 @@ export type MarketRow = {
   readonly ticker: string;
   readonly mint: string;
   readonly price: string | null; // USDC per token, 12 decimals
-  readonly liquidity: Micro | null; // 2 x the pool's USDC reserve
+  readonly poolUsdc: Micro | null; // the USDC in the pool, 1x: the spot pool's USDC reserve plus the pass pool's while a proposal is live
+  readonly poolState: 'spot' | 'futarchy' | ''; // futarchy = a proposal is live; '' = the account was not decoded
   readonly scannedAt: Date;
   readonly dao: string;
   readonly slot: number;
@@ -574,19 +575,20 @@ export type MarketRow = {
 export function parseMarket(text: string): readonly MarketRow[] {
   const F = 'market.csv';
   const { header, rows } = parseCsv(text, F);
-  requireColumns(F, header, ['ticker', 'mint', 'price_usdc', 'liquidity_usdc', 'scanned_at', 'dao', 'slot', 'note']);
+  requireColumns(F, header, ['ticker', 'mint', 'price_usdc', 'pool_usdc', 'scanned_at', 'dao', 'slot', 'pool_state', 'note']);
   const seen = new Set<string>();
   return rows.map((r) => {
     const mint = addr(F, r, 'mint');
     if (seen.has(mint)) throw at(F, r, 'mint', `${mint} appears twice`);
     seen.add(mint);
-    const price = r.get('price_usdc'), liq = r.get('liquidity_usdc');
+    const price = r.get('price_usdc'), liq = r.get('pool_usdc'), poolState = r.get('pool_state');
+    if (poolState !== '' && poolState !== 'spot' && poolState !== 'futarchy') throw at(F, r, 'pool_state', `unknown pool state "${poolState}"`);
     if ((price === '') !== (liq === '')) throw at(F, r, 'price_usdc', 'price and liquidity are both given or both empty');
     if (price !== '' && !/^\d+\.\d{12}$/.test(price)) throw at(F, r, 'price_usdc', `not a decimal with 12 places: "${price}"`);
     if (price !== '' && /^0\.0{12}$/.test(price)) throw at(F, r, 'price_usdc', 'a price of zero is written as empty');
     if (price === '' && r.get('note') === '') throw at(F, r, 'note', 'no price and no reason');
     return {
-      ticker: req(F, r, 'ticker'), mint, price: price === '' ? null : price, liquidity: liq === '' ? null : money(F, r, 'liquidity_usdc'),
+      ticker: req(F, r, 'ticker'), mint, price: price === '' ? null : price, poolUsdc: liq === '' ? null : money(F, r, 'pool_usdc'), poolState,
       scannedAt: time(F, r, 'scanned_at'), dao: addr(F, r, 'dao'), slot: int(F, r, 'slot'), note: r.get('note'),
     };
   });

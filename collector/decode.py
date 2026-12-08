@@ -60,7 +60,6 @@ class Reader:
 
 
 TWAP_ORACLE_LEN = 16 + 8 + 8 + 16 * 4 + 4  # 100
-POOL_LEN = TWAP_ORACLE_LEN + 8 * 4          # 132
 
 
 def read_pool(r: Reader) -> dict:
@@ -71,44 +70,49 @@ def read_pool(r: Reader) -> dict:
 
 
 def read_pool_state(r: Reader):
-    """PoolState: Spot{spot} or Futarchy{spot, pass, fail}. Returns (kind, spot pool). pass/fail are skipped: only the spot pool is read."""
+    """PoolState: Spot{spot} or Futarchy{spot, pass, fail}. Returns (kind, spot, pass, fail); pass and fail are None in the spot state.
+    A proposal is live exactly when the state is Futarchy: launch_proposal.rs (lines 161-186) moves HALF of the spot reserves into the pass and
+    fail pools (base_to_lp = spot.base_reserves / 2, quote_to_lp = spot.quote_reserves / 2); the spot pool keeps the other half and is not emptied."""
     tag = r.u8()
     if tag == 0:      # Spot { spot }
-        return "spot", read_pool(r)
+        return "spot", read_pool(r), None, None
     if tag == 1:      # Futarchy { spot, pass, fail }
         spot = read_pool(r)
-        r.take(POOL_LEN * 2)
-        return "futarchy", spot
+        pass_pool = read_pool(r)
+        fail_pool = read_pool(r)
+        return "futarchy", spot, pass_pool, fail_pool
     raise ValueError(f"bad PoolState tag {tag}")
 
 
 def spot_price_usdc(spot: dict, base_decimals: int, quote_decimals: int = 6):
     """Quote units per base unit, decimal-adjusted: quote_reserves / base_reserves * 10^(base_dec - quote_dec).
     Method from github.com/metaDAOproject/futarchy-external-api (MIT) src/services/priceService.ts calculatePrice.
-    None when either reserve is zero (the spot pool is empty, e.g. its liquidity sits in a live proposal's pass/fail pools)."""
+    Always from the SPOT pool, also while a proposal is live. None when either spot reserve is zero (the chain then shows no spot price)."""
     q, b = spot["quote_reserves"], spot["base_reserves"]
     if q == 0 or b == 0:
         return None
     return q * 10 ** base_decimals / (b * 10 ** quote_decimals)
 
 
-def spot_liquidity_usdc(spot: dict, quote_decimals: int = 6):
-    """2 x the quote (USDC) reserve, as the same file's calculateLiquidityUSD does ("for stablecoin pairs, liquidity = 2 * quoteReserves").
-    It is the pool's value at its own price, not the amount a trader could move."""
-    if spot["quote_reserves"] == 0:
+def pool_usdc(spot: dict, pass_pool: dict | None = None, quote_decimals: int = 6):
+    """The USDC in the DAO's pool: the spot pool's USDC reserve, plus the pass pool's while a proposal is live.
+    futarchy_amm.rs get_total_reserves counts the DAO's total as spot + conditional; the pass and fail pools were each funded with the same half of the
+    spot reserves, so one of them (pass) is the other half of the total. Fee balances are not counted. None when the spot pool is empty (no price)."""
+    if spot["quote_reserves"] == 0 or spot["base_reserves"] == 0:
         return None
-    return 2 * spot["quote_reserves"] / 10 ** quote_decimals
+    quote = spot["quote_reserves"] + (pass_pool["quote_reserves"] if pass_pool else 0)
+    return quote / 10 ** quote_decimals
 
 
 def decode_dao(raw: bytes) -> dict:
     if raw[:8] != DAO_DISC:
         raise ValueError("not a Dao account")
     r = Reader(raw, 8)
-    pool_state, spot_pool = read_pool_state(r)
+    pool_state, spot_pool, pass_pool, fail_pool = read_pool_state(r)
     r.u128()                      # total_liquidity
     r.pubkey(); r.pubkey()        # amm base/quote mint (same as dao)
     r.pubkey(); r.pubkey()        # amm vaults
-    out = {"pool_state": pool_state, "spot_pool": spot_pool}
+    out = {"pool_state": pool_state, "spot_pool": spot_pool, "pass_pool": pass_pool, "fail_pool": fail_pool}
     out["nonce"] = r.u64()
     out["dao_creator"] = r.pubkey()
     r.u8()                        # pda_bump

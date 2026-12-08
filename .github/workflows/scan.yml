@@ -52,6 +52,8 @@ jobs:
         run: node scripts/treasury.mjs
       - name: Read token price and pool liquidity
         if: always() && steps.fresh.outputs.skip != 'true'
+        # A failed price read must not make the whole scan look failed on the site: market.csv then keeps the previous hour's rows, each with its own scanned_at.
+        continue-on-error: true
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
         run: node scripts/market.mjs

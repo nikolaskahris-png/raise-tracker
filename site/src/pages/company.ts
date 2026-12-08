@@ -135,7 +135,8 @@ ${t && t.row.spendingLimitNow !== null && t.row.spendingLimitAccount ? cell('Tea
 export const jupiterUrl = (mint: string): string => `https://jup.ag/tokens/${mint}`;
 
 /**
- * Token price and pool liquidity, read from the DAO account at the scan. Both figures open that account on the explorer.
+ * Token price and the USDC in the pool, read from the DAO account at the scan. Both figures open that account on the explorer.
+ * While a proposal is live (pool state futarchy) half of the spot reserves sit in the pass/fail pools, so the USDC counts the pass pool too; the page says so.
  * Nothing is shown for a company without a market.csv row (older data); a company whose pool is empty says so instead of a price.
  */
 function market(c: Company): string {
@@ -143,16 +144,17 @@ function market(c: Company): string {
   if (!m) return '';
   const when = date(m.scannedAt, 'minute');
   const src = { kind: 'account', address: m.dao } as const;
-  if (m.price === null || m.liquidity === null) {
+  const live = m.poolState === 'futarchy' ? ' <span class="soft">· a proposal is live</span>' : '';
+  if (m.price === null || m.poolUsdc === null) {
     return `<section class="wrap" style="padding-top:28px"><div class="card" style="padding:16px 24px;max-width:760px"><div style="font-size:15px">Price at scan ${when}: <b>no price</b> <span class="soft">· ${esc(m.note)}</span></div></div></section>`;
   }
   return `<section class="wrap" style="padding-top:28px"><div class="card" style="padding:16px 24px;max-width:760px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:15px">
 <span>Price at scan ${when}: ${fig(fmtPrice(m.price), src, { exact: `${m.price} USDC`, style: 'font-weight:600' })}</span>
-<span>Pool liquidity: ${fig(fmtUsd(m.liquidity, { decimals: 0 }), src, { exact: `${microToDecimal(m.liquidity)} USDC`, style: 'font-weight:600' })}</span>
+<span>USDC in pool: ${fig(fmtUsd(m.poolUsdc, { decimals: 0 }), src, { exact: `${microToDecimal(m.poolUsdc)} USDC`, style: 'font-weight:600' })}</span>${live}
 <a class="btn btn-light" href="${jupiterUrl(m.mint)}" rel="noopener" title="Opens the token's page on Jupiter. This site does not contact Jupiter">Trade on Jupiter ↗</a>
 </div>
-<p class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.5">Read from this DAO's own spot pool in the DAO account: USDC reserve divided by token reserve. Liquidity is twice the pool's USDC reserve, the pool's value at its own price, not the amount a trader could move. The price is the pool's state at the scan, not a quote.</p>
+<p class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.5">Read from the DAO account: the price is the spot pool's USDC reserve divided by its token reserve. USDC in pool is the USDC the pool holds, counted once: the spot pool's USDC reserve, plus the pass pool's while a proposal is live (then half of the spot reserves sit in the pass and fail pools). It is not the amount a trader could move. The price is the pool's state at the scan, not a quote.</p>
 </div></section>`;
 }
 
