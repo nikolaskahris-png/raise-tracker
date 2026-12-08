@@ -96,3 +96,38 @@ export function checks(d, discOk) {
   if (d.minimum_raise_amount > 0n && d.monthly_spending_limit_amount * 6n > d.minimum_raise_amount) c.push('budget_over_1_6');
   return c;
 }
+
+// --- MetaDAO futarchy `Dao` account: the spot pool (same layout as collector/decode.py read_pool_state) ---
+// Layout: github.com/metaDAOproject/programs, programs/futarchy/src/state/futarchy_amm.rs: the Dao starts with a FutarchyAmm { state: PoolState, ... };
+// PoolState is Spot{spot} (tag 0) or Futarchy{spot, pass, fail} (tag 1); a Pool is TwapOracle (100 bytes) then quote_reserves, base_reserves,
+// quote_protocol_fee_balance, base_protocol_fee_balance (u64 each). Only the spot pool is read.
+export const DAO_DISCRIMINATOR = createHash('sha256').update('account:Dao').digest().subarray(0, 8);
+const TWAP_ORACLE_LEN = 100;
+export function decodeDaoSpotPool(data) {
+  const buf = Buffer.from(data);
+  if (!buf.subarray(0, 8).equals(DAO_DISCRIMINATOR)) throw new Error('not a Dao account');
+  const tag = buf[8];
+  if (tag !== 0 && tag !== 1) throw new Error(`bad PoolState tag ${tag}`);
+  const o = 9 + TWAP_ORACLE_LEN;
+  if (buf.length < o + 32) throw new Error('Dao account too short for a pool');
+  const end = 9 + (tag === 0 ? 132 : 132 * 3) + 16; // after the pool(s) and total_liquidity (u128): amm base mint, amm quote mint
+  if (buf.length < end + 64) throw new Error('Dao account too short for its mints');
+  return {
+    pool_state: tag === 0 ? 'spot' : 'futarchy',
+    quote_reserves: buf.readBigUInt64LE(o), base_reserves: buf.readBigUInt64LE(o + 8),
+    quote_protocol_fee_balance: buf.readBigUInt64LE(o + 16), base_protocol_fee_balance: buf.readBigUInt64LE(o + 24),
+    base_mint: b58e(buf.subarray(end, end + 32)), quote_mint: b58e(buf.subarray(end + 32, end + 64)),
+  };
+}
+
+// Price and liquidity from the spot pool's reserves, exact integer arithmetic. Method: github.com/metaDAOproject/futarchy-external-api (MIT),
+// src/services/priceService.ts: price = quote_reserves / base_reserves * 10^(base_decimals - quote_decimals); liquidity = 2 * quote_reserves / 10^quote_decimals.
+// Returns null for an empty pool (either reserve zero): the chain then shows no spot price.
+const fixed = (num, den, places) => { const s = (num * 10n ** BigInt(places) / den).toString().padStart(places + 1, '0'); return `${s.slice(0, -places)}.${s.slice(-places)}`; };
+export function spotMarket({ quote_reserves, base_reserves }, baseDecimals, quoteDecimals = 6) {
+  if (quote_reserves === 0n || base_reserves === 0n) return null;
+  return {
+    price_usdc: fixed(quote_reserves * 10n ** BigInt(baseDecimals), base_reserves * 10n ** BigInt(quoteDecimals), 12),
+    liquidity_usdc: fixed(2n * quote_reserves, 10n ** BigInt(quoteDecimals), 2),
+  };
+}

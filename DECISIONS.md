@@ -9,6 +9,15 @@ MetaDAO added `damm_v2_liquidity_token_amount` (u64, tokens put one-sided into t
 - Checked against the stored raw accounts of 1, 4, 5 and 6 Dec: 0 rows fail a check. On 6 Dec, 181 launches hold the default 900,000 tokens and 2 hold 3,000,000.
 - `MD_COMMIT` (the futarchy admin-path claims) stays at 74aec75: those claims were checked at that commit.
 
+## 2026-12-08: token price and pool liquidity from the DAO account onchain
+
+| Source | Used for | Allowed? | Basis |
+|---|---|---|---|
+| The futarchy `Dao` account we already read (Solana RPC), its spot pool reserves. Method from [`metaDAOproject/futarchy-external-api`](https://github.com/metaDAOproject/futarchy-external-api/blob/master/src/services/priceService.ts) (MIT), `src/services/priceService.ts` | `price_usdc` = quote reserve / base reserve, decimals adjusted; `liquidity_usdc` = 2 × the USDC reserve (their `calculateLiquidityUSD`: the pool's value at its own price, not the amount a trader could move). Written to `data/market.csv` at each scan | ✅ | Public blockchain; the method is MIT-licensed code, read and re-implemented (`collector/decode.py`, `scripts/decode.mjs`), not used as a service. No price comes from a third-party site |
+| `jup.ag` (Jupiter) | A **link** "Trade" on each company page, to `jup.ag/tokens/{mint}`. The browser makes no request to Jupiter | ✅ link only | A link is a navigation by the visitor, like the explorer links. Once, by hand (2026-12-08), Jupiter's public price endpoint was read to check our price within 1% for the test fixture; nothing collects from it |
+
+A DAO whose spot pool is empty, or whose quote token is not USDC, gets no price (the row says why). The price is the pool's last state at the scan, not a quote you can trade at.
+
 ## 2026-11-17: shipped work from the GitHub API, as counts
 
 | Source | Used for | Allowed? | Basis |

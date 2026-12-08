@@ -1,6 +1,6 @@
 import { publicCodeSection } from './code.ts';
 import { addrUrl, chip, date, duration, esc, fig, label, txUrl } from '../fig.ts';
-import { fmtInt, fmtUsd, microToDecimal, pct, ratio, sum, type Micro } from '../money.ts';
+import { fmtInt, fmtPrice, fmtUsd, microToDecimal, pct, ratio, sum, type Micro } from '../money.ts';
 import { addr, page, url, type Ctx } from '../layout.ts';
 import type { Company, Site, Treasury } from '../model.ts';
 import { IDENTIFICATION_NOTE, TRACK_SHORT } from '../tracks.ts';
@@ -129,6 +129,31 @@ ${t ? cell('In the treasury at the scan', big(fmtUsd(t.net, { decimals: 2 }), { 
 ${t && t.row.spendingLimitNow !== null && t.row.spendingLimitAccount ? cell('Team budget limit now', big(fmtUsd(t.row.spendingLimitNow), { kind: 'account', address: t.row.spendingLimitAccount }), `per month · was ${fig(fmtUsd(r.monthlyBudget), { kind: 'account', address: r.launch })} at launch`) : cell('Team budget at launch', big(fmtUsd(r.monthlyBudget), { kind: 'account', address: r.launch }), 'per month, set in the launch account')}
 </div>
 </section>`;
+}
+
+/** Jupiter's page for the token. Only a link: the visitor's browser contacts no third party from this site (DECISIONS.md, 2026-12-08). */
+export const jupiterUrl = (mint: string): string => `https://jup.ag/tokens/${mint}`;
+
+/**
+ * Token price and pool liquidity, read from the DAO account at the scan. Both figures open that account on the explorer.
+ * Nothing is shown for a company without a market.csv row (older data); a company whose pool is empty says so instead of a price.
+ */
+function market(c: Company): string {
+  const m = c.market;
+  if (!m) return '';
+  const when = date(m.scannedAt, 'minute');
+  const src = { kind: 'account', address: m.dao } as const;
+  if (m.price === null || m.liquidity === null) {
+    return `<section class="wrap" style="padding-top:28px"><div class="card" style="padding:16px 24px;max-width:760px"><div style="font-size:15px">Price at scan ${when}: <b>no price</b> <span class="soft">· ${esc(m.note)}</span></div></div></section>`;
+  }
+  return `<section class="wrap" style="padding-top:28px"><div class="card" style="padding:16px 24px;max-width:760px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:15px">
+<span>Price at scan ${when}: ${fig(fmtPrice(m.price), src, { exact: `${m.price} USDC`, style: 'font-weight:600' })}</span>
+<span>Pool liquidity: ${fig(fmtUsd(m.liquidity, { decimals: 0 }), src, { exact: `${microToDecimal(m.liquidity)} USDC`, style: 'font-weight:600' })}</span>
+<a class="btn btn-light" href="${jupiterUrl(m.mint)}" rel="noopener" title="Opens the token's page on Jupiter. This site does not contact Jupiter">Trade on Jupiter ↗</a>
+</div>
+<p class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.5">Read from this DAO's own spot pool in the DAO account: USDC reserve divided by token reserve. Liquidity is twice the pool's USDC reserve, the pool's value at its own price, not the amount a trader could move. The price is the pool's state at the scan, not a quote.</p>
+</div></section>`;
 }
 
 /**
@@ -388,6 +413,7 @@ export function companyPage(ctx: Ctx, _site: Site, c: Company): string {
   const body = [
     header(ctx, c, t ? t.flows.length : null),
     stats(ctx, c),
+    market(c),
     publicCodeSection(ctx, c),
     t ? raiseToTreasury(ctx, c, t) : '',
     t ? whereItWent(ctx, t, c.displayName) : notRead(c),

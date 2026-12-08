@@ -1,5 +1,5 @@
 // Build: read data → check every invariant → render pages → write dist/. Any failure exits non-zero and nothing is written.
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -73,6 +73,7 @@ for (const c of site.companies) {
 }
 mkdirSync(join(out, 'data'), { recursive: true });
 for (const f of ['raises.csv', 'treasury.csv', 'treasury-flows.csv', 'commits-monthly.csv', 'shipped.csv', 'scan-report.md', 'treasury-report.md']) copyFileSync(join(dataDir, f), join(out, 'data', f));
+for (const f of ['market.csv']) if (existsSync(join(dataDir, f))) copyFileSync(join(dataDir, f), join(out, 'data', f)); // written by the scan from its second version on
 write('methodology/index.html', methodologyPage(ctx, site)); // last: lists every formula the other pages used
 // One page per Σ figure. Writing a list page can register no new list (its totals open itself), but loop to be sure.
 const written = new Set<string>();

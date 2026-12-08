@@ -50,6 +50,11 @@ jobs:
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
         run: node scripts/treasury.mjs
+      - name: Read token price and pool liquidity
+        if: always() && steps.fresh.outputs.skip != 'true'
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/market.mjs
       - name: Commit data
         if: always() && steps.fresh.outputs.skip != 'true'
         run: |

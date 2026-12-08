@@ -553,3 +553,41 @@ export function parseShipped(text: string): readonly ShippedRow[] {
     };
   });
 }
+
+// ---- market.csv ------------------------------------------------------------------------------------
+
+/**
+ * A company's token price and pool liquidity as read from its DAO account at one scan (scripts/market.mjs).
+ * `price` and `liquidity` are exact decimal strings, null when the chain shows none (the row's `note` says why).
+ */
+export type MarketRow = {
+  readonly ticker: string;
+  readonly mint: string;
+  readonly price: string | null; // USDC per token, 12 decimals
+  readonly liquidity: Micro | null; // 2 x the pool's USDC reserve
+  readonly scannedAt: Date;
+  readonly dao: string;
+  readonly slot: number;
+  readonly note: string;
+};
+
+export function parseMarket(text: string): readonly MarketRow[] {
+  const F = 'market.csv';
+  const { header, rows } = parseCsv(text, F);
+  requireColumns(F, header, ['ticker', 'mint', 'price_usdc', 'liquidity_usdc', 'scanned_at', 'dao', 'slot', 'note']);
+  const seen = new Set<string>();
+  return rows.map((r) => {
+    const mint = addr(F, r, 'mint');
+    if (seen.has(mint)) throw at(F, r, 'mint', `${mint} appears twice`);
+    seen.add(mint);
+    const price = r.get('price_usdc'), liq = r.get('liquidity_usdc');
+    if ((price === '') !== (liq === '')) throw at(F, r, 'price_usdc', 'price and liquidity are both given or both empty');
+    if (price !== '' && !/^\d+\.\d{12}$/.test(price)) throw at(F, r, 'price_usdc', `not a decimal with 12 places: "${price}"`);
+    if (price !== '' && /^0\.0{12}$/.test(price)) throw at(F, r, 'price_usdc', 'a price of zero is written as empty');
+    if (price === '' && r.get('note') === '') throw at(F, r, 'note', 'no price and no reason');
+    return {
+      ticker: req(F, r, 'ticker'), mint, price: price === '' ? null : price, liquidity: liq === '' ? null : money(F, r, 'liquidity_usdc'),
+      scannedAt: time(F, r, 'scanned_at'), dao: addr(F, r, 'dao'), slot: int(F, r, 'slot'), note: r.get('note'),
+    };
+  });
+}

@@ -113,3 +113,21 @@ export function pctWhole(part: Micro, whole: Micro): string {
   const p = (part * 100n * 2n + whole) / (whole * 2n);
   return p === 0n ? '<1%' : `${p}%`;
 }
+
+/**
+ * A token price (an exact decimal string with up to 12 places) in dollars, rounded to 4 significant digits, exact integer arithmetic:
+ * $0.2261, $0.00002957, $12.35. Prices of small tokens need the extra places that fmtUsd would round away. The exact string belongs in the figure's title.
+ */
+export function fmtPrice(price: string): string {
+  const m = /^(\d+)(?:\.(\d{1,12}))?$/.exec(price);
+  if (!m) throw new Error(`not a price: "${price}"`);
+  const frac = (m[2] ?? '').padEnd(12, '0');
+  const full = BigInt((m[1] ?? '0') + frac);
+  const len = full.toString().length;
+  const drop = Math.max(0, len - 4);
+  const unit = 10n ** BigInt(drop);
+  const rounded = ((full + unit / 2n) / unit) * unit;
+  const s = rounded.toString().padStart(13, '0');
+  const whole = s.slice(0, -12), dec = s.slice(-12).replace(/0+$/, '');
+  return `$${group(BigInt(whole))}${dec ? `.${dec}` : ''}`;
+}
