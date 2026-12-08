@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-12-09: proposal text goes to Claude Haiku 5.5 (Anthropic Message Batches API) to fill five fields; code checks every quote
+
+| Service | Used for | Allowed? | Basis |
+|---|---|---|---|
+| Anthropic API, Message Batches, model `claude-haiku-5-5` (`collector/extract.py`) | Sends the text of one proposal (read from its metadao.fi decision page under the 2026-12-08 permission) and gets back five fields (amount, token, recipient, purpose, deadline), each `{value, quote}` | Yes, once the saved copy of MetaDAO's permission is in `erevna/` and `ANTHROPIC_API_KEY` is set | Our own account and key (`.env` locally, a GitHub secret in Actions; never in the repo). The model only copies; **code decides what is kept**: a field survives only if its quote occurs word for word in the page text, otherwise it is null. Quotes are 3 to 300 characters. Nothing from the model is shown without its quote and the link to the decision page |
+
+- The page text is kept only in `.cache/proposal-text/` (git-ignored), never in `data/` or `site/`. `registry/proposal-fields.json` holds our fields and short quotes only.
+- Incremental: a proposal is sent to the model only when it has no entry or the hash of its text changed; the earlier extraction is kept under `previous`.
+- No key = the step is skipped with a message and the scan does not fail.
+- "Asked -> Done" (`collector/match.py`) uses only data we already hold. A transfer counts as the proposal's payment only if the amount is within 1%, it came after voting ended, and either the text gives the receiving wallet address or the chain links the transfer to that proposal. An equal amount alone is shown as "not confirmed", never as a match. No judgement and no score.
+
 ## 2026-12-08: token price and pool liquidity from the DAO account onchain
 
 | Source | Used for | Allowed? | Basis |
