@@ -154,5 +154,31 @@ def decode_dao(raw: bytes) -> dict:
     return out
 
 
+PROPOSAL_STATES = ["Draft", "Pending", "Passed", "Failed", "Removed"]
+
+
+def decode_proposal_prefix(raw: bytes) -> dict:
+    """The start of a futarchy Proposal account (state/proposal.rs), up to squads_proposal. Same walk as
+    scripts/classify.mjs decodeProposalPrefix. `state` is a Borsh enum where Draft carries a u64, so the offset after it varies.
+    enqueued_timestamp and duration_seconds are kept so a caller can say when voting ended (enqueued + duration)."""
+    if raw[:8] != PROPOSAL_DISC:
+        raise ValueError("not a Proposal account")
+    r = Reader(raw, 8)
+    out = {"number": r.u32(), "proposer": r.pubkey(), "enqueued": r.i64()}
+    tag = r.u8()
+    if tag > 4:
+        raise ValueError(f"bad proposal state {tag}")
+    if tag == 0:
+        r.u64()
+    out["state"] = PROPOSAL_STATES[tag]
+    r.pubkey(); r.pubkey()        # base_vault, quote_vault
+    out["dao"] = r.pubkey()
+    r.u8()                        # pda_bump
+    r.pubkey()                    # question
+    out["duration_seconds"] = r.u32()
+    out["squads_proposal"] = r.pubkey()
+    return out
+
+
 def decode_b64(b64: str) -> bytes:
     return base64.b64decode(b64)
