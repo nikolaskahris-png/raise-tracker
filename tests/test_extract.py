@@ -39,7 +39,7 @@ def test_a_quote_that_is_not_in_the_text_makes_the_field_null():
     bad = dict(GOOD, amount={"value": "$150,000", "quote": "We ask for $150,000 USDC"})
     fields, dropped = ex.verify_fields(bad, TEXT)
     assert fields["amount"] is None and ("amount", "quote not found in the text") in dropped
-    assert fields["token"] is not None                       # the other fields are judged on their own
+    assert fields["purpose"] is not None                     # the other fields are judged on their own
 
 
 @pytest.mark.parametrize("quote", [
@@ -94,8 +94,9 @@ def test_a_value_that_is_not_inside_its_quote_makes_the_field_null():
                recipient={"value": WALLET, "quote": "to pay the engineers"})
     fields, dropped = ex.verify_fields(bad, TEXT)
     assert fields["amount"] is None and fields["recipient"] is None
-    assert dict(dropped) == {"amount": "value not in quote", "recipient": "value not in quote"}
-    assert fields["token"] is not None and fields["deadline"] is not None      # the others are judged on their own
+    assert dict(dropped) == {"amount": "value not in quote", "recipient": "value not in quote",
+                             "token": "token not in amount quote"}               # no amount quote left to anchor the token
+    assert fields["deadline"] is not None                                         # the others are judged on their own
 
 
 @pytest.mark.parametrize("name,value,quote", [
@@ -188,7 +189,8 @@ def test_batch_round_trip_with_a_fake_api():
     assert res["status"] == "done" and res["batch_id"] == "msgbatch_1"
     assert [r["custom_id"] for r in http.sent] == ["A", "B", "C", "D"]
     assert set(res["extracted"]) == {"A"}
-    assert res["extracted"]["A"]["fields"]["amount"] is None and res["extracted"]["A"]["fields"]["token"]["value"] == "USDC"
+    assert res["extracted"]["A"]["fields"]["amount"] is None and res["extracted"]["A"]["fields"]["token"] is None   # no amount quote: no token
+    assert ("token", "token not in amount quote") in res["extracted"]["A"]["dropped"] and res["extracted"]["A"]["fields"]["recipient"]["value"]
     assert res["failed"] == {"B": "errored", "C": "parse: not JSON: Expecting value: line 1 column 1 (char 0)", "D": "stop_reason max_tokens"}
     assert res["usage"] == {"input_tokens": 3000, "output_tokens": 300}     # A, C and D succeeded at the API level
     assert all(c[2] == "sk-test" for c in http.calls) and http.polls == 2
@@ -301,3 +303,203 @@ def test_a_request_that_could_not_be_created_leaves_no_open_batch(tmp_path):
     with pytest.raises(AssertionError):
         ex.run_batch({"A": TEXT}, client=c, batch_dir=bd)
     assert _saved(bd) == []
+
+
+# --- the Gemini review of PR #45 (9/12, checked by Opus): each test below FAILED before its fix ---------------------------
+
+def _one(name, value, quote, text=None):
+    return ex.verify_fields({name: {"value": value, "quote": quote}}, text or quote)
+
+
+@pytest.mark.parametrize("value,quote", [
+    ("$105", "We ask for $105,000 USDC"),              # the confirmed case: a prefix of a longer number
+    ("105", "We ask for $105,000 USDC"),
+    ("$105,000", "We ask for $105,000.50 USDC"),        # decimals continue the number
+    ("$105", "We ask for $105k"),
+    ("$105", "We ask for $105K USDC"),
+    ("$1.2", "We ask for $1.2M USDC"),
+    ("$1.2", "We ask for $1.2m"),
+    ("$105", "We ask for $105 k USDC"),                 # the suffix after a space
+    ("$105", "We ask for $105 M USDC"),
+    ("$105", "We ask for $105 million USDC"),
+    ("$105", "We ask for $105 thousand USDC"),
+    ("105,000", "We ask for $1,105,000 USDC"),          # the value is the tail of a longer number
+    ("105", "We ask for $1.105 USDC"),
+    ("$5", "We ask for $50 USDC"),                      # a digit follows
+    ("$5", "We ask for 2$5"),                           # a digit precedes
+])
+def test_amount_value_must_stand_alone_inside_its_quote(value, quote):                          # item 1
+    fields, dropped = _one("amount", value, quote)
+    assert fields["amount"] is None and dropped == [("amount", "value not in quote")]
+
+
+@pytest.mark.parametrize("value,quote", [
+    ("$105,000", "We ask for $105,000 USDC"),
+    ("$105,000", "We ask for $105,000."),                # a full stop that ends the sentence
+    ("$105,000", "We ask for $105,000, paid in two parts"),
+    ("$105,000", "We ask ($105,000)"),
+    ("$105,000", "$105,000 to pay the engineers"),
+    ("105,000", "We ask for 105,000 USDC"),
+    ("$1.2M", "We ask for $1.2M USDC"),                  # the suffix is part of the value
+    ("$105", "We ask $105,000 now, or $105 once"),       # several occurrences: one with proper edges is enough
+    ("$105,000", "We ask for $105,000 USDC. Members vote"),
+])
+def test_amount_value_with_proper_edges_survives(value, quote):
+    fields, dropped = _one("amount", value, quote)
+    assert dropped == [] and fields["amount"]["value"] == value
+
+
+@pytest.mark.parametrize("name,value,quote", [
+    ("token", "USD", "We ask for 5 USDC"),
+    ("token", "USDC", "We ask for 5 USDCx"),
+    ("token", "SOL", "We ask for 5 SOLANA"),
+    ("recipient", "8XYwAvd4xvZKXcFA8WUtDEtpfNYqGgEfkpkVA8XBBe9", "to wallet 8XYwAvd4xvZKXcFA8WUtDEtpfNYqGgEfkpkVA8XBBe9e"),
+    ("recipient", "XYwAvd4xvZKXcFA8WUtDEtpfNYqGgEfkpkVA8XBBe9e", "to wallet 8XYwAvd4xvZKXcFA8WUtDEtpfNYqGgEfkpkVA8XBBe9e"),
+    ("deadline", "31 January 2026", "by 31 January 20266"),
+    ("deadline", "1 January 2026", "by 21 January 2026"),
+])
+def test_other_values_must_not_sit_inside_a_longer_word_number_or_address(name, value, quote):
+    fields, dropped = _one(name, value, quote)
+    assert fields[name] is None and dropped == [(name, "value not in quote")]
+
+
+def test_the_edge_rule_does_not_break_the_good_sample():
+    fields, dropped = ex.verify_fields(GOOD, TEXT)
+    assert dropped == [] and all(fields[k] is not None for k in ex.FIELDS)
+
+
+AMOUNT_Q = "We ask for 100,000 META"
+TEXT2 = AMOUNT_Q + " to build. Payment is made in USDC."
+
+
+def test_the_token_must_be_inside_the_amount_quote():                                            # item 2
+    parsed = {"amount": {"value": "100,000", "quote": AMOUNT_Q}, "token": {"value": "USDC", "quote": "Payment is made in USDC"}}
+    fields, dropped = ex.verify_fields(parsed, TEXT2)
+    assert fields["token"] is None and dropped == [("token", "token not in amount quote")]
+    assert fields["amount"]["value"] == "100,000"                       # the amount itself is not touched
+    parsed["token"] = {"value": "META", "quote": AMOUNT_Q}
+    fields, dropped = ex.verify_fields(parsed, TEXT2)
+    assert dropped == [] and fields["token"]["value"] == "META"
+
+
+def test_the_token_edge_rule_applies_inside_the_amount_quote_too():
+    parsed = {"amount": {"value": "100,000", "quote": "We ask for 100,000 USDCx"}, "token": {"value": "USDC", "quote": "100,000 USDCx"}}
+    fields, dropped = ex.verify_fields(parsed, "We ask for 100,000 USDCx")
+    assert fields["token"] is None and dropped == [("token", "value not in quote")]
+    parsed = {"amount": {"value": "100,000", "quote": "We ask for 100,000 META and a USDC bonus"}, "token": {"value": "USDC", "quote": "a USDC bonus"}}
+    fields, dropped = ex.verify_fields(parsed, "We ask for 100,000 META and a USDC bonus")
+    assert dropped == [] and fields["token"]["value"] == "USDC"          # a whole-word USDC inside the amount quote counts
+
+
+def test_a_token_without_a_surviving_amount_is_dropped():
+    fields, dropped = ex.verify_fields({"token": {"value": "USDC", "quote": "$105,000 USDC"}}, TEXT)
+    assert fields["token"] is None and dropped == [("token", "token not in amount quote")]
+    fields, dropped = ex.verify_fields({"amount": None, "token": None}, TEXT)
+    assert dropped == []                                                 # nothing was given, nothing is dropped
+
+
+def test_purpose_is_stored_as_its_quote_only(tmp_path):                                          # item 3
+    parsed = dict(GOOD, purpose={"value": "SECRET-UNCHECKED-VALUE", "quote": "to pay the engineers"})
+    fields, dropped = ex.verify_fields(parsed, TEXT)
+    assert dropped == [] and fields["purpose"] == {"quote": "to pay the engineers"}
+    assert "SECRET-UNCHECKED-VALUE" not in json.dumps(fields)
+    fields, dropped = ex.verify_fields({"purpose": {"quote": "to pay the engineers"}}, TEXT)   # a value is not required
+    assert fields["purpose"] == {"quote": "to pay the engineers"}
+    fields, dropped = ex.verify_fields({"purpose": {"value": "x", "quote": "to pay the plumbers"}}, TEXT)
+    assert fields["purpose"] is None and dropped == [("purpose", "quote not found in the text")]
+    for k in ("amount", "token", "recipient", "deadline"):
+        assert set(ex.verify_fields(GOOD, TEXT)[0][k]) == {"value", "quote"}
+
+
+def test_the_prompt_allows_an_amount_only_for_a_one_time_payment():                              # item 4
+    s = ex.SYSTEM
+    assert "ONE-TIME" in s
+    for phrase in ("spending limit", "monthly", "recurring", "up to"):
+        assert phrase in s, phrase
+
+
+# --- item 14: error messages are kept; BatchError never crashes the step ---------------------------------------------------
+
+def _errored(cid, err):
+    return {"custom_id": cid, "result": {"type": "errored", "error": err}}
+
+
+def test_an_errored_result_keeps_its_type_and_message():
+    http = FakeHttp([
+        _errored("A", {"type": "error", "error": {"type": "invalid_request_error", "message": "output_config.effort: not supported"}}),
+        _errored("B", {"type": "invalid_request_error", "message": "max_tokens too large"}),
+        _errored("C", {}),
+        {"custom_id": "D", "result": {"type": "expired"}},
+        {"custom_id": "E", "result": {"type": "canceled"}},
+    ])
+    client = ex.BatchClient("sk-test", http=http, sleep=lambda s: None)
+    res = ex.run_batch({a: TEXT for a in "ABCDE"}, client=client)
+    assert res["failed"] == {"A": "errored: invalid_request_error: output_config.effort: not supported",
+                             "B": "errored: invalid_request_error: max_tokens too large",
+                             "C": "errored", "D": "expired", "E": "canceled"}
+
+
+def test_a_long_error_message_is_cut():
+    http = FakeHttp([_errored("A", {"type": "error", "error": {"type": "api_error", "message": "x" * 5000}})])
+    res = ex.run_batch({"A": TEXT}, client=ex.BatchClient("k", http=http, sleep=lambda s: None))
+    assert len(res["failed"]["A"]) < 400
+
+
+def test_a_create_error_gives_a_message_and_no_crash_and_no_open_batch(tmp_path):
+    bd = str(tmp_path / "batches")
+    said = []
+    c = Recorder(create_error=None)
+    c.create = lambda requests: (_ for _ in ()).throw(ex.BatchError("HTTP 401 POST https://api.anthropic.com/v1/messages/batches: invalid x-api-key"))
+    res = ex.run_batch({"A": TEXT}, client=c, batch_dir=bd, log=said.append)
+    assert res["status"] == "error" and "HTTP 401" in res["message"] and any("HTTP 401" in s for s in said)
+    assert _saved(bd) == []                                              # nothing was sent, so nothing is left open
+
+
+def test_a_results_error_gives_a_message_and_leaves_the_batch_file_for_a_later_run(tmp_path):
+    bd = str(tmp_path / "batches")
+    said = []
+
+    class Broken(Recorder):
+        def results(self, bid):
+            raise ex.BatchError("HTTP 503 GET https://api.anthropic.com/v1/messages/batches/msgbatch_1/results: overloaded")
+    first = Broken()
+    first.batch_dir = bd
+    res = ex.run_batch({"A": TEXT}, client=first, batch_dir=bd, log=said.append)
+    assert res["status"] == "error" and "HTTP 503" in res["message"] and "msgbatch_1" in res["message"]
+    assert [(e["batch_id"], e["status"]) for e in _saved(bd)] == [("msgbatch_1", "open")]       # kept for the next run
+    second = Recorder(create_error="a new batch was created although one is still open", results={"A": _answer()})
+    second.batch_dir = bd
+    res = ex.run_batch({"A": TEXT}, client=second, batch_dir=bd)
+    assert res["status"] == "done" and set(res["extracted"]) == {"A"} and [c[0] for c in second.calls] == ["wait", "results"]
+
+
+def test_the_api_key_is_never_part_of_a_message():
+    key = "sk-ant-SECRET-1234567890"
+    c = Recorder()
+    c.create = lambda requests: (_ for _ in ()).throw(ex.BatchError(f"HTTP 401 ... rejected key {key}"))
+    said = []
+    res = ex.run_batch({"A": TEXT}, key=key, client=c, log=said.append)
+    assert key not in res["message"] and not any(key in s for s in said)
+
+
+# --- item 15: a text over 50,000 characters is not sent ---------------------------------------------------------------
+
+def test_a_text_over_the_limit_is_not_sent_and_is_reported(tmp_path):
+    assert ex.MAX_TEXT_CHARS == 50000
+    bd = str(tmp_path / "batches")
+    said = []
+    c = Recorder(results={"OK": _answer(), "EDGE": _answer()})
+    c.batch_dir = bd
+    texts = {"OK": TEXT, "BIG": "x" * 50001, "EDGE": TEXT + " " + "y" * (50000 - len(TEXT) - 1)}
+    assert len(texts["EDGE"]) == 50000
+    res = ex.run_batch(texts, client=c, batch_dir=bd, log=said.append)
+    assert c.calls[0] == ("create", ["OK", "EDGE"])                       # BIG never left the machine
+    assert res["failed"] == {"BIG": "text too long"} and set(res["extracted"]) == {"OK", "EDGE"}
+    assert any("BIG" in s and "too long" in s for s in said)
+    assert _saved(bd)[0]["accounts"] == ["OK", "EDGE"]
+
+
+def test_only_oversized_texts_means_no_batch_at_all(tmp_path):
+    c = Recorder(create_error="nothing should be sent")
+    res = ex.run_batch({"BIG": "x" * 60000}, client=c, batch_dir=str(tmp_path / "b"), log=lambda *_: None)
+    assert res["status"] == "done" and res["failed"] == {"BIG": "text too long"} and c.calls == []

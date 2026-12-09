@@ -16,12 +16,14 @@ import datetime as dt
 import glob
 import gzip
 import hashlib
+import http.client
 import json
 import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
@@ -34,7 +36,8 @@ SITE = "https://metadao.fi"
 UA = "raise-tracker/0.1 (+https://github.com/nikolaskahris-png/raise-tracker)"
 DELAY_SECONDS = 3.0          # pause between two requests; they are never sent in parallel
 TIMEOUT = 30
-RETRY_404_AFTER_DAYS = 7     # a page that was not found is asked again only after this long
+RETRY_404_AFTER_DAYS = 7     # a page that was not found (or turned out not to be a decision page) is asked again only after this long
+DECISION_PATH = "/decisions/"   # a page we read counts only if the request ended on metadao.fi/decisions/... (the site may redirect elsewhere)
 # Draft = created but not launched, so it has no decision page to read.
 READABLE_STATES = ("Pending", "Passed", "Failed", "Removed")
 
@@ -113,9 +116,9 @@ def plan(proposals, dao_ticker, overrides=None):
 
 # --- page -> text ----------------------------------------------------------------------------------------------------
 
-_SKIP = {"script", "style", "noscript", "template", "svg", "head"}
-_BLOCK = {"p", "div", "br", "li", "ul", "ol", "tr", "table", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article", "header",
-          "footer", "blockquote", "pre", "hr", "dt", "dd"}
+_SKIP = {"script", "style", "noscript", "template", "svg", "head", "nav", "footer"}   # menus and page footers are not the proposal
+_BLOCK = {"p", "div", "br", "li", "ul", "ol", "tr", "td", "th", "table", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article", "header",
+          "blockquote", "pre", "hr", "dt", "dd"}
 
 
 class _Text(HTMLParser):
@@ -192,7 +195,7 @@ def is_unread(entry, now=None):
         return True
     if entry["status"] == "ok":
         return False
-    if entry["status"] in ("not_found", "empty"):
+    if entry["status"] in ("not_found", "empty", "wrong_page"):
         age = (now or dt.datetime.now(dt.timezone.utc)) - dt.datetime.fromisoformat(entry["fetched_utc"])
         return age >= dt.timedelta(days=RETRY_404_AFTER_DAYS)
     return True  # a transient failure is tried again
@@ -201,40 +204,69 @@ def is_unread(entry, now=None):
 # --- network ---------------------------------------------------------------------------------------------------------
 
 def fetch_page(url, opener=None):
-    """One GET, following the redirect to /decisions/{ticker}-{nnn}. Returns (status_code, final_url, html).
+    """One GET, following the redirect to /decisions/{ticker}-{nnn}. Returns (status_code, final_url, html, info).
+    info is {} normally; {"retry_after": <header or None>} for an HTTP error; {"error": "<Type: message>"} (status 0) when the
+    request itself failed (DNS, connection, timeout): a failure is a status, never a crash.
     Raises PermissionMissing before any network call when the permission copy is not saved."""
     require_permission()
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     try:
         with (opener or urllib.request.urlopen)(req, timeout=TIMEOUT) as resp:
-            return resp.status, resp.geturl(), resp.read().decode("utf-8", errors="replace")
+            return resp.status, resp.geturl(), resp.read().decode("utf-8", errors="replace"), {}
     except urllib.error.HTTPError as e:
-        return e.code, url, ""
+        return e.code, url, "", {"retry_after": e.headers.get("Retry-After") if e.headers is not None else None}
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as e:     # URLError, timeouts and resets are all OSError
+        return 0, url, "", {"error": f"{type(e).__name__}: {e}"}
+
+
+def is_decision_page(final_url):
+    """True when the request ended on metadao.fi/decisions/... : the PATH starts with /decisions/ (a login page that merely mentions
+    it in a query string is not one)."""
+    u = urllib.parse.urlparse(final_url)
+    return u.netloc in ("metadao.fi", "www.metadao.fi") and u.path.startswith(DECISION_PATH)
+
+
+def stops_the_run(status):
+    """429 (too many requests) or any 5xx: the site is telling us to stop. The run ends, nothing is retried automatically."""
+    return status == 429 or status >= 500
 
 
 def read_one(row, cache_dir=None, fetch=fetch_page, now=None):
-    """Request one page and record the outcome in the cache. Returns the cache entry."""
+    """Request one page and record the outcome in the cache. Returns the cache entry.
+    status: ok (a decision page with text), empty (a decision page without text), wrong_page (the request ended somewhere other
+    than /decisions/: no text is kept), not_found (404), error (anything else, including a failed request)."""
     now = now or dt.datetime.now(dt.timezone.utc)
-    status, final_url, html = fetch(row["url"])
+    status, final_url, html, *rest = fetch(row["url"])
+    info = rest[0] if rest else {}
     entry = {"account": row["address"], "ticker": row["ticker"], "number": row["number"], "url": row["url"],
              "final_url": final_url, "fetched_utc": now.isoformat(), "http_status": status}
     if status == 200 and html:
-        text = html_to_text(html)
-        entry.update(status="ok" if text else "empty", text=text, text_sha256=text_sha256(text))
+        if not is_decision_page(final_url):
+            entry["status"] = "wrong_page"
+        else:
+            text = html_to_text(html)
+            entry.update(status="ok" if text else "empty", text=text, text_sha256=text_sha256(text))
     elif status == 404:
         entry["status"] = "not_found"
     else:
         entry["status"] = "error"
+        if info.get("error"):
+            entry["error"] = info["error"]
+        if info.get("retry_after"):
+            entry["retry_after"] = info["retry_after"]
     write_cache(entry, cache_dir)
     return entry
 
 
 def run(rows, cache_dir=None, fetch=fetch_page, sleep=time.sleep, limit=None, now=None, log=print):
-    """Read the pages that are not in the cache yet, one at a time. Stops at the first PermissionMissing."""
+    """Read the pages that are not in the cache yet, one at a time. Stops at the first PermissionMissing.
+    On a 429 or 5xx the run STOPS: no other page is requested, the page is recorded as an error (with Retry-After if the site
+    sent one) and result["stopped"] says so. Nothing is retried automatically; the next run is the operator's decision."""
     todo = [r for r in rows if is_unread(read_cache(r["address"], cache_dir), now)]
     if limit is not None:
         todo = todo[:limit]
-    done = {"requested": 0, "ok": 0, "not_found": 0, "error": 0, "empty": 0, "already_read": len(rows) - len(todo) if limit is None else None}
+    done = {"requested": 0, "ok": 0, "not_found": 0, "error": 0, "empty": 0, "wrong_page": 0,
+            "already_read": len(rows) - len(todo) if limit is None else None}
     for i, r in enumerate(todo):
         if i:
             sleep(DELAY_SECONDS)
@@ -242,6 +274,12 @@ def run(rows, cache_dir=None, fetch=fetch_page, sleep=time.sleep, limit=None, no
         done["requested"] += 1
         done[e["status"]] += 1
         log(f"{r['ticker']}-{r['number']} {r['address']}: {e['status']}")
+        if stops_the_run(e["http_status"]):
+            ra = e.get("retry_after")
+            done["stopped"] = {"http_status": e["http_status"], "retry_after": ra, "account": r["address"]}
+            log(f"HTTP {e['http_status']} from metadao.fi" + (f" (Retry-After: {ra})" if ra else "") +
+                f": stopping now, no other page is requested in this run and nothing is retried automatically ({len(todo) - i - 1} left)")
+            break
     return done
 
 
@@ -268,8 +306,9 @@ def main(argv=None):
     except PermissionMissing as e:
         print(e)
         return 2
-    print(json.dumps(run(rows, limit=a.limit)))
-    return 0
+    result = run(rows, limit=a.limit)
+    print(json.dumps(result))
+    return 3 if "stopped" in result else 0     # 3 = the site said 429/5xx: the run was stopped on purpose
 
 
 if __name__ == "__main__":

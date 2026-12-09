@@ -24,7 +24,9 @@ def no_network(monkeypatch, tmp_path):
     def boom(*a, **k):
         raise AssertionError("a real network request was attempted")
     monkeypatch.setattr(urllib.request, "urlopen", boom)
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "placeholder")
+    monkeypatch.delenv("ANTHROPIC_API_KEY")                   # absent now, and put back as absent when the test ends (main() may set it)
+    monkeypatch.setattr(pf, "ENV_PATH", str(tmp_path / "no-such.env"), raising=False)   # never read a real .env
 
 
 def cache_page(cache, account, text, status="ok", number=1):
@@ -223,3 +225,90 @@ def test_limit_is_not_applied_to_a_batch_that_is_already_open(tmp_path):
     c.texts = {A1: f"<proposal>\n{TEXT1}\n</proposal>", A2: f"<proposal>\n{TEXT2}\n</proposal>"}
     res, changed = pf.run(store, cache, client=c, limit=1)
     assert changed and set(store["proposals"]) == {A1, A2}                      # the open batch is collected whole, not cut to 1
+
+
+# --- item 16 (Gemini review of PR #45): the repo's .env is read with the standard library, only when the key is not already set ----
+
+KEY = "sk-ant-api03-SECRET-KEY-VALUE-123456"
+
+
+class KeyCapture(FakeClient):
+    """Stands in for ex.BatchClient(key): remembers the key it was built with and answers like FakeClient."""
+    made = []
+
+    def __init__(self, key):
+        super().__init__()
+        KeyCapture.made.append(key)
+
+
+def _main_env(tmp_path, monkeypatch, env_text=None, client_cls=KeyCapture):
+    cache = str(tmp_path / "cache")
+    cache_page(cache, A1, TEXT1)
+    monkeypatch.setattr(pt, "CACHE_DIR", cache)
+    monkeypatch.setattr(pf, "STORE_PATH", str(tmp_path / "proposal-fields.json"))
+    KeyCapture.made = []
+    monkeypatch.setattr(ex, "BatchClient", client_cls)
+    if env_text is not None:
+        (tmp_path / ".env").write_text(env_text, encoding="utf-8")
+        monkeypatch.setattr(pf, "ENV_PATH", str(tmp_path / ".env"))
+
+
+@pytest.mark.parametrize("line", [f"ANTHROPIC_API_KEY={KEY}", f'ANTHROPIC_API_KEY="{KEY}"', f"ANTHROPIC_API_KEY='{KEY}'",
+                                  f"export ANTHROPIC_API_KEY={KEY}", f"ANTHROPIC_API_KEY = {KEY}  "])
+def test_the_key_is_read_from_the_repo_env_file_when_the_environment_has_none(tmp_path, monkeypatch, line):
+    _main_env(tmp_path, monkeypatch, "# my keys\nOTHER_SECRET_VAR=1\n" + line + "\n")
+    assert pf.main([]) == 0
+    assert KeyCapture.made == [KEY]
+    assert os.environ.get("OTHER_SECRET_VAR") is None       # only the one variable we need is taken
+
+
+def test_the_key_never_appears_in_any_output_or_file(tmp_path, monkeypatch, capsys):
+    _main_env(tmp_path, monkeypatch, f"ANTHROPIC_API_KEY={KEY}\n")
+    assert pf.main([]) == 0
+    out = capsys.readouterr()
+    assert KEY not in out.out and KEY not in out.err
+    written = 0
+    for root, _, names in os.walk(tmp_path):
+        for n in names:
+            if n != ".env":
+                written += 1
+                assert KEY.encode() not in open(os.path.join(root, n), "rb").read(), n
+    assert written >= 2                                      # the store and the batch record were really written and checked
+
+
+def test_the_key_is_removed_even_from_an_error_message(tmp_path, monkeypatch, capsys):
+    class Rejects(KeyCapture):
+        def create(self, requests):
+            raise ex.BatchError(f"HTTP 401 POST /v1/messages/batches: invalid key {KEY}")
+    _main_env(tmp_path, monkeypatch, f"ANTHROPIC_API_KEY={KEY}\n", Rejects)
+    assert pf.main([]) == 0                                  # an API failure does not fail the scan
+    out = capsys.readouterr()
+    assert KEY not in out.out + out.err and "HTTP 401" in out.out
+
+
+def test_a_key_already_in_the_environment_wins_and_the_env_file_is_not_even_opened(tmp_path, monkeypatch):
+    _main_env(tmp_path, monkeypatch, "ANTHROPIC_API_KEY=from-the-file\n")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "from-the-environment")
+    env_file = os.path.abspath(pf.ENV_PATH)
+    real_open = open
+
+    def guarded(path, *a, **k):
+        assert os.path.abspath(str(path)) != env_file, "the .env was opened although the key was already set"
+        return real_open(path, *a, **k)
+    monkeypatch.setattr("builtins.open", guarded)
+    assert pf.main([]) == 0
+    assert KeyCapture.made == ["from-the-environment"]
+
+
+@pytest.mark.parametrize("text", [None, "", "# only a comment\n", "OTHER=1\n", "ANTHROPIC_API_KEY=\n", "ANTHROPIC_API_KEY=   \n"])
+def test_no_env_file_or_no_key_in_it_means_skipped_with_exit_0(tmp_path, monkeypatch, capsys, text):
+    _main_env(tmp_path, monkeypatch, text)
+    assert pf.main([]) == 0
+    assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().out and KeyCapture.made == []
+
+
+def test_an_env_path_that_cannot_be_read_does_not_crash_main(tmp_path, monkeypatch, capsys):
+    _main_env(tmp_path, monkeypatch, None)
+    (tmp_path / "dir.env").mkdir()
+    monkeypatch.setattr(pf, "ENV_PATH", str(tmp_path / "dir.env"))            # a directory, not a file
+    assert pf.main([]) == 0 and "ANTHROPIC_API_KEY is not set" in capsys.readouterr().out
