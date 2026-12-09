@@ -4,6 +4,8 @@ fields extracted from ONE version of its text (key = account + sha256 of the nor
 - An entry with the same hash is never rewritten. When the text changed, the new extraction becomes `current` and the old one is
   kept under `previous` (oldest first), so nothing is lost.
 - Nothing is run without ANTHROPIC_API_KEY: the step prints a message and exits 0 (the scan must not fail for it).
+- The key comes from the environment (a GitHub secret in Actions); only when it is not set there, main() reads the repo's `.env` with
+  the standard library, takes that one variable and nothing else, and never prints or writes it.
 The file holds our own fields and short quotes only, never page text (the text lives in the git-ignored .cache/).
 """
 import argparse
@@ -18,6 +20,8 @@ import proposal_text  # noqa: E402
 
 ROOT = proposal_text.ROOT
 STORE_PATH = os.path.join(ROOT, "registry", "proposal-fields.json")
+ENV_PATH = os.path.join(ROOT, ".env")                  # git-ignored; secrets live here locally and in GitHub Secrets in Actions
+KEY_NAME = "ANTHROPIC_API_KEY"
 ABOUT = ("Fields extracted from each MetaDAO proposal's own text by a small model (collector/extract.py), then checked by code: a field "
          "is kept only when its quote occurs word for word in the page. Key = proposal account; `text_sha256` = hash of the text read. "
          "`previous` keeps older extractions when the text changed. Sources: DECISIONS.md 2026-12-08.")
@@ -105,6 +109,35 @@ def run(store, cache_dir=None, key=None, client=None, now=None, log=print, limit
     return res, changed
 
 
+def load_key_from_env_file(path=None, environ=None):
+    """If ANTHROPIC_API_KEY is not already in the environment, read it from the repo's .env (standard library, one variable only:
+    `NAME=value`, optional `export `, optional quotes, `#` comment lines). The file is not even opened when the key is already set.
+    Returns True if the key was taken from the file. A missing or unreadable file is not an error. The value is never printed."""
+    environ = os.environ if environ is None else environ
+    if environ.get(KEY_NAME):
+        return False
+    try:
+        with open(path or ENV_PATH, encoding="utf-8-sig") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return False
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        name, sep, value = line.partition("=")
+        if sep and name.strip() == KEY_NAME:
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            if value.strip():
+                environ[KEY_NAME] = value.strip()
+                return True
+    return False
+
+
 def _positive_int(text):
     n = int(text)
     if n < 1:
@@ -117,6 +150,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=_positive_int, default=None, metavar="N",
                     help="send only N proposals (for the first live trial); the rest wait for a later run")
     args = ap.parse_args(argv)
+    load_key_from_env_file()
     store = load(STORE_PATH)
     res, changed = run(store, limit=args.limit)
     if changed:

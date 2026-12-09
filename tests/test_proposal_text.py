@@ -6,6 +6,7 @@ import json
 import os
 import struct
 import sys
+import urllib.error
 import urllib.request
 
 import pytest
@@ -156,7 +157,7 @@ def test_not_found_is_asked_again_only_after_a_week_and_errors_at_once(tmp_path)
     assert pt.is_unread(pt.read_cache(ACCT, cache), t0 + dt.timedelta(days=7))
     pt.read_one(row, cache, lambda u: (503, u, ""), t0)
     assert pt.read_cache(ACCT, cache)["status"] == "error" and pt.is_unread(pt.read_cache(ACCT, cache), t0)
-    pt.read_one(row, cache, lambda u: (200, u, "<html><script>x</script></html>"), t0)
+    pt.read_one(row, cache, lambda u: (200, "https://metadao.fi/decisions/umbra-001", "<html><script>x</script></html>"), t0)
     assert pt.read_cache(ACCT, cache)["status"] == "empty"
 
 
@@ -173,3 +174,128 @@ def test_cache_is_never_published():
     assert ".cache/" in ignored
     with pytest.raises(ValueError):
         pt.cache_path("../../etc/passwd")                    # an account is validated before it becomes a file name
+
+
+# --- the Gemini review of PR #45 (9/12, checked by Opus): each test below FAILED before its fix ---------------------------
+
+def test_table_cells_do_not_run_together():                                                    # item 11
+    t = pt.html_to_text("<table><tr><td>2026</td><td>50,000</td></tr><tr><th>Total</th><th>USDC</th></tr></table>")
+    assert t.split("\n") == ["2026", "50,000", "Total", "USDC"]
+    assert "202650,000" not in t
+
+
+def test_navigation_and_footer_are_not_part_of_the_proposal_text():
+    t = pt.html_to_text("<nav><a>Home</a><a>Projects</a></nav><main><p>We ask for $5,000 USDC.</p></main>"
+                        "<footer>Copyright MetaDAO. All rights reserved.</footer>")
+    assert t == "We ask for $5,000 USDC."
+    assert "Menu" not in pt.html_to_text(PAGE)                  # the synthetic page has a <nav>Menu</nav>
+
+
+@pytest.fixture
+def permission(monkeypatch, tmp_path):
+    f = tmp_path / "permission.txt"
+    f.write_text("MetaDAO permission, saved for tests")
+    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(f))
+
+
+def _http_error(code, retry_after=None):
+    from email.message import Message
+    h = Message()
+    if retry_after is not None:
+        h["Retry-After"] = retry_after
+    return urllib.error.HTTPError("https://metadao.fi/x", code, "msg", h, None)
+
+
+def test_fetch_page_turns_network_failures_into_an_error_status_not_a_crash(permission):   # item 12
+    import socket
+
+    import http.client
+
+    def boom(exc):
+        def opener(req, timeout=None):
+            raise exc
+        return opener
+    for exc in (urllib.error.URLError("name resolution failed"), socket.timeout("timed out"), TimeoutError("read timed out"),
+                ConnectionResetError("reset"), http.client.IncompleteRead(b"abc")):
+        status, final_url, html, info = pt.fetch_page("https://metadao.fi/x", opener=boom(exc))
+        assert (status, html) == (0, "") and final_url == "https://metadao.fi/x" and info["error"], exc
+
+
+def test_a_network_failure_is_recorded_as_error_and_the_run_goes_on(tmp_path):
+    seen = []
+
+    def fetch(url):
+        seen.append(url)
+        return (0, url, "", {"error": "URLError: name resolution failed"}) if url == "u1" else (200, "https://metadao.fi/decisions/umbra-002", PAGE)
+    r = pt.run(_rows(), str(tmp_path), fetch, lambda s: None, log=lambda *_: None)
+    assert seen == ["u1", "u2"] and (r["error"], r["ok"]) == (1, 1) and "stopped" not in r
+    e = pt.read_cache(ACCT, str(tmp_path))
+    assert e["status"] == "error" and e["http_status"] == 0 and "name resolution" in e["error"]
+    assert pt.is_unread(e)                                        # a transient failure is asked again by a later run
+
+
+def test_fetch_page_reports_retry_after(permission):
+    for code, ra in ((429, "120"), (503, None)):
+        def opener(req, timeout=None, code=code, ra=ra):
+            raise _http_error(code, ra)
+        status, _, html, info = pt.fetch_page("https://metadao.fi/x", opener=opener)
+        assert status == code and html == "" and info.get("retry_after") == ra
+
+
+@pytest.mark.parametrize("code,retry_after", [(429, "120"), (429, None), (500, None), (502, None), (503, "30"), (599, None)])
+def test_a_429_or_5xx_stops_the_run_with_no_further_request_and_no_retry(tmp_path, code, retry_after):   # item 12
+    rows = _rows() + [{"address": "9g7ypc1eN1BDek7YcJu8owMhZo65QEUYeSqQjPxXJ1WA", "ticker": "UMBRA", "number": 3, "url": "u3"}]
+    seen, said = [], []
+
+    def fetch(url):
+        seen.append(url)
+        if url == "u2":
+            return code, url, "", {"retry_after": retry_after}
+        return 200, "https://metadao.fi/decisions/umbra-001", PAGE
+    r = pt.run(rows, str(tmp_path), fetch, lambda s: None, log=said.append)
+    assert seen == ["u1", "u2"]                                   # u3 was never asked, and u2 was not asked a second time
+    assert r["requested"] == 2 and r["stopped"] == {"http_status": code, "retry_after": retry_after, "account": rows[1]["address"]}
+    e = pt.read_cache(rows[1]["address"], str(tmp_path))
+    assert e["status"] == "error" and e["http_status"] == code and e.get("retry_after") == retry_after
+    assert pt.read_cache(rows[2]["address"], str(tmp_path)) is None
+    out = " ".join(said)
+    assert f"HTTP {code}" in out and ("Retry-After" in out) is (retry_after is not None) and "stopping" in out
+
+
+def test_404_and_other_4xx_do_not_stop_the_run(tmp_path):
+    seen = []
+
+    def fetch(url):
+        seen.append(url)
+        return (404 if url == "u1" else 403), url, "", {}
+    r = pt.run(_rows(), str(tmp_path), fetch, lambda s: None, log=lambda *_: None)
+    assert seen == ["u1", "u2"] and "stopped" not in r
+
+
+def test_main_exits_3_when_the_site_asks_us_to_stop(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(pt, "run", lambda rows, **kw: {"requested": 1, "stopped": {"http_status": 429, "retry_after": "60", "account": ACCT}})
+    f = tmp_path / "p.txt"
+    f.write_text("permission")
+    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(f))
+    assert pt.main(["--limit", "1"]) == 3
+
+
+def test_a_page_that_is_not_a_decision_page_is_not_ok(tmp_path):                              # item 13
+    cache = str(tmp_path)
+    row = _rows()[0]
+    t0 = dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc)
+    for final in ("https://metadao.fi/", "https://metadao.fi/projects/umbra", "https://metadao.fi/login?next=/decisions/umbra-001",
+                  "https://example.com/other"):
+        e = pt.read_one(row, cache, lambda u, final=final: (200, final, PAGE), t0)
+        assert e["status"] == "wrong_page" and "text" not in e and "text_sha256" not in e, final
+    assert pt.read_one(row, cache, lambda u: (200, "https://metadao.fi/decisions/umbra-001", PAGE), t0)["status"] == "ok"
+
+
+def test_a_wrong_page_is_asked_again_only_after_a_week_and_never_fed_to_the_model(tmp_path):
+    cache = str(tmp_path)
+    t0 = dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc)
+    pt.read_one(_rows()[0], cache, lambda u: (200, "https://metadao.fi/", PAGE), t0)
+    e = pt.read_cache(ACCT, cache)
+    assert not pt.is_unread(e, t0 + dt.timedelta(days=6)) and pt.is_unread(e, t0 + dt.timedelta(days=7))
+    r = pt.run(_rows()[:1], cache, lambda u: (200, "https://metadao.fi/", PAGE), lambda s: None, now=t0, log=lambda *_: None)
+    assert r["requested"] == 0
