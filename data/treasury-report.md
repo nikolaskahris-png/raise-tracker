@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-08T22:58:17.747Z
+# Treasury report — 2026-12-09T07:59:24.497Z
 
-Read raises.json sha256: daa4847160db561c48352355d65a560a6976230e8e1cdbad52692cb653048e82, from the scan at slot 479162744
+Read raises.json sha256: bbccaa495f5c9d255430b5f32ea894591f346fe141b91069d5ca457e3992df51, from the scan at slot 479314782
 
-Treasuries: 32 of 34. RPC calls: 6800.
+Treasuries: 32 of 34. RPC calls: 6642.
 Reconciled (history sums exactly to today's balance): 32/32
 
 Futarchy proposals indexed: 191 (decode errors: 0)
@@ -72,11 +72,12 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
 - squads:VaultTransactionExecute: 71
+- jupiter:Route: 63
 - spl_token:GetAccountDataSize: 62
 - spl_token:InitializeImmutableOwner: 62
-- jupiter:Route: 58
 - bskthjNM:CollectLargeBasketIntentFees: 41
 - bskthjNM:FinalizeLargeBasketMintIntent: 39
+- bskthjNM:ExecuteLargeBasketRedeemBatch: 34
 - futarchy:InitializeDao: 32
 - squads:MultisigCreateV2: 32
 - squads:MultisigAddSpendingLimit: 32
@@ -84,7 +85,6 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - cpamdpZC:InitializePoolWithDynamicConfig: 32
 - TokenzQd:InitializeMintCloseAuthority: 32
 - TokenzQd:InitializeMint2: 32
-- bskthjNM:ExecuteLargeBasketRedeemBatch: 32
 - TokenzQd:InitializeAccount3: 31
 - TokenzQd:MintTo: 31
 - launchpad_v07:CompleteLaunch: 26
@@ -93,7 +93,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - whirLbMi:Swap: 17
 - cpamdpZC:ClaimPositionFee: 13
 - LBUZKhRx:Swap: 12
-- whirLbMi:SwapV2: 10
+- whirLbMi:SwapV2: 12
 - DCA265Vj:OpenDcaV2: 9
 - LBUZKhRx:PlaceLimitOrder: 9
 - futarchy:WithdrawLiquidity: 8
@@ -101,6 +101,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - pbPPQH7j:InitializePerformancePackage: 6
 - spl_token:SetAuthority: 6
 - SMRTzfY6:ExecuteTransactionSyncV2: 6
+- TokenzQd:TransferChecked: 6
 - spl_token:CloseAccount: 5
 - futarchy:SpotSwap: 5
 - CAMMCzo5:Swap: 5
@@ -121,6 +122,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - Eo7WjKq6:Swap: 2
 - 24Uqj9JC:Deposit: 2
 - 24Uqj9JC:Withdraw: 2
+- CAMMCzo5:SwapV2: 2
 - cpamdpZC:ClosePosition: 1
 - TokenzQd:Burn: 1
 - futarchy:AdminApproveExecuteMultisigProposal: 1
@@ -131,7 +133,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - cpamdpZC:RemoveLiquidity: 1
 - squads:BatchExecuteTransaction: 1
 - LBUZKhRx:AddLiquidityOneSidePrecise2: 1
-- TokenzQd:TransferChecked: 1
+- LBUZKhRx:Swap2: 1
 
 ## Problems: 2
 - ACCRUE: treasury USDC account mismatch (account HWiQ29jqE9VqsjAX4DCJawH8idz7bewbCLJbicEEo9Dg now owned by BVZJTpa7bJRbEzdBM2M2T4ZqZyoHbntHBVjgrNyYS9Ss, holds 0.000000 USDC; owner changed 2026-11-12T20:34:03.000Z in 4TfVvyzwC9CdPkDmNyUMnfDo2EGSovmtjdMAPTPd2bzbVBqgv1K3eGReKEBBdkJNCqp6NmddJZ6meyLuFdogHreL via VaultTransactionExecute+WithdrawLiquidity)
