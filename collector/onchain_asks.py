@@ -90,7 +90,9 @@ COMPUTE_BUDGET_IX = {2: "set_compute_unit_limit", 3: "set_compute_unit_price"}  
 LABELS = ("as_asked", "linked_differs", "asked_not_found", "moved_without_transfer_in_proposal", "failed_nothing_moved",
           "failed_but_moved", "no_money", "not_decoded",
           # not in the first list of nine; added because the 191 proposals include cases it does not cover (see 06-imerologio, 10/12):
-          "not_launched", "pending", "treasury_not_tracked", "other_asset_only")
+          "not_launched", "pending", "treasury_not_tracked", "other_asset_only",
+          # added after the Opus review of #48 (06-imerologio, 10/12 23:30): a movement tied to the proposal only by a time window
+          "admin_move_in_time_window")
 
 COLUMNS = ["ticker", "number", "proposal", "state", "vault_transaction", "executed", "label", "label_reason", "ask_mint", "ask_amount",
            "ask_recipient_owner", "done_usdc", "done_signatures", "memo", "memo_links", "programs", "decode_status",
@@ -528,10 +530,14 @@ def label_proposal(state, tracked, dec, hard, soft, squads_status):
     if undecoded:
         extra = f" The chain links a movement of {money(done)} USDC to it." if hard else ""
         return "not_decoded", "; ".join(undecoded) + "." + extra, link_kind
-    if hard or soft:
-        n = money(sum(to_raw(f["usdc"]) for f in (hard or soft)))
-        why = "chain-linked" if hard else "linked only by a time window (a guess from classify.mjs, not a chain link)"
-        return "moved_without_transfer_in_proposal", f"no USDC transfer from the treasury in the instructions, yet a movement of {n} USDC is {why}" + (f"; other transfers: {other_txt}" if other_txt else ""), link_kind
+    if hard:
+        n = money(done)
+        return "moved_without_transfer_in_proposal", f"no USDC transfer from the treasury in the instructions, yet a movement of {n} USDC is chain-linked to it" + (f"; other transfers: {other_txt}" if other_txt else ""), link_kind
+    if soft:
+        # Only a time-window guess: the movement is NOT shown to belong to this proposal, so the label must not say it does.
+        n = money(sum(to_raw(f["usdc"]) for f in soft))
+        return "admin_move_in_time_window", (f"no USDC transfer from the treasury in the instructions; a movement of {n} USDC by an admin key follows "
+                                             "the vote in a time window, which is a time guess from classify.mjs, not a chain link to this proposal" + (f"; other transfers: {other_txt}" if other_txt else "")), link_kind
     if other:
         return "other_asset_only", f"asks {other_txt}; no USDC transfer from the treasury and no linked movement", link_kind
     names = ", ".join(sorted({i["name"] + ":" + i["ix"] for i in dec["instructions"] if i["kind"] == "config"})) or "memo or nothing"

@@ -261,6 +261,7 @@ CASES = {
     "pending": lambda: label("SOLO-4", state="Pending"),
     "treasury_not_tracked": lambda: label("SOLO-4", tracked=False),
     "other_asset_only": lambda: label("UMBRA-11"),
+    "admin_move_in_time_window": lambda: label("RNGR-4"),          # the real flows: admin_after_vote guessed from a time window
 }
 
 
@@ -303,10 +304,20 @@ def test_a_time_window_guess_never_confirms_an_ask():
 
 def test_rngr_4_real_data_is_a_time_window_guess_not_a_chain_link():
     lab, reason, kind = label("RNGR-4")                           # the real flows: admin_after_vote, prior_vote guess
-    assert (lab, kind) == ("moved_without_transfer_in_proposal", "time_window")
+    assert (lab, kind) == ("admin_move_in_time_window", "time_window")
     assert "5047249.684578" in reason and "not a chain link" in reason
+    # the name that says "the movement belongs to this proposal" is kept for a hard link only
     lab2, _, kind2 = CASES["moved_without_transfer_in_proposal"]()
     assert (lab2, kind2) == ("moved_without_transfer_in_proposal", "decision_ref")
+
+
+def test_a_hard_link_beats_a_time_window_for_the_label_and_the_amount():
+    p = prop("RNGR-4")
+    hard = [dict(f, decision_ref=f"#4 {p['address']}", market_decision="Passed") for f in flows("RNGR")]
+    soft = [dict(f, usdc="-1.000000", decision_ref="", prior_vote_address=p["address"], market_decision="none", signature="other") for f in flows("RNGR")[:1]]
+    lab, reason, kind = label("RNGR-4", fl=hard + soft)
+    assert (lab, kind) == ("moved_without_transfer_in_proposal", "decision_ref")
+    assert "time window" not in reason
 
 
 def test_basket_1_executed_but_no_outflow_is_explained_not_just_labelled():
@@ -354,7 +365,8 @@ def test_build_rows_end_to_end_with_stored_chain_data():
     assert by["UMBRA-7"]["label"] == "as_asked"
     assert by["BASKET-1"]["label"] == "asked_not_found" and by["BASKET-1"]["ask_mint"].split()[1] == USDC
     assert by["BASKET-1"]["memo_links"] == "https://drive.proton.me/urls/6YSDVG1XMG#qbCDbazl3G0A"
-    assert by["RNGR-4"]["label"] == "moved_without_transfer_in_proposal" and by["RNGR-4"]["link_kind"] == "time_window"
+    assert by["RNGR-4"]["label"] == "admin_move_in_time_window" and by["RNGR-4"]["link_kind"] == "time_window"
+    assert not any(r["label"] == "moved_without_transfer_in_proposal" and r["link_kind"] != "decision_ref" for r in rows)
     assert by["LASO-1"]["label"] == "no_money"
     assert by["UMBRA-5"]["label"] == "failed_nothing_moved" and by["UMBRA-5"]["executed"] == "no"
     assert by["UMBRA-11"]["label"] == "other_asset_only"
