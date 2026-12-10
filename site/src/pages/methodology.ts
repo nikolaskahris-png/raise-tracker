@@ -1,3 +1,4 @@
+import { methodologyAi } from '../research.ts';
 import { readFileSync } from 'node:fs';
 import { addrUrl, chip, date, esc, fig } from '../fig.ts';
 import { fmtInt } from '../money.ts';
@@ -183,6 +184,7 @@ ${PROGRAMS.map((p) => `<tr><td>${chip(p.id, 'address', p.v)}</td><td>${chip(p.id
 <h3 id="follow">What we follow, and what we do not</h3>
 <p>We follow <b>only the USDC in the DAO's treasury vault</b> (its USDC account). The launch transaction moves the whole amount raised: part goes to the treasury, and the rest to other accounts. Each company page lists those amounts and the accounts that received them, read from the transaction's balance changes. An amount sent to an account owned by the DAO itself is called liquidity only when that same transaction runs futarchy <code>ProvideLiquidity</code>; any other recipient is shown as not identified. We do not follow those amounts afterwards, and we do not follow tokens other than USDC.</p>
 
+${methodologyAi(ctx)}
 <h2 id="limits">What we do not know yet</h2>
 <ul>
 <li>Where the USDC that left in the launch transaction to accounts other than the treasury went afterwards, and every token other than USDC.</li>
