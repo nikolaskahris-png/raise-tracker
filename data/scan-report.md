@@ -1,24 +1,24 @@
-# Scan report — 2026-12-09T18:54:34.788Z
+# Scan report — 2026-12-10T01:43:02.006Z
 
-Slot at the start of the scan: 479504807
+Slot at the start of the scan: 479618880
 
-raises.json sha256: 87d93796f240e20084e649121fad6eb1f682f991afa9620f7af11971e1bff444
-raises.csv sha256: 7e173ae45b89db8f2c48c2f329e99e6ed69e95dde5238a4165bf242bab996719
+raises.json sha256: 52ecff76de4b8bc50a601994bcd6f58806db822694e88ac421c9e8950be82ce4
+raises.csv sha256: f5239810c83eaf5748930f97d5c8037d201806301d9689df273d5cbc3c9bfb0a
 
 ## Launch accounts per program
 - v08 (moonDJUoHteKkGATejA5bdJVwJ6V6Dg74gyqyJTx73n): 0
-- v07 (moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM): 183
+- v07 (moontUzsdepotRGe5xsfip7vLPTJnVuafqdUWexVnPM): 184
 - v06 (MooNyh4CBUYEKyXVnjGYQ8mEiJDpGvJMdvrZx1iGeHV): 41
 - v05 (mooNhciQJi1LqHDmse2JPic2NqG2PXCanbE3ZYzP3qA): 7 — not decoded (older layout)
 - v041 (AfJJJ5UqxhBKoE3grkKAZZsoXDE9kncbMKvqSHGsCNrE): 6 — not decoded (older layout)
 
 ## By track
-- curated: 25 raises, 14 complete, 3 refunding, 8 other, success 82.4% of finished
+- curated: 26 raises, 14 complete, 3 refunding, 9 other, success 82.4% of finished
 - permissionless: 132 raises, 20 complete, 108 refunding, 4 other, success 15.6% of finished
 - test: 67 raises, 40 complete, 11 refunding, 16 other, success 78.4% of finished
 
 ## Decoded raises by state
-- Initialized: 11
+- Initialized: 12
 - Live: 12
 - Closed: 5
 - Complete: 74
