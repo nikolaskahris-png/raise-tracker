@@ -50,6 +50,18 @@ jobs:
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
         run: node scripts/treasury.mjs
+      - uses: actions/setup-python@v5
+        if: steps.fresh.outputs.skip != 'true'
+        with:
+          python-version: '3.12'
+      # What each proposal asks for, read from its Squads VaultTransaction on the chain, set beside the movements treasury.mjs just
+      # wrote (data/proposal-asks.csv). A failure here must not make the scan look failed: the previous file stays.
+      - name: Read what each proposal asks for from the chain
+        if: always() && steps.fresh.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          RPC_URL: https://mainnet.helius-rpc.com/?api-key=${{ secrets.HELIUS_API_KEY }}
+        run: python collector/onchain_asks.py
       - name: Read token price and pool liquidity
         if: always() && steps.fresh.outputs.skip != 'true'
         # A failed price read must not make the whole scan look failed on the site: market.csv then keeps the previous hour's rows, each with its own scanned_at.
