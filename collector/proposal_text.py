@@ -5,8 +5,8 @@ Source and rules: DECISIONS.md 2026-12-08 "proposal text from metadao.fi decisio
 - Only the proposals that the collector already downloads (data/YYYY/MM/DD/futarchy_proposals_raw.jsonl.gz).
 - metadao.fi/projects/{project}/proposal/{account} redirects to /decisions/{ticker}-{nnn}; the text is in the HTML.
 - One request at a time, a pause between requests, and only pages not already read (cache hit = no request).
-- NOTHING is fetched until the saved copy of MetaDAO's permission exists (erevna/25-adeia-metadao.txt, or the file named by
-  METADAO_PERMISSION_FILE). Without it fetch_page() raises before any network call. --dry-run needs no permission and makes no request.
+- MetaDAO's written permission is kept by Nikolas in his email (decision 2026-12-10, DECISIONS.md); no copy is required on disk.
+  --dry-run makes no request.
 
 Not verified live yet (no request has been made): the {project} part of the URL. We build it from the lowercase ticker, with
 overrides in registry/metadao-slugs.json if that file exists. The first live run must check it on one page.
@@ -40,22 +40,6 @@ RETRY_404_AFTER_DAYS = 7     # a page that was not found (or turned out not to b
 DECISION_PATH = "/decisions/"   # a page we read counts only if the request ended on metadao.fi/decisions/... (the site may redirect elsewhere)
 # Draft = created but not launched, so it has no decision page to read.
 READABLE_STATES = ("Pending", "Passed", "Failed", "Removed")
-
-
-class PermissionMissing(Exception):
-    pass
-
-
-def permission_file():
-    return os.environ.get("METADAO_PERMISSION_FILE") or os.path.join(ROOT, "..", "erevna", "25-adeia-metadao.txt")
-
-
-def require_permission():
-    p = permission_file()
-    if not (os.path.isfile(p) and os.path.getsize(p) > 0):
-        raise PermissionMissing(
-            f"no saved copy of MetaDAO's permission at {os.path.abspath(p)}: nothing is fetched from metadao.fi until it exists")
-    return p
 
 
 # --- which proposals -------------------------------------------------------------------------------------------------
@@ -206,9 +190,7 @@ def is_unread(entry, now=None):
 def fetch_page(url, opener=None):
     """One GET, following the redirect to /decisions/{ticker}-{nnn}. Returns (status_code, final_url, html, info).
     info is {} normally; {"retry_after": <header or None>} for an HTTP error; {"error": "<Type: message>"} (status 0) when the
-    request itself failed (DNS, connection, timeout): a failure is a status, never a crash.
-    Raises PermissionMissing before any network call when the permission copy is not saved."""
-    require_permission()
+    request itself failed (DNS, connection, timeout): a failure is a status, never a crash."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     try:
         with (opener or urllib.request.urlopen)(req, timeout=TIMEOUT) as resp:
@@ -259,7 +241,7 @@ def read_one(row, cache_dir=None, fetch=fetch_page, now=None):
 
 
 def run(rows, cache_dir=None, fetch=fetch_page, sleep=time.sleep, limit=None, now=None, log=print):
-    """Read the pages that are not in the cache yet, one at a time. Stops at the first PermissionMissing.
+    """Read the pages that are not in the cache yet, one at a time.
     On a 429 or 5xx the run STOPS: no other page is requested, the page is recorded as an error (with Retry-After if the site
     sent one) and result["stopped"] says so. Nothing is retried automatically; the next run is the operator's decision."""
     todo = [r for r in rows if is_unread(read_cache(r["address"], cache_dir), now)]
@@ -287,7 +269,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--data", help="folder with the day's futarchy_proposals_raw.jsonl.gz (default: newest under data/)")
     ap.add_argument("--limit", type=int, help="read at most N pages in this run")
-    ap.add_argument("--dry-run", action="store_true", help="list what would be requested; no request, no permission needed")
+    ap.add_argument("--dry-run", action="store_true", help="list what would be requested; no request")
     a = ap.parse_args(argv)
     path = os.path.join(a.data, "futarchy_proposals_raw.jsonl.gz") if a.data else latest_proposals_file()
     with open(os.path.join(ROOT, "data", "raises.json"), encoding="utf-8") as f:
@@ -301,11 +283,6 @@ def main(argv=None):
         for r in unread[: a.limit or len(unread)]:
             print(r["ticker"], r["number"], r["state"], r["url"])
         return 0
-    try:
-        require_permission()
-    except PermissionMissing as e:
-        print(e)
-        return 2
     result = run(rows, limit=a.limit)
     print(json.dumps(result))
     return 3 if "stopped" in result else 0     # 3 = the site said 429/5xx: the run was stopped on purpose

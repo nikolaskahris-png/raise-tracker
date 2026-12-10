@@ -99,30 +99,9 @@ def test_plan_skips_drafts_and_untracked_daos_and_builds_urls():
     assert "/projects/umbra-labs/" in rows[0]["url"]
 
 
-def test_nothing_is_fetched_without_the_saved_permission(monkeypatch, tmp_path):
-    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(tmp_path / "missing.txt"))
-    with pytest.raises(pt.PermissionMissing):
-        pt.fetch_page("https://metadao.fi/anything")          # the autouse fixture would fail the test on any real request
-    row = {"address": ACCT, "ticker": "UMBRA", "number": 1, "url": "u"}
-    with pytest.raises(pt.PermissionMissing):
-        pt.run([row], cache_dir=str(tmp_path / "c"), fetch=pt.fetch_page, sleep=lambda s: None)
-    assert not os.path.exists(tmp_path / "c")
-    (tmp_path / "empty.txt").write_text("")
-    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(tmp_path / "empty.txt"))
-    with pytest.raises(pt.PermissionMissing):                  # an empty file is not a saved permission
-        pt.fetch_page("https://metadao.fi/anything")
-
-
-def test_dry_run_makes_no_request_and_needs_no_permission(monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(tmp_path / "missing.txt"))
+def test_dry_run_makes_no_request(capsys):
     assert pt.main(["--dry-run", "--limit", "3"]) == 0
     assert "proposals to read" in capsys.readouterr().out
-
-
-def test_main_without_permission_exits_2_and_fetches_nothing(monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(tmp_path / "missing.txt"))
-    assert pt.main([]) == 2
-    assert "nothing is fetched" in capsys.readouterr().out
 
 
 def _rows():
@@ -191,13 +170,6 @@ def test_navigation_and_footer_are_not_part_of_the_proposal_text():
     assert "Menu" not in pt.html_to_text(PAGE)                  # the synthetic page has a <nav>Menu</nav>
 
 
-@pytest.fixture
-def permission(monkeypatch, tmp_path):
-    f = tmp_path / "permission.txt"
-    f.write_text("MetaDAO permission, saved for tests")
-    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(f))
-
-
 def _http_error(code, retry_after=None):
     from email.message import Message
     h = Message()
@@ -206,7 +178,7 @@ def _http_error(code, retry_after=None):
     return urllib.error.HTTPError("https://metadao.fi/x", code, "msg", h, None)
 
 
-def test_fetch_page_turns_network_failures_into_an_error_status_not_a_crash(permission):   # item 12
+def test_fetch_page_turns_network_failures_into_an_error_status_not_a_crash():   # item 12
     import socket
 
     import http.client
@@ -234,7 +206,7 @@ def test_a_network_failure_is_recorded_as_error_and_the_run_goes_on(tmp_path):
     assert pt.is_unread(e)                                        # a transient failure is asked again by a later run
 
 
-def test_fetch_page_reports_retry_after(permission):
+def test_fetch_page_reports_retry_after():
     for code, ra in ((429, "120"), (503, None)):
         def opener(req, timeout=None, code=code, ra=ra):
             raise _http_error(code, ra)
@@ -274,9 +246,6 @@ def test_404_and_other_4xx_do_not_stop_the_run(tmp_path):
 
 def test_main_exits_3_when_the_site_asks_us_to_stop(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(pt, "run", lambda rows, **kw: {"requested": 1, "stopped": {"http_status": 429, "retry_after": "60", "account": ACCT}})
-    f = tmp_path / "p.txt"
-    f.write_text("permission")
-    monkeypatch.setenv("METADAO_PERMISSION_FILE", str(f))
     assert pt.main(["--limit", "1"]) == 3
 
 

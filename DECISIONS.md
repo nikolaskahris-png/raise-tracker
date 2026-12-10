@@ -1,10 +1,14 @@
 # Decisions
 
+## 2026-12-10: MetaDAO's permission is kept by Nikolas, not copied into the project
+
+Nikolas has MetaDAO's written permission (email, 2026-12) and keeps it in his email. By his decision, no copy or summary of it is saved in `erevna/` or in the repo. The code no longer checks for a saved copy before reading metadao.fi decision pages (`collector/proposal_text.py`). What may be read and shown is unchanged: decision pages only, one request at a time, every field with its exact quote and a link to the page.
+
 ## 2026-12-09: proposal text goes to Claude Haiku 5.5 (Anthropic Message Batches API) to fill five fields; code checks every quote
 
 | Service | Used for | Allowed? | Basis |
 |---|---|---|---|
-| Anthropic API (`api.anthropic.com`), Message Batches, model `claude-haiku-5-5` (`collector/extract.py`) | Sends the text of one proposal (read from its metadao.fi decision page under the 2026-12-08 permission) and gets back five fields (amount, token, recipient, purpose, deadline), each `{value, quote}` | Yes, once the saved copy of MetaDAO's permission is in `erevna/` and `ANTHROPIC_API_KEY` is set | Our own account and key (`.env` locally, a GitHub secret in Actions; never in the repo). The model only copies; **code decides what is kept**: a field survives only if its quote occurs word for word in the page text, otherwise it is null. Quotes are 3 to 300 characters. Nothing from the model is shown without its quote and the link to the decision page |
+| Anthropic API (`api.anthropic.com`), Message Batches, model `claude-haiku-5-5` (`collector/extract.py`) | Sends the text of one proposal (read from its metadao.fi decision page under the 2026-12-08 permission) and gets back five fields (amount, token, recipient, purpose, deadline), each `{value, quote}` | Yes, once `ANTHROPIC_API_KEY` is set (MetaDAO's permission: see 2026-12-10) | Our own account and key (`.env` locally, a GitHub secret in Actions; never in the repo). The model only copies; **code decides what is kept**: a field survives only if its quote occurs word for word in the page text, otherwise it is null. Quotes are 3 to 300 characters. Nothing from the model is shown without its quote and the link to the decision page |
 
 - The page text is kept only in `.cache/proposal-text/` (git-ignored), never in `data/` or `site/`. `registry/proposal-fields.json` holds our fields and short quotes only.
 - Incremental: a proposal is sent to the model only when it has no entry or the hash of its text changed; the earlier extraction is kept under `previous`.
@@ -31,7 +35,7 @@ A DAO whose spot pool is empty, or whose quote token is not USDC, gets no price 
 
 | Source | Used for | Allowed? | Basis |
 |---|---|---|---|
-| `metadao.fi` decision pages (`/decisions/{ticker}-{nnn}`, reached from each on-chain Proposal account), server-rendered HTML | Reading each proposal's text so a model can extract fixed fields (amount, recipient, purpose, deadline), each with a short exact quote that code checks is present word for word in the page | ✅ read, with permission | MetaDAO gave written permission to read the site (received by Nikolas by email, 2026-12; a copy is to be saved in `erevna/` before anything from this source goes live). Nikolas states (2026-12-08) that the permission allows publishing anything from these pages, including full text; until the copy is saved, the site shows our own extracted fields, short quotes and a link to the decision page. Polite collection: one request at a time, only pages not already read. No `robots.txt` was found (404, 2026-12-08) |
+| `metadao.fi` decision pages (`/decisions/{ticker}-{nnn}`, reached from each on-chain Proposal account), server-rendered HTML | Reading each proposal's text so a model can extract fixed fields (amount, recipient, purpose, deadline), each with a short exact quote that code checks is present word for word in the page | ✅ read, with permission | MetaDAO gave written permission to read the site (received by Nikolas by email, 2026-12; kept by him, see 2026-12-10). Nikolas states (2026-12-08) that the permission allows publishing anything from these pages, including full text; the site shows our own extracted fields, short quotes and a link to the decision page. Polite collection: one request at a time, only pages not already read. No `robots.txt` was found (404, 2026-12-08) |
 
 Changes the "nothing from metadao.fi without written permission" rule for this one use only. Everything else from metadao.fi (prices, holders, launch pages) is still excluded until the permission is read and its scope recorded here.
 
@@ -96,7 +100,7 @@ Every host the code contacts must be in this table; `site/test/sources.test.ts` 
 | Metaplex Genesis | ✅ via official API only | Terms forbid scrapers "not provided by us"; the Genesis API is provided |
 | GitHub REST API | ✅ | API use within rate limits |
 | Electric Capital Open Dev Data | ✅ | CC BY 4.0, with attribution |
-| metadao.fi pages | ❌ until written permission | Terms forbid robots/spiders "for monitoring or copying" without prior written consent; permission requested |
+| metadao.fi pages | ✅ decision pages only (see 2026-12-08, 2026-12-10); ❌ everything else | Terms forbid robots/spiders "for monitoring or copying" without prior written consent; MetaDAO gave written consent by email (2026-12) |
 | star.fun | ❌ until permission | Terms forbid crawlers/bots to "access, obtain, copy or monitor"; permission requested |
 | Colosseum | ❌ | Terms forbid screen scraping and republishing content and others' personal information |
 | Superteam Earn | ⚠️ aggregates only, or with the person's consent | Terms forbid revealing identifiable information about other users without permission |
