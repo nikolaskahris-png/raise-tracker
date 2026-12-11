@@ -13,6 +13,12 @@ Decision of Nikolas, 2026-12-10: AI organises the signals (RFS #10 point 4) as (
 - `data/facts.json` (no AI) holds the facts, the fixed "Done" text of every label and each item's hash. The site shows AI text only when its hash equals the current one, and only if every digit in it sits inside a cited value; otherwise only the facts.
 - One rule is in the prompt only, with no code behind it (decision of Nikolas, 2026-12-11): a question may ask only about things a fact it cites mentions. Code cannot check it without refusing true questions too; it is read by eye after each run and the methodology page says in public that code does not check it.
 - In Actions the id of a batch that has not finished is kept in `registry/ai-batches/` (an id and hashes, no secret), because `.cache/` does not survive a run; the next scan continues it instead of sending a new one.
+- 2026-12-11 (g5e), from the review of PR #49, and no new host or service:
+  - The **prompt asks for less length than the code allows** (180 characters for a proposal line and a question, 270 for a report sentence, against 200/300 in code), so a sentence a little over the model's target is published instead of dropped. There is still **no second call** that shortens or repairs an answer.
+  - A report of **more than 6 sentences** keeps its first 6, checked as always, and every sentence after them is rejected on its own, with its text, instead of the whole report being dropped.
+  - `--store PATH` on `collector/summaries.py` and `collector/review_file.py` runs and reviews against another store, so a run can be read before the committed one (`registry/ai-summaries.json`, written by the scan on `main`) is touched.
+  - In the scan the facts and the AI text are written **after** the price read, so the `market` fact of `data/facts.json` is the price of the same scan and not of the one before.
+  - The site no longer says "No AI text passed the checks" when the facts simply changed and the AI has not been run over them again; those are two different sentences.
 
 ## 2026-12-10: "Asked -> Done" is read from each proposal's Squads VaultTransaction on the chain; no AI, no metadao.fi (`collector/onchain_asks.py`)
 
