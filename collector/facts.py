@@ -6,6 +6,9 @@ by code from files the repository already has. Nothing here reads the network, o
   cites this fact (summaries.py checks every such token in its text against them). They are made here, by code.
 - `url` is where a reader checks the fact: the explorer (as on the site), the team's filing, GitHub, or a page of the site.
 - The on-chain memo is a fact of its own, with its whole text (it is on the chain). The links inside it are never opened.
+- `for_model` False marks a fact the site shows but the model is never given and may not cite: the token's price and pool, the slot a
+  balance was read at and the months since the raise. They change at every scan without anything happening, and only the facts the
+  model is given go into the item's hash, so a scan does not silently replace text a human has read (decision of Nikolas, 11/12/2026).
 
 Which items: every proposal in data/proposal-asks.csv except `not_launched`; every company the site shows (a complete raise with a
 minimum of at least `min_real_raise_usd` and a DAO, the rule of site/src/model.ts buildSite()).
@@ -181,8 +184,19 @@ def tokens_in(text):
     return list(dict.fromkeys(t for t in found if t))
 
 
-def fact(fid, kind, text, values, url):
-    return {"id": fid, "kind": kind, "text": text, "display_values": list(dict.fromkeys(v for v in values if v)), "url": url}
+def fact(fid, kind, text, values, url, for_model=True):
+    """One fact. `for_model` False = the site shows it, the model never sees it and may not cite it: a fact that changes at every
+    scan without anything happening (the token's price and pool, the slot a balance was read at, the months since the raise).
+    Only facts with for_model True go into the item's hash (summaries.item_hash), so a new scan does not throw away text a
+    human has read and replace it with text nobody has (decision of Nikolas, 11/12/2026)."""
+    f = {"id": fid, "kind": kind, "text": text, "display_values": list(dict.fromkeys(v for v in values if v)), "url": url,
+         "for_model": bool(for_model)}
+    return f
+
+
+def for_model(facts):
+    """The facts a model is given and may cite."""
+    return [f for f in facts if f.get("for_model", True)]
 
 
 def addr_url(a):
@@ -331,11 +345,16 @@ def company_facts(r, inp):
 
     t = next((x for x in inp["treasury"] if x["base_mint"] == mint), None)
     if t:
+        # The balance changes only when money moves, so the model sees it. The slot it was read at and the months since the raise
+        # change at every scan: they are a fact of this site, not of the company, and are kept out of the model's facts.
         facts.append(fact(f"{sym}.treasury", "treasury",
-                          f"The DAO treasury held {usd_forms(t['balance_now_usd'])[0]} USDC at slot {t['balance_slot']}, "
-                          f"{t['months_since_raise']} months after the raise.",
-                          usd_forms(t["balance_now_usd"]) + [t["balance_slot"], t["months_since_raise"], "USDC"],
+                          f"The DAO treasury held {usd_forms(t['balance_now_usd'])[0]} USDC.",
+                          usd_forms(t["balance_now_usd"]) + ["USDC"],
                           addr_url(t["treasury_usdc_account"])))
+        facts.append(fact(f"{sym}.treasury_read", "treasury",
+                          f"That balance was read at slot {t['balance_slot']}, {t['months_since_raise']} months after the raise.",
+                          [t["balance_slot"], t["months_since_raise"]],
+                          addr_url(t["treasury_usdc_account"]), for_model=False))
         tb = Decimal(t["team_budget_usd"] or "0")
         facts.append(fact(f"{sym}.team_budget", "budget",
                           f"The team drew {usd_forms(tb)[0]} through its spending limit; that is {pct_forms(t['team_budget_used_pct'])[0]} "
@@ -359,6 +378,8 @@ def company_facts(r, inp):
             facts.append(fact(f"{sym}.liquidation", "flows",
                               f"USDC paid out in a liquidation: {usd_forms(t['liquidation_usd'])[0]}.", usd_forms(t["liquidation_usd"]) + ["USDC"], page))
 
+    # The market fact (price, pool, date of the scan) is NOT given to the model: it changes at every scan while nothing happens,
+    # and the site shows the price and the pool itself, with their own links. It stays here for the reader.
     m = next((x for x in inp["market"] if x["mint"] == mint), None)
     if m:
         when = m["scanned_at"]
@@ -368,11 +389,11 @@ def company_facts(r, inp):
             facts.append(fact(f"{sym}.market", "market",
                               f"At the scan of {date_forms(when)[0]} the token's price in the DAO pool was {pv[0]} and the pool held "
                               f"{usd_forms(m['pool_usdc'])[0]} USDC.",
-                              pv + usd_forms(m["pool_usdc"]) + date_forms(when) + ["USDC"], addr_url(m["dao"])))
+                              pv + usd_forms(m["pool_usdc"]) + date_forms(when) + ["USDC"], addr_url(m["dao"]), for_model=False))
         else:
             facts.append(fact(f"{sym}.market", "market",
                               f"At the scan of {date_forms(when)[0]} the DAO's spot pool was empty, so there is no price.",
-                              date_forms(when), addr_url(m["dao"])))
+                              date_forms(when), addr_url(m["dao"]), for_model=False))
 
     team = inp["team"].get(mint)
     if team and team.get("status") == "named":

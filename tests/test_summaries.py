@@ -536,3 +536,103 @@ def test_recheck_applies_new_rules_to_stored_text_without_a_call():
     store["companies"][COMPANY["id"]]["hash"] = "old"            # a stale entry is left for the next model run
     store["companies"][COMPANY["id"]]["output"]["questions"].append(bad)
     assert sm.recheck([COMPANY], store) == 0
+
+
+# --- g5d: what changes at every scan is not given to the model (decision of Nikolas, 11/12/2026) ----------------------------
+
+def _scan_company(mutate=None):
+    """One real site company that has both a price and a treasury row, after `mutate(inp, raise_row)` -> (item, hash)."""
+    inp = fx.load_inputs()
+    r = next(x for x in fx.site_companies(inp)
+             if any(m["mint"] == x["base_mint"] and m["price_usdc"] for m in inp["market"])
+             and any(t["base_mint"] == x["base_mint"] for t in inp["treasury"]))
+    if mutate:
+        mutate(inp, r)
+    item = {"kind": "company", "id": r["base_mint"], "symbol": r["metadata_symbol"],
+            "name": fx.company_name(r, inp["names"]), "facts": fx.company_facts(r, inp), "memo": None}
+    return item, sm.item_hash(item)
+
+
+def _market_row(inp, r):
+    return next(m for m in inp["market"] if m["mint"] == r["base_mint"])
+
+
+def _treasury_row(inp, r):
+    return next(t for t in inp["treasury"] if t["base_mint"] == r["base_mint"])
+
+
+def test_a_new_price_pool_or_scan_date_does_not_change_the_hash():
+    _, before = _scan_company()
+    def new_market(inp, r):
+        m = _market_row(inp, r)
+        m["price_usdc"], m["pool_usdc"], m["scanned_at"] = "9.123456", "777777.12", "2027-02-02T03:04:05.000Z"
+    item, after = _scan_company(new_market)
+    assert after == before
+    assert any("9.1235" in f["text"] for f in item["facts"])          # the site still shows the new price
+
+
+def test_a_new_slot_or_month_count_does_not_change_the_hash():
+    _, before = _scan_company()
+    def new_read(inp, r):
+        t = _treasury_row(inp, r)
+        t["balance_slot"], t["months_since_raise"] = "999888777", "41"
+    item, after = _scan_company(new_read)
+    assert after == before
+    assert any("999888777" in f["text"] for f in item["facts"])
+
+
+def test_a_new_treasury_balance_does_change_the_hash():
+    _, before = _scan_company()
+    def new_balance(inp, r):
+        _treasury_row(inp, r)["balance_now_usd"] = "123456.78"
+    _, after = _scan_company(new_balance)
+    assert after != before
+
+
+def test_no_request_is_made_after_a_price_change():
+    item, h = _scan_company()
+    store = sm.load_store("does-not-exist.json")
+    store["companies"][item["id"]] = {"hash": h, "output": {"report": [], "questions": []}, "rejected": []}
+    def new_market(inp, r):
+        _market_row(inp, r)["price_usdc"] = "0.000111"
+    later, _ = _scan_company(new_market)
+    assert sm.pending_items([later], store) == []
+
+
+def test_the_model_is_not_given_the_price_the_pool_the_slot_or_the_months():
+    item, _ = _scan_company()
+    sym = item["symbol"]
+    ids = {f["id"] for f in sm.model_facts(item)}
+    assert f"{sym}.market" not in ids and f"{sym}.treasury_read" not in ids
+    assert f"{sym}.treasury" in ids and f"{sym}.raise" in ids
+    seen = " ".join(f["text"] for f in sm.model_facts(item)) + " ".join(
+        v for f in sm.model_facts(item) for v in f["display_values"])
+    t = _treasury_row(fx.load_inputs(), {"base_mint": item["id"]})
+    assert t["balance_slot"] not in seen and "price" not in seen and "pool" not in seen
+    assert any(f["id"] == f"{sym}.market" and f["for_model"] is False for f in item["facts"])
+    assert any(f["id"] == f"{sym}.treasury_read" and f["for_model"] is False for f in item["facts"])
+
+
+def test_every_other_fact_is_given_to_the_model():
+    """Only market and treasury_read are kept from the model; nothing else was hidden by accident."""
+    hidden = {f["id"].split(".", 1)[1] for i in fx.all_items() for f in i["facts"] if not f["for_model"]}
+    assert hidden == {"market", "treasury_read"}
+
+
+def test_a_sentence_that_cites_a_fact_the_model_never_saw_is_refused():
+    hidden = F("RNGR.market", "market", ["$0.2262"])
+    hidden["for_model"] = False
+    item = {**COMPANY, "facts": COMPANY["facts"] + [hidden]}
+    q = {"text": "What explains the token price of $0.2262?", "facts": ["RNGR.market"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, item)
+    assert len(out["questions"]) == 2
+    assert rej[0]["reason"] == "cites a fact id that does not exist: RNGR.market"
+
+
+def test_the_question_scope_rule_is_in_the_prompt_only():
+    """Decision of Nikolas 11/12: the prompt forbids a question about a thing no fact mentions; code does NOT check it, and the
+    methodology says so. The P2P question of the g5c run still passes the code checks."""
+    assert "must appear in a fact listed in that question's \"facts\"" in sm.SYSTEM_COMPANY
+    q = {"text": "When will the next audit of the code and treasury be published?", "facts": ["RNGR.team"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
+    assert len(out["questions"]) == 3 and rej == []

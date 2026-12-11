@@ -28,9 +28,12 @@ test('a digit outside the cited values means the text is not shown', () => {
   assert.equal(renderAiText(ctx, 'RNGR raised $8M.', ['RNGR.nope'], byId), null); // a fact id that does not exist
 });
 
-const research = (hash: string, aiHash: string): Research => ({
+// g5d: a fact the model was never given (it changes at every scan). The site shows it; AI text may not cite it.
+const market = { ...fact('RNGR.market', 'market', ['$0.2262', '$520,946.00'], 'https://explorer.solana.com/address/D', 'At the scan of 2026-12-11 the price was $0.2262 and the pool held $520,946.00 USDC.'), for_model: false };
+
+const research = (hash: string, aiHash: string, extra: readonly Fact[] = []): Research => ({
   proposals: [{ id: 'RNGR-4', ticker: 'RNGR', number: 4, proposal: 'P', state: 'Passed', label: 'admin_move_in_time_window', done_text: 'an admin-key movement after the vote; the chain does not link it to this proposal', vault_transaction: 'V', ask_mint: [], ask_amount: [], done_usdc: '', done_signatures: [], memo: 'Approve the liquidation of Ranger.', hash, facts: [fact('RNGR-4.state', 'state', ['RNGR-4', 'RNGR']), fact('RNGR-4.memo', 'memo', [])] }],
-  companies: [{ mint: 'M', symbol: 'RNGR', name: 'Ranger Finance (RNGR)', hash, facts: [raise, admin] }],
+  companies: [{ mint: 'M', symbol: 'RNGR', name: 'Ranger Finance (RNGR)', hash, facts: [raise, admin, ...extra] }],
   ai: {
     proposals: { 'RNGR-4': { hash: aiHash, model: 'claude-haiku-5-5', written_utc: '2026-12-11T10:00:00+00:00', output: { line: { text: 'RNGR-4 asks holders to approve the liquidation of Ranger.', facts: ['RNGR-4.state'] }, memo_quote: 'Approve the liquidation of Ranger.' } } },
     companies: { M: { hash: aiHash, model: 'claude-haiku-5-5', written_utc: '2026-12-11T10:00:00+00:00', output: { report: [{ text: 'RNGR raised $8M.', facts: ['RNGR.raise'] }], questions: [{ text: 'What was the $8M used for?', facts: ['RNGR.raise'] }, { text: 'Who holds the code?', facts: ['RNGR.raise'] }, { text: 'Who signs for the DAO?', facts: ['RNGR.raise'] }] } } },
@@ -65,4 +68,22 @@ test('Asked -> Done: Done is the fixed text from the facts file, the AI line and
   assert.match(html, /no transfer read/);
   assert.deepEqual(unsourcedDigits(main(html)), []);
   assert.equal(askedDoneSection(ctx, 'OTHER', research('h1', 'h1'), new Map()), '');
+});
+
+test('a new price does not hide the AI text: the facts not given to the model are listed apart', () => {
+  const html = researchFileSection(ctx, 'M', research('h1', 'h1', [market]));
+  assert.match(html, /Written by <a[^>]*>Claude Haiku 5\.5<\/a>/);                      // the text is still shown
+  assert.match(html, /<summary>The facts this file was written from<\/summary>/);
+  assert.match(html, /Not given to the model, because they change at every scan[^<]*<\/p><ul[^>]*><li[^>]*>[^<]*<a[^>]*>At the scan of 2026-12-11/);
+  assert.ok(html.indexOf('Not given to the model') > html.indexOf('raised $8,000,000.00'));  // the written-from list comes first
+  assert.deepEqual(unsourcedDigits(main(html)), []);
+});
+
+test('AI text that cites a fact the model was never given is not shown', () => {
+  const r = research('h1', 'h1', [market]);
+  const withMarket: Research = { ...r, ai: { ...r.ai, companies: { M: { ...r.ai.companies.M!, output: { report: [{ text: 'The price was $0.2262.', facts: ['RNGR.market'] }], questions: [] } } } } };
+  const html = researchFileSection(ctx, 'M', withMarket);
+  assert.doesNotMatch(html, /The price was/);
+  assert.match(html, /No AI text passed the checks/);
+  assert.deepEqual(unsourcedDigits(main(html)), []);
 });

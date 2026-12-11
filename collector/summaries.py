@@ -7,7 +7,8 @@ its text must be copied from a `display_value` of a fact that the same sentence 
 then shows only the facts. There is no second call that "repairs" an answer.
 
 Rules checked here (each has a test that failed before the rule existed):
-  (a) every sentence cites at least one fact id, and every id it cites exists for this item;
+  (a) every sentence cites at least one fact id, and every id it cites is one of the facts the model was given for this item
+      (facts.for_model: the price, the pool, the slot of a balance and the months since the raise are not among them);
   (b) every checkable token in the text (numbers with $, %, k/M/B; base58 addresses; all-caps tickers; scale words) lies inside an
       occurrence of a display_value of a cited fact, with the edges of extract._stands_alone ("$5.1M" when the fact says "$5.05M"
       fails; "$105" does not pass inside "$105,000"); a count written as a word ("Two proposals", "both passed") needs a cited
@@ -23,8 +24,13 @@ Rules checked here (each has a test that failed before the rule existed):
       why the team drew less than its budget allowed).
 A part that fails is dropped alone, with its reason; the others are kept.
 
-Store: registry/ai-summaries.json. Key = item id; a new request is sent only when sha256(facts + memo + PROMPT_VERSION + MODEL)
-changed. Each entry keeps the model, the date, the API's `usage`, what passed and what was rejected with the reason.
+One rule is in the prompt only, with no code behind it (decision of Nikolas, 11/12/2026): a question may ask only about things a
+fact it cites mentions (the live run of g5c asked P2P when its "next audit" would be published, and no fact speaks of an audit).
+Checking it in code would need every noun of a question to be in the facts, which would also refuse true questions; the
+methodology page says so in public.
+
+Store: registry/ai-summaries.json. Key = item id; a new request is sent only when sha256(the facts the model is given + memo +
+PROMPT_VERSION + MODEL + system prompt) changed. Each entry keeps the model, the date, the API's `usage`, what passed and what was rejected with the reason.
 Without ANTHROPIC_API_KEY: a message, exit 0. --max-requests (default 200) caps one run; --limit N sends only N.
 The Batches client is the one of extract.py (BatchClient, open_batches, _write_batch, _scrub), used as it is.
 """
@@ -46,7 +52,7 @@ STORE_PATH = os.path.join(ROOT, "registry", "ai-summaries.json")
 BATCH_DIR = os.path.join(ROOT, ".cache", "batches-summaries")   # git-ignored, separate from extract.py's .cache/batches
 MODEL = ex.MODEL                                                 # claude-haiku-5-5
 MODEL_NAME = "Claude Haiku 5.5"
-PROMPT_VERSION = "g5c-2026-12-11"   # g5c: counts written as words are checked; questions must not set two facts against each other
+PROMPT_VERSION = "g5d-2026-12-11"   # g5d: a question may only ask about a thing a cited fact mentions (prompt only, no code rule)
 MAX_TOKENS = 16000          # adaptive thinking counts toward it; only used tokens are billed (as extract.py)
 EFFORT = "low"
 MAX_LINE = 200
@@ -111,6 +117,7 @@ Answer with ONE JSON object: {"report": [{"text": string, "facts": [fact ids]}],
 Rules:
 - "report": at most 6 sentences, each one plain English sentence of at most 300 characters, saying what the facts show: the raise, the treasury and team budget, the market, the team, the public code, the proposals and what was done with them.
 - "questions": 3 to 5 questions an investor could ask the team because of these facts, each at most 200 characters and ending with "?". A question asks for information the facts do not give, and it begins with What, Which, How, When, Who, or "Can the team explain". Do not ask a question a fact already answers. Do not take anything for granted that no fact states.
+- Ask only about things the facts you cite mention. Every thing a question is about (an audit, a roadmap, a partnership, a programme, a person, a payment) must appear in a fact listed in that question's "facts"; if no fact mentions it, do not write the question.
 - Never set two amounts against each other ("Why did the team draw X when the budget allowed Y?"). Drawing less than a budget allows, or paying the recipient a fact already names, is not a discrepancy. Ask about one amount at a time, unless a fact itself says that one figure is above another (a percentage over 100%, for instance). Do not write "only", "instead of", "despite" or "even though" about a figure: the facts give the figure, not what it should have been.
 - Each sentence and each question lists in "facts" the id of every fact it uses (at least one).
 - Every number, amount, percentage, date, wallet address and ticker in a text must be copied exactly, character for character, from the "display_values" of a fact listed in that same item's "facts". Do not round, add up, convert or recalculate. If you cannot say it with those exact spellings, leave the number out.
@@ -135,8 +142,15 @@ SCHEMA_COMPANY = {"type": "object", "properties": {"report": {"type": "array", "
 # --- the request --------------------------------------------------------------------------------------------------------
 
 def model_facts(item):
-    """What the model sees of the facts: id, kind, text, display_values. Never the url (the model writes no links)."""
-    return [{"id": f["id"], "kind": f["kind"], "text": f["text"], "display_values": f["display_values"]} for f in item["facts"]]
+    """What the model sees of the facts: id, kind, text, display_values of every fact with for_model (facts.for_model). Never the
+    url (the model writes no links), and never a fact the site keeps out of the model's facts (price, pool, slot, months)."""
+    return [{"id": f["id"], "kind": f["kind"], "text": f["text"], "display_values": f["display_values"]}
+            for f in fx.for_model(item["facts"])]
+
+
+def facts_by_id(item):
+    """The facts a sentence may cite: only those the model was given. A sentence that cites any other id is refused (rule a)."""
+    return {f["id"]: f for f in fx.for_model(item["facts"])}
 
 
 def user_content(item):
@@ -167,7 +181,10 @@ def custom_id_of(item):
 
 
 def item_hash(item):
-    payload = json.dumps({"facts": item["facts"], "memo": item.get("memo"), "prompt": PROMPT_VERSION, "model": MODEL,
+    """sha256 of EXACTLY what the model is given (model_facts: the facts with for_model, without their urls) plus the memo, the
+    prompt version, the model and the system prompt. A fact the model never sees cannot change it, so a new price or a new scan
+    slot does not make a new request and does not replace text that has been read (decision of Nikolas, 11/12/2026)."""
+    payload = json.dumps({"facts": model_facts(item), "memo": item.get("memo"), "prompt": PROMPT_VERSION, "model": MODEL,
                           "system": SYSTEM_PROPOSAL if item["kind"] == "proposal" else SYSTEM_COMPANY},
                          ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -295,7 +312,7 @@ def _part(p):
 
 def verify_proposal(parsed, item):
     """-> (output, rejected). output = {"line": {"text", "facts"} | None, "memo_quote": str | None}."""
-    by_id = {f["id"]: f for f in item["facts"]}
+    by_id = facts_by_id(item)
     rejected = []
     line = _part(parsed.get("line"))
     out = {"line": None, "memo_quote": None}
@@ -315,7 +332,7 @@ def verify_proposal(parsed, item):
 
 def verify_company(parsed, item):
     """-> (output, rejected). output = {"report": [...], "questions": [...]}: only the parts that passed."""
-    by_id = {f["id"]: f for f in item["facts"]}
+    by_id = facts_by_id(item)
     rejected, out = [], {"report": [], "questions": []}
     report, questions = parsed.get("report"), parsed.get("questions")
     if not isinstance(report, list):
@@ -357,7 +374,7 @@ def recheck(items, store):
         e = store[_section(item)].get(item["id"])
         if not e or e.get("hash") != item_hash(item) or not e.get("output"):
             continue
-        by_id = {f["id"]: f for f in item["facts"]}
+        by_id = facts_by_id(item)
         o, rej = e["output"], e.setdefault("rejected", [])
         if item["kind"] == "proposal":
             ln = o.get("line")

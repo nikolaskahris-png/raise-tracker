@@ -12,7 +12,10 @@ export const MODEL_NAME = 'Claude Haiku 5.5';
 /** The model's name holds digits, so it is shown as a link: to the methodology section that says what the model does here. */
 export const modelLink = (ctx: Ctx): string => `<a class="fig" data-figure="fact" href="${url(ctx, 'methodology/#ai')}" title="What the model does on this site, and how code checks it">${MODEL_NAME}</a>`;
 
-export type Fact = { readonly id: string; readonly kind: string; readonly text: string; readonly display_values: readonly string[]; readonly url: string };
+/** `for_model: false` = a fact the site shows but the model was never given (the price, the pool, the slot of a balance, the
+ * months since the raise: they change at every scan). Only the others can be cited by AI text, and only they make its hash. */
+export type Fact = { readonly id: string; readonly kind: string; readonly text: string; readonly display_values: readonly string[]; readonly url: string; readonly for_model?: boolean };
+export const givenToModel = (f: Fact): boolean => f.for_model !== false;
 export type ProposalFacts = {
   readonly id: string; readonly ticker: string; readonly number: number; readonly proposal: string; readonly state: string;
   readonly label: string; readonly done_text: string; readonly vault_transaction: string; readonly ask_mint: readonly string[];
@@ -134,7 +137,7 @@ export function askedDoneSection(ctx: Ctx, symbol: string, r: Research, symbolOf
   if (!props.length) return '';
   const fig = (text: string, href: string, title: string) => `<a class="fig" data-figure="fact" href="${esc(href)}" title="${esc(title)}" rel="noopener">${esc(text)}</a>`;
   const rows = props.map((p) => {
-    const byId = new Map(p.facts.map((f) => [f.id, f]));
+    const byId = new Map(p.facts.filter(givenToModel).map((f) => [f.id, f]));
     const vt = `https://explorer.solana.com/address/${p.vault_transaction}`;
     const asked = p.ask_mint.length && p.ask_mint.length === p.ask_amount.length
       ? p.ask_mint.map((m, i) => fig(`${tokens(p.ask_amount[i] ?? '0')} ${m === USDC ? 'USDC' : symbolOfMint.get(m) ?? `${m.slice(0, 6)}…`}`, vt, 'Read from the instructions of the proposal\'s Squads transaction')).join('<br>')
@@ -161,7 +164,8 @@ ${rows}
 export function researchFileSection(ctx: Ctx, mint: string, r: Research): string {
   const c = r.companies.find((x) => x.mint === mint);
   if (!c) return '';
-  const byId = new Map(c.facts.map((f) => [f.id, f]));
+  const given = c.facts.filter(givenToModel), kept = c.facts.filter((f) => !givenToModel(f));
+  const byId = new Map(given.map((f) => [f.id, f]));
   const e = current(r.ai.companies[mint], c.hash);
   const render = (p: Part) => {
     const h = renderAiText(ctx, p.text, p.facts, byId);
@@ -169,7 +173,12 @@ export function researchFileSection(ctx: Ctx, mint: string, r: Research): string
   };
   const report = (e?.output?.report ?? []).map(render).filter(Boolean);
   const questions = (e?.output?.questions ?? []).map(render).filter(Boolean);
-  const facts = `<details style="margin-top:16px"${report.length ? '' : ' open'}><summary>The facts${report.length ? ' this file was written from' : ''}</summary><ul style="margin-top:8px">${c.facts.map((f) => factItem(ctx, f)).join('')}</ul></details>`;
+  const hasAi = report.length > 0 || questions.length > 0;
+  const list = (fs: readonly Fact[]) => `<ul style="margin-top:8px">${fs.map((f) => factItem(ctx, f)).join('')}</ul>`;
+  // With AI text the list must name exactly the facts it was written from, so the facts the model was not given are shown apart.
+  const facts = hasAi
+    ? `<details style="margin-top:16px"><summary>The facts this file was written from</summary>${list(given)}${kept.length ? `<p class="muted" style="font-size:13px;margin-top:12px">Not given to the model, because they change at every scan while nothing happens; this page shows them itself:</p>${list(kept)}` : ''}</details>`
+    : `<details style="margin-top:16px" open><summary>The facts</summary>${list(c.facts)}</details>`;
   const ai = report.length || questions.length
     ? `${report.length ? `<ul style="margin-top:12px">${report.join('')}</ul>` : ''}
 ${questions.length ? `<h3 style="font-size:18px;font-weight:500;margin-top:20px">Questions an investor could ask the team</h3><ul style="margin-top:8px">${questions.join('')}</ul>` : ''}
@@ -186,5 +195,7 @@ export function methodologyAi(ctx: Ctx): string {
   return `<h2 id="ai">AI text: one line per proposal and a research file per company</h2>
 <p>The numbers of Asked → Done never come from a model: they are read from each proposal's instructions on the chain and from the treasury data, and the Done text is fixed wording per label in the code. Code first writes the facts of each proposal and each company (collector/facts.py) from the files this site already publishes, each with its source link and the exact spellings of its values. ${modelLink(ctx)} (Anthropic Message Batches API) then gets only those facts, and a proposal's on-chain memo, and writes one sentence per proposal and, per company, up to six sentences and three to five questions an investor could ask.</p>
 <p>Code checks every sentence before it is published (collector/summaries.py): it must cite facts that exist; every number, amount, percentage, date, address and ticker in it must be one of the exact values of a fact it cites (a rounded or recalculated value is refused); a quote from a memo must be in the memo word for word; it may hold no link and no word of judgement or advice; a sentence about an admin-key movement must say the chain does not link it to a proposal; and a question may not set one fact against another, so "Why did the team draw X when the budget allowed Y?" is refused, because drawing less than a budget allows is not a discrepancy. A sentence that fails is not shown, and there is no second attempt.</p>
-<p>What the number check reaches, exactly: figures with digits (amounts, percentages, dates, slots, counts), wallet addresses, tickers, proposal ids, scale words (thousand, million, half, twice) and counts written as words from "two" to "twenty", "both" included &mdash; a count as a word passes only when a cited fact holds the same count as a digit. What it does not reach: the word "one", which describes more often than it counts ("remove one spending limit"), and a short name or id without a hyphen inside it. The model is told to write every count as digits. Text is shown only beside the facts it was written from; when the facts change, it is written again. Links after a sentence and on its values are put by code, from the facts it cites. Links inside a memo are never opened.</p>`;
+<p>What the number check reaches, exactly: figures with digits (amounts, percentages, dates, slots, counts), wallet addresses, tickers, proposal ids, scale words (thousand, million, half, twice) and counts written as words from "two" to "twenty", "both" included &mdash; a count as a word passes only when a cited fact holds the same count as a digit. What it does not reach: the word "one", which describes more often than it counts ("remove one spending limit"), and a short name or id without a hyphen inside it. The model is told to write every count as digits.</p>
+<p>Two things are asked of the model in words, and code does not check them: that a question asks only about things a fact it cites mentions (a question about an audit, when no fact speaks of an audit, is the model's own invention), and that it stays neutral beyond the words the code refuses. Checking the first in code would mean every noun of a question had to appear in the facts, which would also refuse true questions, so it is read by eye instead and reported.</p>
+<p>The facts the model is given are the ones that change only when something happens. It is not given the token's price, the pool, the date of the scan, the slot a balance was read at or the months since the raise: those change at every scan while nothing happens, and this site shows them itself, with their own links. Only the facts the model is given count towards the fingerprint of a text, so a new price does not throw away a text that people have read and replace it with one nobody has. Text is shown only beside the facts it was written from; when those facts change, it is written again. Links after a sentence and on its values are put by code, from the facts it cites. Links inside a memo are never opened.</p>`;
 }
