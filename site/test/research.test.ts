@@ -117,6 +117,38 @@ test('the facts changed and the AI has not run again: both places say that, not 
   assert.deepEqual(unsourcedDigits(main(file + row)), []);
 });
 
+// g5f: a third reason, found in the review of PR #50. The entry is for exactly these facts, but the request itself failed (an
+// API error, or an answer that could not be parsed), so no text was ever checked. Saying "No AI text passed the checks" there
+// blames the model for text that never came back.
+test('the request failed: the page says so, not that the checks failed', () => {
+  const r = research('h1', 'h1');
+  const failed: Research = { ...r, ai: {
+    proposals: { 'RNGR-4': { ...r.ai.proposals['RNGR-4']!, error: 'stop_reason max_tokens', output: null } },
+    companies: { M: { ...r.ai.companies.M!, error: 'parse: no JSON object in the answer', output: null } },
+  } };
+  const file = researchFileSection(ctx, 'M', failed);
+  assert.match(file, /The AI text for these facts could not be written \(the request failed\), so only the facts are shown\./);
+  assert.doesNotMatch(file, /passed the checks/);
+  assert.doesNotMatch(file, /has not been written yet/);
+  const row = askedDoneSection(ctx, 'RNGR', failed, new Map());
+  assert.match(row, /The AI text for these facts could not be written \(the request failed\), so only the facts are shown\./);
+  assert.doesNotMatch(row, /passed the checks/);
+  assert.doesNotMatch(row, /has not been written yet/);
+  assert.deepEqual(unsourcedDigits(main(file + row)), []);
+  // the error message itself is never put on the page
+  assert.doesNotMatch(file + row, /max_tokens|no JSON object/);
+});
+
+test('a failed request for OTHER facts still says the text has not been written yet', () => {
+  const r = research('h2', 'h1');                     // the items' hash is h2, the failed entry was for h1
+  const stale: Research = { ...r, ai: {
+    proposals: { 'RNGR-4': { ...r.ai.proposals['RNGR-4']!, error: 'stop_reason max_tokens', output: null } },
+    companies: { M: { ...r.ai.companies.M!, error: 'stop_reason max_tokens', output: null } },
+  } };
+  assert.match(researchFileSection(ctx, 'M', stale), /has not been written yet/);
+  assert.match(askedDoneSection(ctx, 'RNGR', stale, new Map()), /has not been written yet/);
+});
+
 test('no AI entry at all says the text has not been written yet', () => {
   const none: Research = { ...research('h1', 'h1'), ai: { proposals: {}, companies: {} } };
   assert.match(researchFileSection(ctx, 'M', none), /has not been written yet/);

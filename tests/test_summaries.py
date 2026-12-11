@@ -370,9 +370,14 @@ def test_the_seventh_sentence_alone_is_rejected_with_its_text():
     """g5e: the model wrote 7 sentences for ACCRUE and TSET and both lost their whole report. The first 6 are checked as always
     and every sentence after them is rejected alone, with its text, so the file keeps its report and the review file shows what
     was dropped."""
-    sentences = [{"text": f"RNGR raised $8M, sentence {n}.".replace(str(n), ""), "facts": ["RNGR.raise"]} for n in range(7)]
+    # seven sentences that differ from one another, so that keeping the text OF THE SEVENTH is what the assertions prove
+    tails = ["on the launchpad", "in its first round", "from its investors", "for the DAO", "before the vote", "in all",
+             "as the facts show"]
+    sentences = [{"text": f"RNGR raised $8M {t}.", "facts": ["RNGR.raise"]} for t in tails]
+    assert len({x["text"] for x in sentences}) == 7
     out, rej = sm.verify({"report": sentences, "questions": GOOD_Q}, COMPANY)
     assert len(out["report"]) == 6
+    assert [p["text"] for p in out["report"]] == [x["text"] for x in sentences[:6]]
     extra = [r for r in rej if r["reason"] == "more than 6 sentences"]
     assert len(extra) == 1 and extra[0]["part"] == "report[6]" and extra[0]["text"] == sentences[6]["text"]
     # the 6 kept are the first 6, and a bad sentence among them is still rejected on its own merits
@@ -402,9 +407,9 @@ def test_the_prompt_asks_for_less_length_than_the_code_allows():
     assert rej == [] and out["line"]["text"] == text
 
 
-def test_a_new_prompt_version_for_g5e():
-    """The prompt changed, so the version changed: without it the stored text would stay and the new margins never reach the model."""
-    assert sm.PROMPT_VERSION == "g5e-2026-12-11"
+def test_a_new_prompt_version_for_g5f():
+    """The facts and the checks changed, so the version changed: without it the stored text of an unchanged item would stay."""
+    assert sm.PROMPT_VERSION == "g5f-2026-12-11"
 
 
 # --- rule (g): no URL -----------------------------------------------------------------------------------------------------
@@ -714,3 +719,138 @@ def test_the_review_file_marks_a_fact_the_model_was_not_given():
     assert md.count("(δεν δόθηκε στο μοντέλο)") == 1              # only the hidden one is marked
     assert "`RNGR.market` (market) **(δεν δόθηκε στο μοντέλο)**:" in md
     assert "`RNGR.raise` (raise):" in md                          # a fact the model saw keeps its plain line
+
+
+# --- g5f: the launch budget and the spending limit are one fact, and no text may call it a change -----------------------------
+
+def _facts_of(item):
+    return {f["id"]: f for f in item["facts"]}
+
+
+def _with_limit(budget, limit, period="Month"):
+    """One real site company whose launch budget and spending limit are set to these amounts."""
+    def mutate(inp, r):
+        r["monthly_budget_usd"] = budget
+        t = _treasury_row(inp, r)
+        t["spending_limit_now_usd"], t["spending_limit_period"] = limit, period
+    item, _ = _scan_company(mutate)
+    return item, item["symbol"], _facts_of(item)
+
+
+def test_equal_amounts_make_one_fact_that_does_not_claim_the_limit_stayed():
+    """The review of PR #50: four questions claimed the limit had been changed, because the launch budget and the limit were two
+    facts with the same amount. One fact says they are equal -- and not that the limit never moved, which the code cannot know."""
+    item, sym, f = _with_limit("1650", "1650.00")
+    assert f"{sym}.budget_at_launch" not in f and f"{sym}.limit_now" not in f
+    g = f[f"{sym}.limit_same"]
+    assert g["kind"] == fx.LIMIT_SAME_KIND
+    assert g["text"] == "The spending limit allows the same monthly amount the launch budget set: $1,650.00."
+    assert "has not changed" not in g["text"] and "since launch" not in g["text"] and "unchanged" not in g["text"]
+    assert "$1,650.00" in g["display_values"] and g["for_model"] is True
+    assert g["id"] in {x["id"] for x in sm.model_facts(item)}          # the model is given it
+
+
+def test_amounts_that_differ_make_one_fact_that_gives_both():
+    item, sym, f = _with_limit("34091", "150000.00")
+    assert f"{sym}.limit_same" not in f and f"{sym}.budget_at_launch" not in f
+    g = f[f"{sym}.limit_now"]
+    assert g["kind"] == "budget"
+    assert g["text"] == ("The spending limit now allows $150,000.00 per month; at launch the budget was set to $34,091.00.")
+    assert "$150,000.00" in g["display_values"] and "$34,091.00" in g["display_values"]
+
+
+def test_without_a_limit_the_launch_budget_stays_a_fact_of_its_own():
+    item, sym, f = _with_limit("50000", "", period="")
+    assert f"{sym}.limit_same" not in f and f"{sym}.limit_now" not in f
+    assert f[f"{sym}.budget_at_launch"]["text"] == "At launch the team's monthly budget was set to $50,000.00."
+    assert f[f"{sym}.budget_at_launch"]["url"].startswith("https://explorer.solana.com/address/")
+
+
+def test_a_limit_that_is_not_monthly_is_not_merged():
+    """Only a monthly limit can be compared with a monthly budget; anything else keeps the two facts apart."""
+    item, sym, f = _with_limit("5000", "5000.00", period="Day")
+    assert f"{sym}.limit_same" not in f
+    assert f[f"{sym}.limit_now"]["text"] == "The spending limit now allows $5,000.00 per day."
+    assert f"{sym}.budget_at_launch" in f
+
+
+def test_the_real_data_counts_equal_different_and_missing_limits():
+    """Measured on the repository's files (the review of PR #50 counted the same): 26 equal, 4 different, 2 with no limit."""
+    comps = [i for i in fx.all_items() if i["kind"] == "company"]
+    same = [i for i in comps if any(f["kind"] == fx.LIMIT_SAME_KIND for f in i["facts"])]
+    differ = [i for i in comps if any(f["id"].endswith(".limit_now") for f in i["facts"])]
+    launch_only = [i for i in comps if any(f["id"].endswith(".budget_at_launch") for f in i["facts"])]
+    assert len(same) == 26
+    assert {i["symbol"] for i in differ} == {"UMBRA", "FUTARDIO", "LASO", "LFOWN"}
+    assert {"ZKFG", "PAYS"} <= {i["symbol"] for i in launch_only}
+    assert not [i for i in comps if len([f for f in i["facts"] if f["id"].endswith((".limit_same", ".limit_now",
+                                                                                   ".budget_at_launch"))]) > 1]
+
+
+LIMIT_SAME = F("X.limit_same", fx.LIMIT_SAME_KIND, ["$1,650.00", "$5,000.00", "$100,000.00"],
+               text="The spending limit allows the same monthly amount the launch budget set.")
+LIMIT_ITEM = {"kind": "company", "id": "Xmint", "name": "X (X)", "memo": None, "facts": [LIMIT_SAME, F("X.team", "team", [])]}
+BY_LIMIT = {LIMIT_SAME["id"]: LIMIT_SAME, "X.team": LIMIT_ITEM["facts"][1]}
+
+# The four questions of the live g5e run, word for word (the preview store of PR #50). In all four the limit equals the launch
+# budget, so there is no change to ask about.
+LIVE_LIMIT_QUESTIONS = [
+    "What is the spending limit's monthly amount after the launch budget, and how was it changed to $1,650.00 per month?",
+    "Why was the spending limit changed to $5,000.00 per month after the launch budget was set?",
+    "Who approved the spending limit change to $100,000.00 per month?",
+    "What is the current status of the spending limit that now allows $100,000.00 per month?",
+]
+
+
+@pytest.mark.parametrize("text", LIVE_LIMIT_QUESTIONS)
+def test_the_four_live_questions_that_claimed_a_change_are_rejected(text):
+    reason = sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION, question=True)
+    assert reason and "no fact says that limit changed" in reason
+
+
+@pytest.mark.parametrize("text", [
+    "What does the team plan to spend the $1,650.00 a month its spending limit allows on?",
+    "Which costs does the $5,000.00 monthly spending limit cover?",
+    "Who signs the payments made under the $100,000.00 monthly spending limit?",
+])
+def test_a_true_question_about_the_same_limit_passes(text):
+    assert sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION, question=True) is None
+
+
+@pytest.mark.parametrize("word,text", [
+    ("changed", "The spending limit was changed to $1,650.00 per month."),
+    ("increased", "The team increased the spending limit to $5,000.00 per month."),
+    ("decreased", "The spending limit decreased to $1,650.00 per month."),
+    ("reduced", "The spending limit was reduced to $1,650.00 per month."),
+    ("lowered", "The team lowered the spending limit to $1,650.00 per month."),
+    ("now", "The spending limit now allows $5,000.00 per month."),
+    ("raised", "Who raised the spending limit to $100,000.00 per month?"),
+])
+def test_a_report_sentence_may_not_call_the_same_limit_a_change(word, text):
+    reason = sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_REPORT_SENTENCE, one_sentence=True,
+                           question=text.endswith("?"))
+    assert reason and reason.startswith(f'says "{word}" of a spending limit')
+
+
+@pytest.mark.parametrize("text", [
+    "The spending limit has allowed $1,650.00 a month since the raise.",
+    "The team raised $100,000.00 and its spending limit allows $5,000.00 a month.",
+    "The spending limit allows the same monthly amount the launch budget set, $1,650.00.",
+])
+def test_the_money_raised_is_not_read_as_a_limit_that_was_raised(text):
+    assert sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_REPORT_SENTENCE, one_sentence=True) is None
+
+
+def test_the_rule_only_touches_a_text_that_cites_the_equal_limit_fact():
+    """A company whose amounts differ has the "now" wording in its own fact, so a text that uses it may say "now"."""
+    now = F("X.limit_now", "budget", ["$150,000.00", "$34,091.00"],
+            text="The spending limit now allows $150,000.00 per month; at launch the budget was set to $34,091.00.")
+    by = {now["id"]: now}
+    assert sm.check_text("The spending limit now allows $150,000.00 per month.", ["X.limit_now"], by,
+                         sm.MAX_REPORT_SENTENCE, one_sentence=True) is None
+    assert sm.check_text("How was the limit changed to $150,000.00 per month?", ["X.limit_now"], by,
+                         sm.MAX_QUESTION, question=True) is None
+
+
+def test_the_new_rule_is_in_the_methodology_of_the_code():
+    assert "(i)" in sm.__doc__ and "limit changing" in sm.__doc__
