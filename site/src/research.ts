@@ -26,6 +26,8 @@ export type CompanyFacts = { readonly mint: string; readonly symbol: string; rea
 export type Part = { readonly text: string; readonly facts: readonly string[] };
 export type Entry = {
   readonly hash: string; readonly model: string; readonly model_name?: string; readonly written_utc: string;
+  /** Set when the request itself failed (the API returned an error, or the answer could not be parsed): then `output` is null. */
+  readonly error?: string | null;
   readonly output: { readonly line?: Part | null; readonly memo_quote?: string | null; readonly report?: readonly Part[]; readonly questions?: readonly Part[] } | null;
 };
 export type Research = {
@@ -123,15 +125,18 @@ function current(e: Entry | undefined, hash: string): Entry | null {
 }
 
 /**
- * Why there is no AI text here, and the two cases are not the same thing:
+ * Why there is no AI text here, and the three cases are not the same thing:
  *   (a) an entry for exactly these facts exists, and nothing in it passed the code checks;
- *   (b) there is no entry for these facts at all -- they changed and the AI has not been run over them again.
- * Saying (a) in case (b) would blame the model for text it was never asked to write (found in the review of PR #49).
+ *   (b) there is no entry for these facts at all -- they changed and the AI has not been run over them again;
+ *   (c) an entry for these facts exists but the request failed (API error, or an answer that could not be parsed), so there is
+ *       no text to check at all.
+ * Saying (a) in case (b) would blame the model for text it was never asked to write (found in the review of PR #49); saying it in
+ * case (c) would blame it for text that never came back (found in the review of PR #50).
  */
 export function noAiText(e: Entry | undefined, hash: string, subject: string): string {
-  return e !== undefined && e.hash === hash
-    ? `No AI text passed the checks for ${subject} yet, so only the facts are shown.`
-    : 'The AI text for these facts has not been written yet, so only the facts are shown.';
+  if (e === undefined || e.hash !== hash) return 'The AI text for these facts has not been written yet, so only the facts are shown.';
+  if (e.error) return 'The AI text for these facts could not be written (the request failed), so only the facts are shown.';
+  return `No AI text passed the checks for ${subject} yet, so only the facts are shown.`;
 }
 
 function tokens(x: string): string {
@@ -208,8 +213,9 @@ ${facts}
 export function methodologyAi(ctx: Ctx): string {
   return `<h2 id="ai">AI text: one line per proposal and a research file per company</h2>
 <p>The numbers of Asked → Done never come from a model: they are read from each proposal's instructions on the chain and from the treasury data, and the Done text is fixed wording per label in the code. Code first writes the facts of each proposal and each company (collector/facts.py) from the files this site already publishes, each with its source link and the exact spellings of its values. ${modelLink(ctx)} (Anthropic Message Batches API) then gets only those facts, and a proposal's on-chain memo, and writes one sentence per proposal and, per company, up to six sentences and three to five questions an investor could ask.</p>
-<p>Code checks every sentence before it is published (collector/summaries.py): it must cite facts that exist; every number, amount, percentage, date, address and ticker in it must be one of the exact values of a fact it cites (a rounded or recalculated value is refused); a quote from a memo must be in the memo word for word; it may hold no link and no word of judgement or advice; a sentence about an admin-key movement must say the chain does not link it to a proposal; and a question may not set one fact against another, so "Why did the team draw X when the budget allowed Y?" is refused, because drawing less than a budget allows is not a discrepancy. A sentence that fails is not shown, and there is no second attempt.</p>
+<p>Code checks every sentence before it is published (collector/summaries.py): it must cite facts that exist; every number, amount, percentage, date, address and ticker in it must be one of the exact values of a fact it cites (a rounded or recalculated value is refused); a quote from a memo must be in the memo word for word; it may hold no link and no word of judgement or advice; a sentence about an admin-key movement must say the chain does not link it to a proposal; and a question may not set one fact against another, so "Why did the team draw X when the budget allowed Y?" is refused, because drawing less than a budget allows is not a discrepancy. Where the spending limit allows exactly the monthly amount the launch budget set, the two are one fact and not two, and a sentence or question that cites it and speaks of the limit changing &mdash; or of what it allows "now" &mdash; is refused, because no fact says that limit was ever moved. A sentence that fails is not shown, and there is no second attempt.</p>
 <p>What the number check reaches, exactly: figures with digits (amounts, percentages, dates, slots, counts), wallet addresses, tickers, proposal ids, scale words (thousand, million, half, twice) and counts written as words from "two" to "twenty", "both" included &mdash; a count as a word passes only when a cited fact holds the same count as a digit. What it does not reach: the word "one", which describes more often than it counts ("remove one spending limit"), and a short name or id without a hyphen inside it. The model is told to write every count as digits.</p>
 <p>Two things are asked of the model in words, and code does not check them: that a question asks only about things a fact it cites mentions (a question about an audit, when no fact speaks of an audit, is the model's own invention), and that it stays neutral beyond the words the code refuses. Checking the first in code would mean every noun of a question had to appear in the facts, which would also refuse true questions, so it is read by eye instead and reported.</p>
+<p>Where there is no AI text beside the facts, the page says which of three things happened: nothing the model wrote passed the checks; the facts changed and the model has not been given them again; or the request itself failed, so there was never any text to check.</p>
 <p>The facts the model is given are the ones that change only when something happens. It is not given the token's price, the pool, the date of the scan, the slot a balance was read at or the months since the raise: those change at every scan while nothing happens, and this site shows them itself, with their own links. Only the facts the model is given count towards the fingerprint of a text, so a new price does not throw away a text that people have read and replace it with one nobody has. Text is shown only beside the facts it was written from; when those facts change, it is written again. Links after a sentence and on its values are put by code, from the facts it cites. Links inside a memo are never opened.</p>`;
 }

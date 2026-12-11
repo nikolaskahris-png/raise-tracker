@@ -46,6 +46,10 @@ DONE_TEXT = {
     "treasury_not_tracked": "this DAO's treasury is not one the site reads",
     "other_asset_only": "asks for a token other than USDC; USDC movements do not show it",
 }
+# The kind of the fact "the spending limit allows the same monthly amount the launch budget set". Its own kind, because
+# collector/summaries.py refuses a sentence or question that cites it and speaks of the limit changing (the review of PR #50 found
+# four questions that claimed a change the data does not show: ARL, COPE, SOLO, AVICI).
+LIMIT_SAME_KIND = "limit_same"
 NETTING = "netted"   # BASKET-1: the reason a missing outflow does not prove the transfer did not happen
 
 
@@ -338,12 +342,18 @@ def company_facts(r, inp):
             f" ({r['track']} track); investors committed {usd_forms(r['committed_usd'])[0]}; the minimum was {usd_forms(r['minimum_raise_usd'])[0]}"
             + (f"; the raise completed on {date_forms(closed)[0]}." if closed else "."))
     facts.append(fact(f"{sym}.raise", "raise", text, vals, addr_url(r["launch"])))
-    if r.get("monthly_budget_usd"):
-        facts.append(fact(f"{sym}.budget_at_launch", "budget",
-                          f"At launch the team's monthly budget was set to {usd_forms(r['monthly_budget_usd'])[0]}.",
-                          usd_forms(r["monthly_budget_usd"]), addr_url(r["launch"])))
 
     t = next((x for x in inp["treasury"] if x["base_mint"] == mint), None)
+    # The launch budget and the spending limit are ONE fact when both monthly amounts are known (see the limit fact below): as two
+    # facts side by side they invited the model to read a change into them that the data does not show. When only one of the two is
+    # known, the launch budget stays a fact of its own, with the launch account as its source.
+    budget = r.get("monthly_budget_usd")
+    limit = (t or {}).get("spending_limit_now_usd")
+    merged = bool(budget and limit and (t or {}).get("spending_limit_period") == "Month")
+    if budget and not merged:
+        facts.append(fact(f"{sym}.budget_at_launch", "budget",
+                          f"At launch the team's monthly budget was set to {usd_forms(budget)[0]}.",
+                          usd_forms(budget), addr_url(r["launch"])))
     if t:
         # The balance changes only when money moves, so the model sees it. The slot it was read at and the months since the raise
         # change at every scan: they are a fact of this site, not of the company, and are kept out of the model's facts.
@@ -360,10 +370,23 @@ def company_facts(r, inp):
                           f"The team drew {usd_forms(tb)[0]} through its spending limit; that is {pct_forms(t['team_budget_used_pct'])[0]} "
                           f"of the {usd_forms(t['budget_allowed_usd'])[0]} the launch budget allowed for the months started so far.",
                           usd_forms(tb) + pct_forms(t["team_budget_used_pct"]) + usd_forms(t["budget_allowed_usd"]), page))
-        if t.get("spending_limit_now_usd"):
+        # The two monthly amounts in one fact (both known, the limit is a monthly one). Equal amounts get their own kind, which
+        # summaries.py refuses to let a text call a change: the code knows the two amounts are equal, NOT that the limit was never
+        # moved in between, so the fact never says "has not changed since launch". The source is this company's page, which shows
+        # the limit with its account and the launch budget with the launch account, each as its own link.
+        if merged and Decimal(limit) == Decimal(budget):
+            facts.append(fact(f"{sym}.limit_same", LIMIT_SAME_KIND,
+                              f"The spending limit allows the same monthly amount the launch budget set: {usd_forms(limit)[0]}.",
+                              usd_forms(limit), page))
+        elif merged:
             facts.append(fact(f"{sym}.limit_now", "budget",
-                              f"The spending limit now allows {usd_forms(t['spending_limit_now_usd'])[0]} per {t['spending_limit_period'].lower()}.",
-                              usd_forms(t["spending_limit_now_usd"]), addr_url(t["spending_limit_account"] or t["squads_multisig"])))
+                              f"The spending limit now allows {usd_forms(limit)[0]} per month; at launch the budget was set to "
+                              f"{usd_forms(budget)[0]}.",
+                              usd_forms(limit) + usd_forms(budget), page))
+        elif limit:
+            facts.append(fact(f"{sym}.limit_now", "budget",
+                              f"The spending limit now allows {usd_forms(limit)[0]} per {t['spending_limit_period'].lower()}.",
+                              usd_forms(limit), addr_url(t["spending_limit_account"] or t["squads_multisig"])))
         if Decimal(t["market_approved_usd"] or "0"):
             facts.append(fact(f"{sym}.market_approved", "flows",
                               f"USDC paid out by a proposal that passed a market vote: {usd_forms(t['market_approved_usd'])[0]} in all.",

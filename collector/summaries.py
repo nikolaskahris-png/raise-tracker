@@ -23,7 +23,10 @@ Rules checked here (each has a test that failed before the rule existed):
   (g) no URL, web address or domain in any text;
   (h) a question does not set one fact against another: asking why (also "what is the reason", "how come") together with when /
       while / despite / even though / although / whereas / only / against / instead of is refused (the ZKFG question that asked
-      why the team drew less than its budget allowed).
+      why the team drew less than its budget allowed);
+  (i) a text that cites the fact "the spending limit allows the same monthly amount the launch budget set" does not speak of that
+      limit changing (chang*, increas*, decreas*, reduc*, rais*, lower*, "now"): the facts give two equal amounts, and none of
+      them says the limit was moved (four questions of the g5e run claimed it was).
 A part that fails is dropped alone, with its reason; the others are kept.
 
 One rule is in the prompt only, with no code behind it (decision of Nikolas, 11/12/2026): a question may ask only about things a
@@ -55,7 +58,7 @@ STORE_PATH = os.path.join(ROOT, "registry", "ai-summaries.json")
 BATCH_DIR = os.path.join(ROOT, ".cache", "batches-summaries")   # git-ignored, separate from extract.py's .cache/batches
 MODEL = ex.MODEL                                                 # claude-haiku-5-5
 MODEL_NAME = "Claude Haiku 5.5"
-PROMPT_VERSION = "g5e-2026-12-11"   # g5e: the prompt asks for 180/270 characters while code allows 200/300 (a margin, not a second call)
+PROMPT_VERSION = "g5f-2026-12-11"   # g5f: the launch budget and the spending limit are one fact, and a text citing it may not call it a change
 MAX_TOKENS = 16000          # adaptive thinking counts toward it; only used tokens are billed (as extract.py)
 EFFORT = "low"
 MAX_LINE = 200
@@ -84,6 +87,36 @@ URL_IN_TEXT_RE = re.compile(r"(?:https?://|www\.)|\b[\w-]+\.(?:com|io|fi|xyz|org
                             re.IGNORECASE)
 ADMIN_KIND = "admin_move_in_time_window"
 ADMIN_WORDS_RE = re.compile(r"\bnot linked\b|\bdoes not link\b", re.IGNORECASE)
+# A text that cites the fact "The spending limit allows the same monthly amount the launch budget set: $X" may not speak of that
+# limit changing. The fact says the two amounts are equal, and no fact says the limit was ever moved; 26 of the 30 companies with a
+# treasury have equal amounts. The live run of g5e wrote four questions that claimed a change the data does not show: ARL "how was
+# it changed to $1,650.00 per month", COPE "Why was the spending limit changed to $5,000.00 per month after the launch budget was
+# set", SOLO "Who approved the spending limit change to $100,000.00 per month", AVICI "the spending limit that now allows
+# $100,000.00 per month". "now" is refused for the same reason as the others: it sets the present figure against an earlier one
+# that no fact gives. Where the two amounts DO differ, the fact itself says "now" and both figures -- and it is not this fact.
+LIMIT_SAME_KIND = fx.LIMIT_SAME_KIND
+CHANGE_WORDS_RE = re.compile(r"\b(?:chang|increas|decreas|reduc|lower)\w*|\bnow\b", re.IGNORECASE)
+# "rais*" is the same kind of claim ("Who raised the limit?"), but the word is also the noun of this whole site ("since the raise",
+# "the team raised $8,000,000.00"), so those two uses are left alone: a determiner before it, or an amount after it.
+RAISE_RE = re.compile(r"\brais\w*", re.IGNORECASE)
+RAISE_NOUN_BEFORE = {"the", "its", "their", "this", "that", "a", "each", "every", "per", "of"}
+WORD_BEFORE_RE = re.compile(r"([A-Za-z']+)[^A-Za-z]*$")
+AMOUNT_AFTER_RE = re.compile(r"[$€£]?\d")
+
+
+def limit_change_word(text):
+    """The word in `text` that claims a spending limit was moved, or None (the rule above)."""
+    m = CHANGE_WORDS_RE.search(text)
+    if m:
+        return m.group(0)
+    for m in RAISE_RE.finditer(text):
+        before = WORD_BEFORE_RE.search(text[:m.start()])
+        if before and before.group(1).lower() in RAISE_NOUN_BEFORE:
+            continue                                   # "the raise", "since the raise": the money raised
+        if AMOUNT_AFTER_RE.match(text[m.end():].lstrip()):
+            continue                                   # "raised $8,000,000.00"
+        return m.group(0)
+    return None
 # A question that asks "Why X when/while/despite Y" asserts that Y should have given a different X. Live run of g5b: ZKFG, AVICI,
 # ARL and RAWR all got "Why did the team draw $400,000.00 ... when the launch budget allowed $700,000.00?" -- drawing less than the
 # budget allows is not a discrepancy. The facts never say one amount should match another, so the question is refused and the model
@@ -284,6 +317,11 @@ def check_text(text, fact_ids, facts_by_id, max_len, one_sentence=False, questio
     cited = [facts_by_id[i] for i in fact_ids]
     if any(f["kind"] == ADMIN_KIND for f in cited) and not ADMIN_WORDS_RE.search(text):
         return 'cites an admin-key movement without "not linked" / "does not link"'
+    if any(f["kind"] == LIMIT_SAME_KIND for f in cited):
+        w = limit_change_word(text)
+        if w:
+            return (f'says "{w}" of a spending limit that the facts only say allows the same monthly amount as the launch budget; '
+                    "no fact says that limit changed")
     bad = uncovered_tokens(text, cited)
     if bad:
         return "not in the cited facts: " + ", ".join(dict.fromkeys(bad))
