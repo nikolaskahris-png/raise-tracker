@@ -19,7 +19,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "8a59cf044352adb40e6c4cf3cc69590e613e1cf724520b84cd47c2f5e813eb0e",
+   "hash": "1dac9b22ca3a882e57f5ba9388f51f04d605725a196fdd276b1ce0a1649123b9",
    "facts": [
     {
      "id": "8PHuBBwq-1.state",
@@ -83,7 +83,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2f29a2a7e1b83a92f1b3ab76e8f6ff9b31692b9079e0f198be0808d670cbd301",
+   "hash": "73ccccb7dda06c37b062afa5771a52b017958b028a9d2275ddb89af15e54af4b",
    "facts": [
     {
      "id": "8WcHZ6U5-1.state",
@@ -142,7 +142,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Authorize the Sanctum team to burn the remaining Community Reserve of 259M CLOUD.",
-   "hash": "8caecda481e7002ec6d84455254b6ec9bbd9443b5fe5cf92bc8e38144df0b80a",
+   "hash": "2227751a9fbe955bc1d83c2d131a7dba5871112c8b77da5844f26735139d83b7",
    "facts": [
     {
      "id": "BMquEDGF-1.state",
@@ -194,7 +194,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "50b9483c89329579d968f25a70b142670e46a733b62bb290518a3b25cc458d14",
+   "hash": "38a2d84bf6ef67eae563cd4f5e3e7d166e6ac9fd59a600c3f80fa0955bb77fcb",
    "facts": [
     {
      "id": "DuVWckJP-1.state",
@@ -234,7 +234,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We authorize the signature on the pending agreement and transfer of funds as outlined in the proposal.",
-   "hash": "0dadb0d3aab7ec597854b656ff136b739c137dc347fd201cccee9ab842fc36de",
+   "hash": "d4c085eec3e6002d09cd67808b4d155f7ccc18acd29ba0e213a410234d281947",
    "facts": [
     {
      "id": "Dt6QxTta-2.state",
@@ -284,7 +284,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "e774a55e028a88d7719ac6b1c7a25cc3d4ad38f77bdbe284e73fe26ddddee987",
+   "hash": "8db7d754bf327ccab3ec16578ff49709b7d403fa117e50c974f6f9baafbdd6fa",
    "facts": [
     {
      "id": "B8LxDoqY-3.state",
@@ -328,7 +328,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "cdb1d39260aedf4dcc3167d0d0cbd58fce425d4fcec32c11794f56f6ebc1a82e",
+   "hash": "ed8139257284192f7599862981a16a9023bb05047298b2a8c22746f062322435",
    "facts": [
     {
      "id": "FG93KeoU-3.state",
@@ -387,7 +387,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "34c035626f6fbf08f83192680ef631e6c3dd10fbe82ce09b0114157eefb227ff",
+   "hash": "d9409de874fcefd8f37b34301a01735128183059924142a314530b39840ce2b1",
    "facts": [
     {
      "id": "4oueUQbi-4.state",
@@ -432,7 +432,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "d6fc7534a4a9e8051764202cb64cf51e83ea4f8cd4ab87221ca8063db9a96eab",
+   "hash": "34418749c7da4d9cbf8c50cf6c866aa4929d9ae4eb5d7e893864841e9fa0a07f",
    "facts": [
     {
      "id": "8HW2EN4e-4.state",
@@ -495,7 +495,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "9d1fb55cbd8f32c4cf3af7a7f48fe1b37396cb91811cf0d8112f947871018838",
+   "hash": "28ce2e0ec7c1d2cf0ecfb3e9ab01d727b9f69edfc18a36fb63a8c87e33d5446f",
    "facts": [
     {
      "id": "CbtEC2Yd-5.state",
@@ -554,7 +554,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the utilization of treasury tokens for exchange listings, market making and / or integrations.",
-   "hash": "eed8079eb9cec682d872ab369b874c708e3af2986dc129cf9907edd9e2189d9e",
+   "hash": "07fb05e3495c5f38d45a865cc7d3eb268c75f085c305e828f926f6e584f43fd6",
    "facts": [
     {
      "id": "Fy5NzNUq-6.state",
@@ -604,7 +604,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the execution of the proposal as outlined in the content. Specifically authorization, amendment, donation and custody.",
-   "hash": "c08e30d5c1f177a62945245795bd8f29202dade8ad1f5439c2e1c48ff7f0a883",
+   "hash": "67528205786af45d139ddbd7c709e32a913cca52b34b0ba50e73a0b78c1b1ca5",
    "facts": [
     {
      "id": "ALmPskju-7.state",
@@ -658,7 +658,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "ACCRUE: Move the Meteora LP position to Spark and shorten decision markets to 24h. Full text: https://drive.proton.me/urls/0N179QAC28#MgYrbbu7MIJH",
-   "hash": "10544493539b5bafddb4d1b6fe36bcc4a0801f426056a6c02de5963f087590d9",
+   "hash": "8cc62ca44600600ea501ac5f370fc9be7a6bd8fb41259ea90cf0da9468d9bd0f",
    "facts": [
     {
      "id": "ACCRUE-1.state",
@@ -732,7 +732,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the termination of the DAO LLC, the release of IP and MetaDAO's execution of liquidation/redemption.",
-   "hash": "8d33c33eb048f0eca357339abb3c787b5a9df9386895eade80ce56da0e6b21db",
+   "hash": "196f0191f3c4a3d0f687eefa7406c55553fa055b5f1bbb8a5b7302b0ff6b9ee9",
    "facts": [
     {
      "id": "ACCRUE-2.state",
@@ -789,7 +789,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "ARL-001 Foundation: approve.\nARL mint:6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta\nMint 74209324 ARL to treasury ATA:AEJCGR459edsytSYDdv9cqFP9YtLCUdv3kjjxAgawp5S\nTreasury:E45yD8h2ZsJdHFMPdowKvrC6gS9BgrcansUwHDEDokiF\nRevoke mint authority.\nSend 20000000 ARL to team ATA:BptY99MekNXWvWcucy1v11FpKFLU6GfQEzBYrFzhpeuw\nTeam:ApDQBVjwy47EAffSehF8k18orUbJaLSURVEdx95bV8oA\n10M retrodrop;10M team.\nRetain 54209324;DAO proposals only.\nDAO:5BhKSFDV3mNzUxCaAyMZtbakhkbApwzLBD4gnQmNoz3Z\nSquads:6g3jo62yzqq4ARor3ajoeoSNkVLbxb5uc4uMNKewoLSh",
-   "hash": "2cd270eada43ed5ee05caa2a639e5bb101a6047806fcb9f3a4bf842d0c430e14",
+   "hash": "cc61f2564b4f91d678163ecfa8b9cdadd6711d4f4f432bc835d73a8ca9ffbc70",
    "facts": [
     {
      "id": "ARL-1.state",
@@ -855,7 +855,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2159275b5e1b8ede4018567f805c631b81fd94af2ab38be75182620c94c01401",
+   "hash": "351ab2e37f8bb70b6415f95000262fe3727bcf5d87d725eb2c2e551c96e68502",
    "facts": [
     {
      "id": "ARL-2.state",
@@ -901,7 +901,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "319d072d9b5bafb21a2600aa40804aa71b12490a9c67e6315cd0eaf5f2fe842d",
+   "hash": "e40f35e4af7250e60666982cf13419002d6cfc9a17f6375b348360852b86359c",
    "facts": [
     {
      "id": "ARL-3.state",
@@ -962,7 +962,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "3794d38032c08931c1f34a0b641dcef88068bd0d8d631e487506817427462094",
+   "hash": "433df0819b5594b051a4fa479cbbf76e3fe2ddab7942e78c1c76cca12b39c0e6",
    "facts": [
     {
      "id": "ARL-4.state",
@@ -1006,7 +1006,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the creation of the performance package and authorize the changes to the dao parameters",
-   "hash": "9fed8962e73a49db447c6bea3f1001c984c8dee40a771789e33d9f014c219a92",
+   "hash": "8a873ce014ad098724d63f2400337d8c47a814230a39924c336ada6127bac380",
    "facts": [
     {
      "id": "AVICI-1.state",
@@ -1064,7 +1064,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: Redeploy 25% of the futarchy AMM liquidity to Omnipair\nFull proposal: https://drive.proton.me/urls/6YSDVG1XMG#qbCDbazl3G0A",
-   "hash": "cf96326daa566c0e470ea2451421f81ccf95c021998e209058f1a6aa6c4da159",
+   "hash": "0e09aa4b16c1312ca61a577a2b00363ea8f9eda0b656c102e7f3fda19070fb62",
    "facts": [
     {
      "id": "BASKET-1.state",
@@ -1143,7 +1143,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2b845bee2cb5a8995f8732b6358810ae439b91451eca3b4bed6e744b5cda79a2",
+   "hash": "466d5eadc5cf45d9f3d5908c84fe92dffe6900b0247c8fa892814f0acdff833e",
    "facts": [
     {
      "id": "BASKET-2.state",
@@ -1190,7 +1190,7 @@
     "dysU7jtSFDHYDrtm8jUSa2JhDyCAmJpLMpbbovJ9bUwyVqDPPJXCBrczLRxEhoFSxXrP2c98L8jcLJDxgW3yaTz"
    ],
    "memo": null,
-   "hash": "e135d61aa4553bac55480554e844d95824fab88e43688013c0d6c7e802c3782b",
+   "hash": "dfa9eb01877e05dbc549da4fe7f985de7a54dd0ad740870489c63f87ee6c84ae",
    "facts": [
     {
      "id": "CARS-1.state",
@@ -1251,7 +1251,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "- Authorize the removal of the 18-month cliff on Rip Cars’ performance package (vesting removal)\n- Authorize a change to the performance package such that before 18 months, a maximum of either $100,000 or 5% of the total package would be allowed to be sold per month\n",
-   "hash": "0a13f225a2278722aa963261d1d857f09165c80840aa65e8985c88bfd0346885",
+   "hash": "af06d6ad79f26c9f3e0e3244b777f7cf472a775617f91f5f98200d761d5872e7",
    "facts": [
     {
      "id": "CARS-2.state",
@@ -1306,7 +1306,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "6a1542de5228d65563c18a9e020e9128d2b80625622afb243ebcde1ac705c668",
+   "hash": "d1f7558a7dfdf02150470e7be181b6362fc2ff7670fb648f39ba1a87faec7c65",
    "facts": [
     {
      "id": "CARS-3.state",
@@ -1353,7 +1353,7 @@
     "28EHSVjt796G6jP4rFyjsS5LCBoQR2zs7hJxoPzpufm9THNnCgrfdsmYTkDa8nEUzhoFCzBPzv5Ru1QRuxkKoo3k"
    ],
    "memo": null,
-   "hash": "fed75cee028d3a74d54a6afe40651915f962a4b2cf77e115c6a7727c00232a40",
+   "hash": "40a49108c1b84f536ede765043c3c88cc80e07cec3f8ba5d17e6c8ea37c77d51",
    "facts": [
     {
      "id": "CARS-4.state",
@@ -1416,7 +1416,7 @@
     "4Gf7VCQA5PqV72KjyrTBBbqMYCzuowQv4ne3P5MH85Ucr45X1696vbgv8zd89Z3PhAQyBTmCd1Y3aSAu78k89Vty"
    ],
    "memo": null,
-   "hash": "c4857f374f6e3aa0065f63780be35349b24451de6527e494f41363cd6d71dff8",
+   "hash": "7793ded15c364f0c0c634bf1fe687e28546cca24dc0b0f40a21f2873ca294926",
    "facts": [
     {
      "id": "CRED-1.state",
@@ -1464,7 +1464,7 @@
     "3umLdA4kYMfSzk8eeksK4iKBa9pZDSPqr6P9kA8bEanev33rbZkUK2AWV537wcgbmH9eHvjh9Jg8ES7xyG6gm6hF"
    ],
    "memo": null,
-   "hash": "27ae33f2591086380a4409b8647692bb4d6023de4504346f2ecb6511f10f64c3",
+   "hash": "8b6a014e815330c9cf077439b87da6e0c1f09c2232ba638fb6b304e3b683f444",
    "facts": [
     {
      "id": "CRED-3.state",
@@ -1525,7 +1525,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "test",
-   "hash": "e7d83daf63449b1311f733ad71ef74a6a8cb3f5d7649631ec93120450a087a66",
+   "hash": "8e0ce239cb1af75758ec12bd045cc574945ff178be242158170567f19ff46848",
    "facts": [
     {
      "id": "CRIME-1.state",
@@ -1577,7 +1577,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Another test",
-   "hash": "38e03ac2806072941cb07c476e5f3058168fe922f4249637b3a3946d4d87f3d7",
+   "hash": "09d86d126794b992dfcca6f80710b7f7a1fa6a50402bcb7f3ed2da374a942918",
    "facts": [
     {
      "id": "CRIME-2.state",
@@ -1629,7 +1629,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "eef95bf49b42833a37172ea70d98c3d0de5c49d51be0f6a6b6a0ec198f829c47",
+   "hash": "d67d71af50cec913bb49f9bfbb4132eb016920b997eb81df4c69601d9323eae2",
    "facts": [
     {
      "id": "CRIME-4.state",
@@ -1671,7 +1671,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "4bed09fca62fcf3df9924f382df596179180a0596344c4b700498098835bd387",
+   "hash": "5cffec4d51aea355bedde065f7a6c175b6a6d0554d0ace72541e3b2e8b179723",
    "facts": [
     {
      "id": "CRIME-5.state",
@@ -1713,7 +1713,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "767770516ea3410af0833879dcb983a8019af55cb6abecb96105cd9a76881f87",
+   "hash": "7b91c82f1f294ab41479e9475953636a35b66ad106c2fd51fed62cfd768d2604",
    "facts": [
     {
      "id": "CRIME-6.state",
@@ -1754,7 +1754,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "37506d1011b0e2e2e86a8e45539b26ef74652dd172fd455c57785050c5791c75",
+   "hash": "d852355820f818fc03f5b4601a61cf916a6a53343e71d5ecd321b4307190d3e2",
    "facts": [
     {
      "id": "CRIME-7.state",
@@ -1795,7 +1795,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc",
-   "hash": "8442b109b9b39d57397a91681cb584e12c9bdd6e528632c09bd6b7d881d50c6c",
+   "hash": "d06bdee0d54583534ca8ee9b7508dceaba35126e6c0c21f2540804e93b961ca7",
    "facts": [
     {
      "id": "CRIME-8.state",
@@ -1847,7 +1847,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc",
-   "hash": "3669949227eaaeccdca8cf919dbbc538a1249bb1f1ee0d1f53f35d8d30f201fa",
+   "hash": "b4f34e269e56f4d3ebf1645104a5d458b93745dc4ca459003e6d6fbed67f54e7",
    "facts": [
     {
      "id": "CRIME-9.state",
@@ -1899,7 +1899,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc",
-   "hash": "a56e2bfa41bb9d6e917c69f1cd4706404125e2dcc8c598db15d64e4e1ec15259",
+   "hash": "7f9516d6452769cf708fac3c25f73c942e3f1884978b8c8facbb1d26f1b53140",
    "facts": [
     {
      "id": "CRIME-10.state",
@@ -1951,7 +1951,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "37dc86b7a086b87924fcc6a5cd543b8cf62dcf628f2e904e867db7d2d4607b67",
+   "hash": "03671c51a6c2a23dec0faa60ddda776c86419c61707eed03c4c68969cb8f6ff0",
    "facts": [
     {
      "id": "CRIME-12.state",
@@ -1998,7 +1998,7 @@
     "7dt4Bn6vqAr3uhEuCRS4Zd3B7S8UNgFzeAV1baD6PNBj7GJ9uP2hSVk2qyU4VZY95t6wGS4duyH1SWb5f3D9QTi"
    ],
    "memo": null,
-   "hash": "fb1ca76c1c0dd083ecb2ea4f874beb8e50c6939fc74aef52d0fb2b525ddb002c",
+   "hash": "9a2b2ecced5f878eb95770cd4d7fe81bee178715fd1e2e6e4bddf15202e46173",
    "facts": [
     {
      "id": "DFD-2.state",
@@ -2065,7 +2065,7 @@
     "3WkqcXRDzpytJ35HLprv74Yw7FXnhRHW7UViY8dCspBpGpZGdSDeHPSZNs1TbcGXbXhCrDZAzyydqHTjVGtnC6Pm"
    ],
    "memo": null,
-   "hash": "ade71c45bba0a8bb611dbd25fe87a11595049e10ea2af1bbea6bcd0b867283d0",
+   "hash": "f0cadc4e73b19d68f18783e40bec7ed9ed51be753f2ed1707fea4dd819891285",
    "facts": [
     {
      "id": "DFD-4.state",
@@ -2130,7 +2130,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "DRAWUP Proposal #001: Redeployment of the Meteora LP managed by Spark. Full text: https://drive.proton.me/urls/6EWMXNRYJM#dyew8E7o3MEk",
-   "hash": "e8f4bdb409ce19ab8477ac02d46d6d9e2d2f7dc62270db76d21d2bfa05f887d8",
+   "hash": "b657af5468564f36560b218156dbb59071bcaa5837623f25680a338f27630d8d",
    "facts": [
     {
      "id": "DRAWUP-1.state",
@@ -2202,7 +2202,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "9a98f30e28892fbc750b18d6bc7ef0cd2be75529acb42ee744ad240e80b33761",
+   "hash": "89d4f64dc27f3e614cf1e305da191f788d47c37706a0c3eded977f98b989dfd2",
    "facts": [
     {
      "id": "FINAL-1.state",
@@ -2243,7 +2243,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We authorize the token burn, reduction in monthly allowance and one time payment for Dexscreener/Jupiter update as per the proposal.",
-   "hash": "180068ecc68d571a2937ee90d0f46c36410de48fb9de9371ab0c35a2d3744158",
+   "hash": "27e51fdbfa5f69aad38e1ef914270df3cdc1b25d8d64102917b8b1fbe6f0abb9",
    "facts": [
     {
      "id": "FUTARDIO-1.state",
@@ -2301,7 +2301,7 @@
     "3aH9oSJFnmqGjWiirLKP7QrVSL6t6eMGKQVXKmjmcx9XUjamsK3zNdJ65JyPudYEFRivTEapMnzTviPKq5rzGseS"
    ],
    "memo": null,
-   "hash": "24f53ec5934f87c3f58cfa1620d8046e28fbadb5778e40c4b04913c4d16c9f17",
+   "hash": "bb20f89fa5662c70dd7f848f3027617b32c20259d9be3725390904312228ec41",
    "facts": [
     {
      "id": "FUTARDIO-2.state",
@@ -2364,7 +2364,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "caaadc3c91cb3f34071f203160afcc75f7bb335db15686cbc1844e2839c9908f",
+   "hash": "3923ee43cb43bcc09c4019f80146290c696f3b25b2a145ee563a3a681aee104a",
    "facts": [
     {
      "id": "FUTARDIO-3.state",
@@ -2405,7 +2405,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Content creator / Social media manager hire",
-   "hash": "030b3d47754b411c12066928206e02678ec4980e0fa0499e33514ce18c621855",
+   "hash": "2852909f933a150120f552f258b56a343b2a77acc2706fc7ee793d891585e384",
    "facts": [
     {
      "id": "FUTARDIO-4.state",
@@ -2463,7 +2463,7 @@
     "2PuQ9jmsP7oM1UYvtw11SSHuV5zBBD82wx6FB7T6SyneZT7mgJMqm5akWBgcNr4fjgo1dfV9xLCSNr9aDGSzS63A"
    ],
    "memo": null,
-   "hash": "5ce64bc8d59e2339a5babed62669f5f89eabf1e2a43f3fae37f1be67e0f42c5f",
+   "hash": "ec65d7ee77950cb854f13af53a43c290390eac08afdddd0cb6cacac3cbd9a644",
    "facts": [
     {
      "id": "FUTARDIO-6.state",
@@ -2530,7 +2530,7 @@
     "4Rk4pmrFfpagFKU6vP34CKBH18GHKxxRznES8K3qSxDvwuvLDrW8Mtn7fjJsK9ZFiwJK6w1iyXsFSNhuKKKz2BhU"
    ],
    "memo": null,
-   "hash": "0f820cc13d3e16dc0237fd0ee5104cea9dce66123f97d2f97eacfa49a5f97292",
+   "hash": "3361236d30aa71f2087554bc28e2b3caaa829849db8f11d6941b5641265b1da4",
    "facts": [
     {
      "id": "FUTARDIO-7.state",
@@ -2593,7 +2593,7 @@
     "4P9G8g5uhta3ARFdJwiQj3gao1o2qc6YZZp8gsn8io46WwVhLxsz1iavrQizCXeBcpaexdm6HjmqeJa93xoHNPAZ"
    ],
    "memo": null,
-   "hash": "bd5b3759b69fd705dc70af83b1e6bfd264677e536bd5c94cd803faee15870d45",
+   "hash": "ddda7da8348672b038364fcf54856a07c37672b8e29d7741afe41fb67fc5f07d",
    "facts": [
     {
      "id": "FUTARDIO-8.state",
@@ -2640,7 +2640,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "a93ba7f19a0fe004dc64d4849f09c934987f7de7c79bd2307b1ec134c19bce0c",
+   "hash": "e04025cc340f9f4eb867be789dc25bb20d6a7e1d1f53918070a2a642d9bb3444",
    "facts": [
     {
      "id": "HPBD-1.state",
@@ -2703,7 +2703,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2ae42e8093e13e9d2bdc51c99718d636cb2bf6599da5dbd89d381a2ad2f03998",
+   "hash": "4b724f7365b620bf22b97973b4aa54113c569f59a3e34e9bdedc1952410c3576",
    "facts": [
     {
      "id": "KIDUNA_COP-1.state",
@@ -2761,7 +2761,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Proposal Title: Orderly liquidation of the $KIMIA treasury\nBody: We hereby authorize the liquidation of the treasury and return of IP to the original owners\nhttps://drive.proton.me/urls/720QVHR9W4#s18a59jqX90t",
-   "hash": "15bd7857393d68d001833dfd9abd4fd3f296dcb164e6d01ac832ae08931cd33f",
+   "hash": "09c3879695e9fe24f4cb363c3bbe3610cd68fb276821c79acc4d0c8f7abe8713",
    "facts": [
     {
      "id": "KIMIA-1.state",
@@ -2819,7 +2819,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MimiKrew Proposal #001: Redeployment of the Meteora LP managed by Spark. Full text: https://drive.proton.me/urls/CHW4786JN4#xebwivNwYuw2",
-   "hash": "17c4b9a1649dc2eae0a8b6912dd4e59f9803535aa26633f799820cefc8a2e227",
+   "hash": "1ec3a252c3f0133a685a407d80090a1ec090b217e2d534479fe45f5c9a013795",
    "facts": [
     {
      "id": "KREW-1.state",
@@ -2891,7 +2891,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "9583a43e0d45100c9f65d6d85a2e4866eeb37ae6ec60c2dc59ea97c8443ad1e6",
+   "hash": "44e54f9abcc0e281061e280b1b2e7daecfb5bd78d23625af677c499c56d91f7e",
    "facts": [
     {
      "id": "LASO-1.state",
@@ -2933,7 +2933,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c6e28c14aac082564d536f5edbe5b12769c5e409a74a6bee9e24cb78c278bfc1",
+   "hash": "2e459119a086efb72867cdd0604a44fb1453030a987f7892007e28147f04de50",
    "facts": [
     {
      "id": "LFOWN-2.state",
@@ -2979,7 +2979,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "LFOWN: Move the Meteora LP position to Spark and shorten decision markets to 24h. Full text: https://drive.proton.me/urls/VC7E6N1ERG#4mfHkCYVGGFq",
-   "hash": "01faa87b15a5b33bd0551d4f2bafb58e81f10a5fad205a42571724daebed18d4",
+   "hash": "c867bebed1063bc35ce07c4b66a068e00275fbe891c8e53bdbd079b970be50df",
    "facts": [
     {
      "id": "LFOWN-3.state",
@@ -3059,7 +3059,7 @@
     "2WHx22R6kqDFMcp2AogyDdZ8rGnxxx8EtfUxKbqvDdTHwcLsrPEXa3bxyiEY5r6nVbaPF4QnQRG3g63tKDQeVtyM"
    ],
    "memo": null,
-   "hash": "b0d6a6a67a31bc152beb90d05f8fb99cc1a4396edf83c999ee14b448af70b25a",
+   "hash": "90758bf6346d2f6cdc952dc03b9f5442d677eb549a8c944371c86ec05ecdd04b",
    "facts": [
     {
      "id": "LFOWN-4.state",
@@ -3125,7 +3125,7 @@
     "3FN2WA1XStg3WuoqaJTDmhKi8decyDZ6yXpvMe4wzxGjWYK3xkpvz2Ak7Fv5zPDQXGB79pUN1EMauLgnVVoQawAK"
    ],
    "memo": null,
-   "hash": "ea13fb474b6625a1a5b5536f9c3dc8a74efb8c5cd2f50647c8b75cae6d8e01ef",
+   "hash": "7beee7c47a94748b879385f97c2e2bffce3c97f817ff4f9b4f942da9fa3450d0",
    "facts": [
     {
      "id": "LOYAL-1.state",
@@ -3187,7 +3187,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "5b04673195dbd53b7b525d95ef11edb6f77b47ea71ad596abd5053a05b60b82b",
+   "hash": "606ed710d5efdf2f8d443f091b721f9043b89dd144982afa31bfa912225b2817",
    "facts": [
     {
      "id": "LOYAL-2.state",
@@ -3230,7 +3230,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Upon confirmation of the integrity of the Loyal Autonomous Treasury Vault, authorize the rebalancing of liquidity described in Part 1, the program migrations and upgrades described in Parts 3 and 4, and the OTC sale of up to 2,142,857 LOYAL from the treasury (targeting $300,000), subject to the conditions outlined in Part 2.",
-   "hash": "af5f533fd2c94853c06eafaf3ea7f16d7bed7e32f4061901d436ee126aa794bb",
+   "hash": "3663425b5639ac70f0be3644147d15672002ecafc4679faf91c5d0a1088c9d92",
    "facts": [
     {
      "id": "LOYAL-4.state",
@@ -3289,7 +3289,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Withdraw 50% of the DAO-owned futarchy AMM liquidity (125000000000000000000 of 250000000000000000000 units, ~67,730.71 USDC + ~922,777.93 LOYAL at proposal time) into the Loyal treasury vault AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE.",
-   "hash": "1ab9544553fc107cecabe9d292337f094c239ba741bfb9b02766e66de28e6f4a",
+   "hash": "e6efed39c75c66cda59b008f563584ab7dd5d816d2a5dce70ff85f8c183d341e",
    "facts": [
     {
      "id": "LOYAL-5.state",
@@ -3355,7 +3355,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c39d339859742897ebcfe31666dcc92d1e33338fd3d8d599a3d6a8fe98fe7d15",
+   "hash": "66bfc0fdb93a21039a0919d7934c05a9223842736720f425d35615ad0d81fd5e",
    "facts": [
     {
      "id": "NECTAR-1.state",
@@ -3416,7 +3416,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "26684001d2673ce9d86581835c5325f40831cb5571b30b103942199e758adafd",
+   "hash": "ee28d4765576c870ad2f6dd8308387212eddef3e5afd37071008180927e443d3",
    "facts": [
     {
      "id": "NECTAR-3.state",
@@ -3463,7 +3463,7 @@
     "fuucUffX3fPWDuMWykWtgRDxZ2HcV2eu6mkDwEXxCcjNo3BfqnNcBhZdQvP1rW9x3J5PHPDZ2ZTLpvUEHVhXjqN"
    ],
    "memo": null,
-   "hash": "299d5523e5f5705eb366e4204e7bd902002d4278de928c55a2e884df1c59457e",
+   "hash": "2dd89fb784c63eba299257f603959620228dea9242d7aede7567dc4c33b68e32",
    "facts": [
     {
      "id": "ORENDAL-1.state",
@@ -3530,7 +3530,7 @@
     "2qFrtShBDUxgLVkueQzc3x7mps1gFF8sQHzhsfUvLgZw4RxHNyFJg4kwSnz1ufsVmgkwzQTjtLd5PgCF2cr6D9De"
    ],
    "memo": null,
-   "hash": "de1d2bf66a7330c6479bef49935cb79a449619ab7541366cde4d1af25e405051",
+   "hash": "0839fd6eae2fd55b57df69d0b72fcffafe2515b14419a6796ab4ff88ca43fde6",
    "facts": [
     {
      "id": "P2P-1.state",
@@ -3599,7 +3599,7 @@
     "5ANco1UtDn3UENzv9XndvHqdokdS4jjHEzWu5w9Sxr84bP1ZkYAmbv7jLHA721TdvZgFqW7FqACzB4fRuwCc5Z6u"
    ],
    "memo": null,
-   "hash": "03be6e869668e07a66f09caa201a4a022036c98a978c34131e9deb6dbd17fcc5",
+   "hash": "5dc2bb9a38faaa1debe2850b9f6dc41fc7320fdfc7061a1e65c0d73faae8f80a",
    "facts": [
     {
      "id": "PAYS-2.state",
@@ -3662,7 +3662,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the execution of the proposal as indicated",
-   "hash": "a0dfaf11cc2a6f1e105da58bb7e48e1a875b29d4ae26d238681d4d8429619cae",
+   "hash": "5975b145b8084f7956051509c352df2b76075ac1631c9216871715abfcbd253d",
    "facts": [
     {
      "id": "PAYS-4.state",
@@ -3714,7 +3714,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the termination of the DAO LLC, the release of IP and MetaDAO's execution of liquidation/redemption.",
-   "hash": "8ce5a484a29c9040276cc25022bddc9fe7134a767d106f4bd68c6afb84773d82",
+   "hash": "72a1fdc7d610335a420efbd5d7b326d3c6658a7b45e10086cc89f37ccc64b220",
    "facts": [
     {
      "id": "PAYS-5.state",
@@ -3777,7 +3777,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "ea8a841eab2a44cf6d2548bae76b764c6a3ce7dbf3f638a9075ee9422defb8d6",
+   "hash": "3b425b8e0ce8ddb519a5ecbad6a927a84532d24311d751cf2b9ecec1f8168ed3",
    "facts": [
     {
      "id": "PPRD-1.state",
@@ -3843,7 +3843,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "PREDICT: Hand the Meteora LP to Spark, shorten decision markets to 24h, mint 2,000,000 to 85mByUWV…. Full text: https://drive.proton.me/urls/5KB162JAT4#Sd6OSsvPaWc6",
-   "hash": "d337ffa669a014dc1d7a700b65e13e37becbcb82b99c1979eadb4ea2af509b4d",
+   "hash": "5efe62123b18679c76c39c7b2e83902e567b805053da58b12a9a769d2dc73120",
    "facts": [
     {
      "id": "PREDICT-1.state",
@@ -3924,7 +3924,7 @@
     "4vrVzzbm7sTHsiCnKndzPL1pTnjrhzFpGR91rzxc3WmfwNRhbi2XrZXg2vynssY426p6nxSUUdvJsMYBLSjgERKP"
    ],
    "memo": null,
-   "hash": "16f45d466d4c5d432bfb2221ca0c0fd992c7eb140456d9a371539833e03aca95",
+   "hash": "9563898eeaf5645dbcd4ac01b210025af421ed20c45a5f50fe4b7a15749521a1",
    "facts": [
     {
      "id": "PREDICT-2.state",
@@ -3989,7 +3989,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "PREDICT Proposal #003: Transfers Meteora LP to Spark. Full text: https://drive.proton.me/urls/AFBE5ZRC2C#ouO5Iyy3GpkF",
-   "hash": "61f0928dc7316f9b687979d2c721e15892e08beed2236df1af121c85328022ec",
+   "hash": "e480ce1eb952e27adc81f5ca02904587b4e3d364b7e15b69996a33afb9986069",
    "facts": [
     {
      "id": "PREDICT-3.state",
@@ -4066,7 +4066,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "1cde99872abc9d31bc0ff466b2ab4e444185c2f6ab4e5aaee933dbcc81bc716e",
+   "hash": "f1dcd121888e412838ab0415d585333c212a8aa6b91ba4012da37c25343c0f8f",
    "facts": [
     {
      "id": "RABD-1.state",
@@ -4133,7 +4133,7 @@
     "2xyCi1VMdwgfYbF8LtYebipmkpE7TJcEKLaCJTrVcuY4CK6TcPQ1eYh8pkTYt2jE6UBZXEYdzSkqAQTZsn3pkkDM"
    ],
    "memo": null,
-   "hash": "708f2abf5e4586ad98c8846223a059822b7e8c85475a2411e4269a8002c577c8",
+   "hash": "52392999acd648aa2a9359ca0013eea91eb52afaea3b645dc82c0a954af952d6",
    "facts": [
     {
      "id": "RAWR-1.state",
@@ -4194,7 +4194,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "ce0d776a025c8d7b452acfeac0d93d1fc63e1d632905265e4a5074db6ce960f4",
+   "hash": "0a267ff86681c73935165a404875b49086aefbd81ccec1d25f441caed2547fc5",
    "facts": [
     {
      "id": "RAWR-2.state",
@@ -4241,7 +4241,7 @@
     "2cRCErntcWUxd82xgwEmTtw281XRUs1qXWMGDeZyarH7naCTY2HAPzrQJkjkNfP3KHbyunsnjtVSHv9vJVBHZJbv"
    ],
    "memo": null,
-   "hash": "b74dc2045ada2784b7d3ac74bd172782325562fa2513c1d37efcbb209476666c",
+   "hash": "92a659bd3cac53f892a9384c52e0de89fdad50e15320a28226e9bcfa24980b69",
    "facts": [
     {
      "id": "RNGR-2.state",
@@ -4304,7 +4304,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "51e22f76ec7852a9fb2d54ded08f67a5338b8d56202c4c9dbeb6eec399714e74",
+   "hash": "4d5df0f8ddbf07a3e12d04a802cd1b60ec784c05954b0d2c7eda979c2befe684",
    "facts": [
     {
      "id": "RNGR-3.state",
@@ -4346,7 +4346,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Approve the liquidation of Ranger and transfer the IP to Glint House Pte. Ltd.",
-   "hash": "96705b58ae9e929bec2b1f3b57b6e8f75656459ab8d203b0e9a8c3e5b3cb7d76",
+   "hash": "a5522de036b6c30252160da981f6430ef3cd0b09e95fa97b37c9c30de89d15c4",
    "facts": [
     {
      "id": "RNGR-4.state",
@@ -4405,7 +4405,7 @@
     "49cAKkSokrqyu4CX764j1MGgBw2YBoQtVx8Nioa3XUmGoscjKTSrHjKNf5n2BZKmgah2JHFZGEB5hYvLFFwDTX8e"
    ],
    "memo": null,
-   "hash": "b15137af368362e2c1e6cb345fce34dfa7ec57d9d8a40ba929ba1ed135fb95d4",
+   "hash": "bad608a45cabef45afcc0a4a3241c9e055fdd970a9298e4518c2f2697d616592",
    "facts": [
     {
      "id": "SOLO-1.state",
@@ -4473,7 +4473,7 @@
     "4tdJvuLJSjbYEAiX3YFwFhBZTJTEr4AnrLqW4Ug6WYo6XotLumHrpyRQWDJAUMCFtDP6ZdhCt1Kk5ZEXzW2Ze1XT"
    ],
    "memo": null,
-   "hash": "5e8f7190f9cd798f5cb2e52e18d58eea26ec559dd7ed208fabb46e8f4ffbfd06",
+   "hash": "49bb957950471eee498a7c77900f32c6633af05a51cfabd98ba4896ea2db92d6",
    "facts": [
     {
      "id": "SOLO-2.state",
@@ -4542,7 +4542,7 @@
     "3Hr2BrmZiMwvr8migcWbqJgX29ujfnJVME7vzpW5SnKWGM3QCHRCUvJJ6McXxbCYqyLjwYUYpxXzU1qvQwyvxx74"
    ],
    "memo": "We hereby ratify the DP-00003 and its contents.",
-   "hash": "509249973d211b479b29a19742894619566c6e3858a9c39cad72be5c2366afa4",
+   "hash": "4036594f63e35705d6b0c85da3439cd1a810be11b73e9a73cd1aaf1d15bb7900",
    "facts": [
     {
      "id": "SOLO-4.state",
@@ -4616,7 +4616,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize MetaDAO to carry out the additional execution required to satisfy the proposal.",
-   "hash": "680b0896640bf1ec376f52d06839fcd6ac8975aa1fc256138735369ea8da51ed",
+   "hash": "22cc93e5742c12b714ea0fb91640c14e5852a32071147fdd976f36bdd28a0365",
    "facts": [
     {
      "id": "SOLO-5.state",
@@ -4669,7 +4669,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c2abd0e3ad21a419072790b2af644457a75c8c4133da93241efdf8adb021eba8",
+   "hash": "9cd47b412b956bcfb4c4a2cdc147b5064683002c500544583e2bd270ddc934f7",
    "facts": [
     {
      "id": "SOLO-6.state",
@@ -4713,7 +4713,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the liquidation of the treasury and return of IP to the original owners",
-   "hash": "416f31d20d1a4c412ade900c813a083562ca7055d0649575858486a496c3a767",
+   "hash": "9de3290b30d6cb6471550ebaff09607ceaf54bac638ad8dcda79227b472d9341",
    "facts": [
     {
      "id": "SUPER-3.state",
@@ -4766,7 +4766,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the burning of the performance package and approve the Q2 roadmap",
-   "hash": "5c91893d08c8bcf456330dfb6ce160872c95ec1a64cc196b1946059246a0fa6b",
+   "hash": "6389a1f2f01e0727257e8303913fb6cdf427d1351340f536e1560bc599f3e8e3",
    "facts": [
     {
      "id": "SUPER-4.state",
@@ -4819,7 +4819,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "5cb7fe6b88bd465ddc6be685d3dbb21e15ae10e6d9fdae726936a4b6056f774f",
+   "hash": "9fb5b22236d42ec8a26f783016d3c4ea118cea38c27dea0c8c31eb839679651d",
    "facts": [
     {
      "id": "TEST-1.state",
@@ -4860,7 +4860,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "6576c3a8f22df415a5eece03c4fff27915e596ea16d80f58a311afe90755888b",
+   "hash": "d422d90107967c6a1096eff69413b179e610f1736db1976af7c8e9a8f7acb995",
    "facts": [
     {
      "id": "TEST-2.state",
@@ -4901,7 +4901,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "a48e93b08aa8ac07161da154497f5301f222ed25acfac04962dcc5249f46777e",
+   "hash": "e32d56af0eeac72a49d546ed5ee7e705f796756a6dab925df069fba7f6b59e9f",
    "facts": [
     {
      "id": "TEST-4.state",
@@ -4942,7 +4942,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "45039373556bdfe9a1009335355d555a776cc29b0d6ac3ea10cc6a78a629eb25",
+   "hash": "34357f65f625ab90b8811f93e34a41b1f44c492c35a79f4a76eadf73056cda01",
    "facts": [
     {
      "id": "TEST-5.state",
@@ -4983,7 +4983,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "ba469c655802d8b04a0acbb2bce1934fafca669e50655f391c0536a81a9aded7",
+   "hash": "9d75f5c878b702c7876eee740947c675ec1152f7c82d556af7920429d3a68e96",
    "facts": [
     {
      "id": "TSET-1.state",
@@ -5025,7 +5025,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the termination of the DAO LLC, the release of IP and MetaDAO's execution of liquidation/redemption.",
-   "hash": "e15aec7a600119bb606aeff6ebcfd608b67dee77ec4a552786ba859a958e0327",
+   "hash": "5628329e275acfa46a8a7375f13bfaeba9aa1125880df2f8feeb010b637ebc0d",
    "facts": [
     {
      "id": "TSET-2.state",
@@ -5082,7 +5082,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "this also be a memo",
-   "hash": "0bbb2529d538fa4f1b5beb1316bbf734d2bdef97b862a8d9dea2b64512477c7e",
+   "hash": "efdf490d954e869a3809b5c5aff58f7a8dc5a31c30b9ca4491055c16ce61957d",
    "facts": [
     {
      "id": "TST30M-1.state",
@@ -5134,7 +5134,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "m",
-   "hash": "82f463c63cf038bd25b376590dfe3be9ed2d833a8e171d981cdc97920c584807",
+   "hash": "cea7698fbbc100f95b5080bd2198bd00a86814939ccdc09ba2bc978c0f1c080c",
    "facts": [
     {
      "id": "TST30M-2.state",
@@ -5186,7 +5186,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "63dca255e6f137bca2e9ead0c4f999c5d536a54b06b78f5985d937d86be1f8ad",
+   "hash": "9eff57460b539559b7f340d34ce34c463124e5a24e061ab43c2e9258f326a78c",
    "facts": [
     {
      "id": "TST30M-7.state",
@@ -5227,7 +5227,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "9e0f2cfd8368383a2cc03d91ae1f3c8aeb1f44531dc1f759669a6c3ac2074401",
+   "hash": "38f35ac4cebd7ba90082dfa89df35ddbf68ad8e9c90e3d4a82a9d04f9fdb06f3",
    "facts": [
     {
      "id": "TST30M-16.state",
@@ -5268,7 +5268,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "7216762bed0e1f4410afe9d6f43fd1c0284cf10a256500b2494feb4b219175ba",
+   "hash": "3f72392e6c5997ddff4e460810c515fae622d85e029bb79926fba9a1b1cef346",
    "facts": [
     {
      "id": "TST30M-25.state",
@@ -5314,7 +5314,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "d3b6c5e5d602d6f8c905256e979987fb8684631d552f71a52145f408ee2178f1",
+   "hash": "46d359780096b6f9c7d34444ec0f2aa000d575f0f25b95a83f328eab778dcee5",
    "facts": [
     {
      "id": "TST30M-26.state",
@@ -5374,7 +5374,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "test memo",
-   "hash": "ab57f42f24742d755b9b64e01bbeea6742ae47124dc4170a304efefe3b7eebff",
+   "hash": "17c7dcf7ca5dd949c61d55dace2509538d2790a7bb11de26c2b07e9a93148650",
    "facts": [
     {
      "id": "TST30M-27.state",
@@ -5426,7 +5426,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc indexer v2",
-   "hash": "82d5385b29388222ee6d9a040df72879bbf34706149d273b42321e46c6ed8f2b",
+   "hash": "3de0c3fa487114ae7ad702f71603115c257c8816b24991c282eaa569d42e23e0",
    "facts": [
     {
      "id": "TST30M-29.state",
@@ -5478,7 +5478,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc indexer 4",
-   "hash": "ab90619d7c7fa8e45820f1c8b4eaae9b09e703e3204937e83f3d18a96912a7b9",
+   "hash": "c20788eb5ad06657869caeb55bbf292c8c62bb333f497244002150d0789cab56",
    "facts": [
     {
      "id": "TST30M-31.state",
@@ -5531,7 +5531,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "b7e359ee8a28a4868d14d937ee74322c86af3b4bf9420f9daacd315a078c7ad0",
+   "hash": "12df8b316f45415a2bbe7ee0f26d13815a10b2e3248a74b12305e2b2d237a0f5",
    "facts": [
     {
      "id": "TST30M-32.state",
@@ -5578,7 +5578,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "62d9f37720659a6f272f1b76379247e5b2cfdab98974949422774f7e8c37709d",
+   "hash": "39647c8f8563ad981fd0b8760da33c4528693fc6da874e30283d99e2546046c1",
    "facts": [
     {
      "id": "TSTAVI-1.state",
@@ -5639,7 +5639,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "53831357a2f92d99886128e10eeb7a34a3f582a3a5e936b5dd9cd97d1d6de652",
+   "hash": "25beb06bd94c86b5fd79d638b6b82f225533114e5d34544bc82709a33107c76a",
    "facts": [
     {
      "id": "TSTAVI-2.state",
@@ -5699,7 +5699,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "6a7370d1be69c9b20d076e72f0f5c60ff5a1600d593d7507e9f63d9ec1cb15a0",
+   "hash": "f9e8a36a715661fd0e3424a725d91b4af7089818b17e85c7e24a6597d5864087",
    "facts": [
     {
      "id": "TSTAVI-5.state",
@@ -5740,7 +5740,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c2068a415378b689bd3f3cd5ef5b589f24d1c9a50586e27436ec5850d620e287",
+   "hash": "b5d444cf68b37b95342c880c1c3f333b4e91a6bf5999c75ebf93ec029c0d4816",
    "facts": [
     {
      "id": "TSTAVI-6.state",
@@ -5781,7 +5781,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc indexer",
-   "hash": "7401671a1f7c279f6d759a18c9fd162d0ed71b182cc1e9298fe0cd7e445f1d46",
+   "hash": "c2f9915b54ee6cc7a582405bb54f6743ec4c4b6dd8d9fd87c26369c9fd80b304",
    "facts": [
     {
      "id": "TSTAVI-7.state",
@@ -5833,7 +5833,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "be5ceef540bfc42cd04284fb917a5bf0e8716428139161165d76641d9987570c",
+   "hash": "e05c89dd6a8edd6554d83994c004924ac346765a1bbd079e0d99adda74d9633e",
    "facts": [
     {
      "id": "TSTAVI-8.state",
@@ -5882,7 +5882,7 @@
     "4R3UzACotNYkp5mYCQ8RCwbLdbXZG33YRsVtGVW5gpLZzFAVfXZyJBSYTtDWTdQAg8bcWqF82HAG8XrW8QJpH6gt"
    ],
    "memo": null,
-   "hash": "65e64bbefbea9db7ffd058cb1c59a9dc97d727a21cb5ce6a9e780607feb2bfdc",
+   "hash": "6fa9d43b76b26f7c2e65ca0fc90eab9db701230e5b3ca7b505fa14d0b98dee6c",
    "facts": [
     {
      "id": "UMBRA-1.state",
@@ -5949,7 +5949,7 @@
     "37H9iPHKHaM3eC7UrVWo24KfwEHar2RuF3evyMsYtgDg46V84VCxvTRZFg1UQNM8s7tGRUxiYCziG1Zthq51B2kS"
    ],
    "memo": null,
-   "hash": "94e3c20500f0b6f74fe62f23357d85336394311b038c342d8c37576a0ce44584",
+   "hash": "5d6fead2ee1e5238a5af34ea424cab40a7dcdf55ff6681f05172e89cddacb967",
    "facts": [
     {
      "id": "UMBRA-2.state",
@@ -6011,7 +6011,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the removal of liquidity OTC sale and creation of pool and if necessary a minting of additional supply.",
-   "hash": "9d3080f6506043a26c3de21f7a8081e4e333720b4c12493bf95d77d35fd75aa7",
+   "hash": "3b06b0b16ed93079ac19da1132ec0315d413bd654301cfc46a69d05bc31c742e",
    "facts": [
     {
      "id": "UMBRA-4.state",
@@ -6068,7 +6068,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "18f9ba995bad9133fd5d7e3fd1cb2d41f5b2b39a03106e271cb7c1e39131ec9a",
+   "hash": "affd2181348e2aee5075b6475c197b48d1ae2428b44c0e876661ced8b3509d73",
    "facts": [
     {
      "id": "UMBRA-5.state",
@@ -6132,7 +6132,7 @@
     "2ir695DRnbr2rd4ck8BngBE7mnZsXtLihkzw2XnxhS14GejnkVc63KbyjAKKDiaLS73uvp7K71hp91uc1DTJ3PBJ"
    ],
    "memo": null,
-   "hash": "8b2731affa82edce08c1c34ce45025ae89ae75a454c9e353e1bfd76b20e68fe9",
+   "hash": "b035d0f9d80058a1634c5c3c902a0d441512d766745c701efc78ef15b776c3c2",
    "facts": [
     {
      "id": "UMBRA-7.state",
@@ -6197,7 +6197,7 @@
     "2YMEo3BTGoUU75SketFBq7etKQooNgH51kfpocmac1Sj6yPPRFaHtXgqdSDjEK6PZLsGXGned61PaNt5t9nndebL"
    ],
    "memo": null,
-   "hash": "ccf3ce0a25e9e83b5440f393111933a3cfec5bd3fe6ac4451cd361b482041502",
+   "hash": "1888b5a33cc2fdf2af7e0eb01e8d60512719ff159c98209a79a36c9781c73fe9",
    "facts": [
     {
      "id": "UMBRA-9.state",
@@ -6239,7 +6239,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "ef439d74c097ca21629f8ac4eb106705b196d40e9d163e92882517e536cb4c76",
+   "hash": "a3b1bee4dda46b1add2bb4e249b1d6c675c87a886dd478afb152387e98056124",
    "facts": [
     {
      "id": "UMBRA-10.state",
@@ -6284,7 +6284,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c39d89c6e8ed17af4078909f3f4fabca8f9be4a3f85b5dec8fa546c305e22155",
+   "hash": "7efd43a4322b26d60e72a441bdd129ee6aa4fe40fc713d12880ed32ce0cc7864",
    "facts": [
     {
      "id": "UMBRA-11.state",
@@ -6341,7 +6341,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "fd154d112389d53341b1f2f19097764a455e5290718000969326590ba929e852",
+   "hash": "1bd92becbce18582b58753f6ece8b62ac375b82507b7dfa984eeb4c785897c43",
    "facts": [
     {
      "id": "UMBRA-12.state",
@@ -6383,7 +6383,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Burn team performance package",
-   "hash": "f734c94b1762ca3745f189d1b8eccff73e3c787587ac9ac7ce67e65237ad2e47",
+   "hash": "1ef79ddaa4d41b9f2a5f7cfa224f4343699986a974283a9097d16ed9d6f4d133",
    "facts": [
     {
      "id": "ZKFG-1.state",
@@ -6439,7 +6439,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c68c981e7ee1e388b4a4e47ad0978ba74a83b99d7c5904b45c25b1e4bc2dbcbb",
+   "hash": "6e9c560ad310a393fc48b30b07358a53e7459abe666e7782e0e52e5be97ee343",
    "facts": [
     {
      "id": "ZKFG-2.state",
@@ -6506,7 +6506,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "5b4785ce9bd690e6799639a9e48cdf3944c6ebcf4cdb17ea53bfcf3b35e200fa",
+   "hash": "5db2f5892d7bad4d676f9bf22da055da20dec13ef2fb0c6fac411a333b4900e8",
    "facts": [
     {
      "id": "ZKFG-3.state",
@@ -6575,7 +6575,7 @@
     "5McZ997KRxU4CE18QSqLmAy5dBsLSN2QvqGB9GxDMwd5ssuvp3Ro9cPdM2BtxVzMQsavWRWrVX2CGk4tNDkEKLnd"
    ],
    "memo": null,
-   "hash": "2782089ebf9ead046e4aac83e0a4ac3a37d9ac9e128f107c9009a9c248c1ae5a",
+   "hash": "ba708a8342a45cb854b0cdee960576c8c5ad357f84591107d71f6cf4a9ef510c",
    "facts": [
     {
      "id": "ZKFG-4.state",
@@ -6638,7 +6638,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: ZKFG OTC\nBody: OTC sale:\nUp to 2,000,000 ZKFG at 75% of ZKFG/USDC market price.\nUSDC to treasury before/atomically with ZKFG transfer. \n\nFull proposal: https://drive.google.com/file/d/1Zv0G75gVJ45PO_afs-ZtFMNF2EaxAK_L/view?usp=drive_link",
-   "hash": "19aa817e244d5ec2fb6595902a9b899d20b97ff7e7badb9590e9a0b8c561cf82",
+   "hash": "342a0b4e349febd2b8774c0887013d0310cb0f3f86267a0728d1c15f246338f0",
    "facts": [
     {
      "id": "ZKFG-5.state",
@@ -6694,7 +6694,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: Orderly ZKFG Liquidation Offer Capped at $0.15 per Token\nBody: Authorize an orderly ZKFG liquidation offer capped at $0.15 USDC per ZKFG.\nThe offer gives holders a clean premium exit and avoids a contested governance process.\nFull proposal: https://drive.google.com/file/d/1PP582ysjUE4BjCv_MVPbh_luuUsvIacA/view?usp=sharing",
-   "hash": "347bbbcc325d067531213a43b2e36ce3a3ed3f9a4e3140717eed8cee77dd176c",
+   "hash": "d0736549a5a6c3b52eed7820ad027a3a6de2f3a390d694268aca7e24a6d802c7",
    "facts": [
     {
      "id": "ZKFG-6.state",
@@ -6748,7 +6748,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the execution of the proposal to escrow and offer liquidation to ZKFG, if conditions not met, authorize a moratorium for up to 90 days.",
-   "hash": "db8bf6c5a771161af0b8845c67aaf614d2e81652f1ee9a2c2336b8310c783529",
+   "hash": "932ac4964ae4f397feeaa6939a5e5ddf2d55eeb88194e8239e290705b06d1433",
    "facts": [
     {
      "id": "ZKFG-7.state",
@@ -6801,7 +6801,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: Take ZKFG private round 2\nBody: We hereby authorize the execution of the proposal\n\nhttps://assets.zinc.cash/prop-008/Take%20ZKFG%20private%20round%202.pdf",
-   "hash": "e0c34c691e65412ba8944fb88fd1163c4e36e756bbc196432d70d239c6f0f491",
+   "hash": "aeccd3312905bc5567158ad4d51faf2d443c8ae72a25b88df30cbcf24d4995bb",
    "facts": [
     {
      "id": "ZKFG-8.state",
@@ -6846,7 +6846,7 @@
    "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
    "symbol": "UMBRA",
    "name": "Umbra",
-   "hash": "6fa11310ce3a539fd4b53c7603aa6c5ec8fc143101fc6afe03a41de3528f71bb",
+   "hash": "26a1d912bdd9009d9d533e2e1dc20512e949a07856af8851ae6637145ab131ce",
    "facts": [
     {
      "id": "UMBRA.raise",
@@ -6873,19 +6873,6 @@
      "for_model": true
     },
     {
-     "id": "UMBRA.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $34,091.00.",
-     "display_values": [
-      "$34,091.00",
-      "$34,091",
-      "$34.1K",
-      "UMBRA"
-     ],
-     "url": "https://explorer.solana.com/address/9kx7UDFzFt7e2V4pFtawnupKKvRR3EhV7P1Pxmc5XCQj",
-     "for_model": true
-    },
-    {
      "id": "UMBRA.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $809,208.41 USDC.",
@@ -6902,10 +6889,10 @@
     {
      "id": "UMBRA.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480185030, 14.03 months after the raise.",
+     "text": "That balance was read at slot 480360685, 14.04 months after the raise.",
      "display_values": [
-      "480185030",
-      "14.03",
+      "480360685",
+      "14.04",
       "UMBRA"
      ],
      "url": "https://explorer.solana.com/address/43GopUATK1nhWwmj1cm2mN1TocvaxdXgKg8VD64ZtviR",
@@ -6932,14 +6919,17 @@
     {
      "id": "UMBRA.limit_now",
      "kind": "budget",
-     "text": "The spending limit now allows $150,000.00 per month.",
+     "text": "The spending limit now allows $150,000.00 per month; at launch the budget was set to $34,091.00.",
      "display_values": [
       "$150,000.00",
       "$150,000",
       "$150K",
+      "$34,091.00",
+      "$34,091",
+      "$34.1K",
       "UMBRA"
      ],
-     "url": "https://explorer.solana.com/address/FX2CzJPJ7ieVdqfmzrYZwRWKM2tmmEA8g382XQqUssw9",
+     "url": "site:company/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/",
      "for_model": true
     },
     {
@@ -6973,14 +6963,14 @@
     {
      "id": "UMBRA.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.2257 and the pool held $520,375.96 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.2274 and the pool held $522,427.18 USDC.",
      "display_values": [
-      "$0.2257",
+      "$0.2274",
       "$0.23",
-      "0.2257 USDC",
-      "$520,375.96",
-      "$520,376",
-      "$520.4K",
+      "0.2274 USDC",
+      "$522,427.18",
+      "$522,427",
+      "$522.4K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -7200,7 +7190,7 @@
    "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
    "symbol": "AVICI",
    "name": "Avici",
-   "hash": "fec5fa18a15d5caa3dc91059228b3223140d08efdbd8b5247fcd86880a0d261e",
+   "hash": "c4913374c1348345feaca2f85185eebab60b73e2dec60a950f343cb26df43768",
    "facts": [
     {
      "id": "AVICI.raise",
@@ -7227,19 +7217,6 @@
      "for_model": true
     },
     {
-     "id": "AVICI.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $100,000.00.",
-     "display_values": [
-      "$100,000.00",
-      "$100,000",
-      "$100K",
-      "AVICI"
-     ],
-     "url": "https://explorer.solana.com/address/2rYvdtK8ovuSziJuy5gTTPtviY5CfTnW6Pps4pk7ehEq",
-     "for_model": true
-    },
-    {
      "id": "AVICI.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $1,500,000.59 USDC.",
@@ -7256,10 +7233,10 @@
     {
      "id": "AVICI.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480186167, 13.76 months after the raise.",
+     "text": "That balance was read at slot 480361836, 13.77 months after the raise.",
      "display_values": [
-      "480186167",
-      "13.76",
+      "480361836",
+      "13.77",
       "AVICI"
      ],
      "url": "https://explorer.solana.com/address/4e7mRSZZHtG86YMG6N5yv8uTJgDEXV4uJKUMAoxjgm4B",
@@ -7284,29 +7261,29 @@
      "for_model": true
     },
     {
-     "id": "AVICI.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $100,000.00 per month.",
+     "id": "AVICI.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $100,000.00.",
      "display_values": [
       "$100,000.00",
       "$100,000",
       "$100K",
       "AVICI"
      ],
-     "url": "https://explorer.solana.com/address/kGeYAkCWhRMnYFZo1eCgoxpVYwfUskEuixwNz2weMNu",
+     "url": "site:company/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/",
      "for_model": true
     },
     {
      "id": "AVICI.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.2042 and the pool held $534,687.28 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.1959 and the pool held $523,682.34 USDC.",
      "display_values": [
-      "$0.2042",
+      "$0.1959",
       "$0.20",
-      "0.2042 USDC",
-      "$534,687.28",
-      "$534,687",
-      "$534.7K",
+      "0.1959 USDC",
+      "$523,682.34",
+      "$523,682",
+      "$523.7K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -7387,7 +7364,7 @@
    "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
    "symbol": "LOYAL",
    "name": "Loyal",
-   "hash": "c53bbb4935994bce75bbb01d7a7f7dc02ceec6cb5b27ff0cb86e73efb527c54d",
+   "hash": "bfe6c3e28d74b5e3b8cc498e00bfe26d03014a5fea408cbace6010afad2bf177",
    "facts": [
     {
      "id": "LOYAL.raise",
@@ -7414,19 +7391,6 @@
      "for_model": true
     },
     {
-     "id": "LOYAL.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $60,000.00.",
-     "display_values": [
-      "$60,000.00",
-      "$60,000",
-      "$60K",
-      "LOYAL"
-     ],
-     "url": "https://explorer.solana.com/address/E7kXdSdZrjVFDkLb6V7S8VihKookPviRJ7tXVik9qbdu",
-     "for_model": true
-    },
-    {
      "id": "LOYAL.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $0.09 USDC.",
@@ -7442,10 +7406,10 @@
     {
      "id": "LOYAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480186218, 13.62 months after the raise.",
+     "text": "That balance was read at slot 480361882, 13.63 months after the raise.",
      "display_values": [
-      "480186218",
-      "13.62",
+      "480361882",
+      "13.63",
       "LOYAL"
      ],
      "url": "https://explorer.solana.com/address/FujHwQAccqyq4yCLYBZ9v2XxvDN3bLckB21iH3LSNhyW",
@@ -7470,16 +7434,16 @@
      "for_model": true
     },
     {
-     "id": "LOYAL.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $60,000.00 per month.",
+     "id": "LOYAL.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $60,000.00.",
      "display_values": [
       "$60,000.00",
       "$60,000",
       "$60K",
       "LOYAL"
      ],
-     "url": "https://explorer.solana.com/address/EHr1zkNHkzLNbDXxo6MceWxzYcMJoamhifK7Eg1XYQY6",
+     "url": "site:company/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta/",
      "for_model": true
     },
     {
@@ -7513,12 +7477,12 @@
     {
      "id": "LOYAL.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0657 and the pool held $64,094.40 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0657 and the pool held $64,094.35 USDC.",
      "display_values": [
       "$0.0657",
       "$0.07",
       "0.0657 USDC",
-      "$64,094.40",
+      "$64,094.35",
       "$64,094",
       "$64.1K",
       "2026-12-11",
@@ -7641,7 +7605,7 @@
    "mint": "ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta",
    "symbol": "ZKFG",
    "name": "ZKFG",
-   "hash": "f422d3db16b00233629730444201e66b4beaba233115cd75aca0892e9e4dc902",
+   "hash": "e5a519c516834578f5979d80e9e31febd471225cb7f2a179be8d3e9db153e1ca",
    "facts": [
     {
      "id": "ZKFG.raise",
@@ -7695,10 +7659,10 @@
     {
      "id": "ZKFG.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480186319, 13.58 months after the raise.",
+     "text": "That balance was read at slot 480361981, 13.59 months after the raise.",
      "display_values": [
-      "480186319",
-      "13.58",
+      "480361981",
+      "13.59",
       "ZKFG"
      ],
      "url": "https://explorer.solana.com/address/964VGXgMGmmFC4LSmyDZpq9Kfr814jafazXNxcrM9ReW",
@@ -7923,7 +7887,7 @@
    "mint": "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta",
    "symbol": "PAYS",
    "name": "Paystream",
-   "hash": "1088bc49ec33a2b78e2ad40fa5f5f7886aa1ed5db99164a3057b5c50e320ea8a",
+   "hash": "68004104694c82cc34634bcaf9639bbe9064f61f61f1086639086b56cad7bdeb",
    "facts": [
     {
      "id": "PAYS.raise",
@@ -7978,10 +7942,10 @@
     {
      "id": "PAYS.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480188511, 13.46 months after the raise.",
+     "text": "That balance was read at slot 480364183, 13.48 months after the raise.",
      "display_values": [
-      "480188511",
-      "13.46",
+      "480364183",
+      "13.48",
       "PAYS"
      ],
      "url": "https://explorer.solana.com/address/Fh6vP8zYdheJk9BdTTkSv879pBQFPZD25JctuYC83Nyt",
@@ -8141,7 +8105,7 @@
    "mint": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
    "symbol": "SOLO",
    "name": "Solomon",
-   "hash": "de5711b9398a1be55807b116bbe213b67e506b595750bfa9d90dc7c9ace0d792",
+   "hash": "d65d5ac561b979b6371cd24d8e6916cf89000e27c5bffe42a8ea1c535ba7a06f",
    "facts": [
     {
      "id": "SOLO.raise",
@@ -8168,19 +8132,6 @@
      "for_model": true
     },
     {
-     "id": "SOLO.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $100,000.00.",
-     "display_values": [
-      "$100,000.00",
-      "$100,000",
-      "$100K",
-      "SOLO"
-     ],
-     "url": "https://explorer.solana.com/address/634r63NH2qbTrSVyLieC3Ab3YKaEfoGnCLM8idZMEycE",
-     "for_model": true
-    },
-    {
      "id": "SOLO.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $0.05 USDC.",
@@ -8196,10 +8147,10 @@
     {
      "id": "SOLO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480188601, 12.74 months after the raise.",
+     "text": "That balance was read at slot 480364263, 12.75 months after the raise.",
      "display_values": [
-      "480188601",
-      "12.74",
+      "480364263",
+      "12.75",
       "SOLO"
      ],
      "url": "https://explorer.solana.com/address/5fXTMYU4CDN4giWraBoexRVarZZ9TtMrn3MhRpxCeKeR",
@@ -8221,16 +8172,16 @@
      "for_model": true
     },
     {
-     "id": "SOLO.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $100,000.00 per month.",
+     "id": "SOLO.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $100,000.00.",
      "display_values": [
       "$100,000.00",
       "$100,000",
       "$100K",
       "SOLO"
      ],
-     "url": "https://explorer.solana.com/address/2orbyoANaenu3vp6V7PrWWtZcVBsJpg811CV76jn8GcX",
+     "url": "site:company/SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta/",
      "for_model": true
     },
     {
@@ -8250,14 +8201,14 @@
     {
      "id": "SOLO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.4280 and the pool held $936,300.62 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.4267 and the pool held $934,826.55 USDC.",
      "display_values": [
-      "$0.4280",
+      "$0.4267",
       "$0.43",
-      "0.4280 USDC",
-      "$936,300.62",
-      "$936,301",
-      "$936.3K",
+      "0.4267 USDC",
+      "$934,826.55",
+      "$934,827",
+      "$934.8K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -8408,7 +8359,7 @@
    "mint": "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta",
    "symbol": "RNGR",
    "name": "Ranger Finance (RNGR)",
-   "hash": "fea8bca5dadcc9c990e1335dcf28ddeccf0a5496cd183dc860cb2d38f9744fe5",
+   "hash": "81ee3a796eac19c4e35cf978e5573f2319ae03616bea58fafc66b1c477ddfdc3",
    "facts": [
     {
      "id": "RNGR.raise",
@@ -8435,19 +8386,6 @@
      "for_model": true
     },
     {
-     "id": "RNGR.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $250,000.00.",
-     "display_values": [
-      "$250,000.00",
-      "$250,000",
-      "$250K",
-      "RNGR"
-     ],
-     "url": "https://explorer.solana.com/address/8Nmd13rpULJjY7h6oxCfuTWy8WkZxcuDrDWiSdnViVuo",
-     "for_model": true
-    },
-    {
      "id": "RNGR.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $0.00 USDC.",
@@ -8463,10 +8401,10 @@
     {
      "id": "RNGR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480188645, 11.00 months after the raise.",
+     "text": "That balance was read at slot 480364313, 11.01 months after the raise.",
      "display_values": [
-      "480188645",
-      "11.00",
+      "480364313",
+      "11.01",
       "RNGR"
      ],
      "url": "https://explorer.solana.com/address/8Q1WPniUvGLTKordbcLsZiE5KpCvjez4REm8Px4W9bb7",
@@ -8491,16 +8429,16 @@
      "for_model": true
     },
     {
-     "id": "RNGR.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $250,000.00 per month.",
+     "id": "RNGR.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $250,000.00.",
      "display_values": [
       "$250,000.00",
       "$250,000",
       "$250K",
       "RNGR"
      ],
-     "url": "https://explorer.solana.com/address/GzZP221GpHjWqgLQv4rvFSKiVFCbAJYTkCSi5LxzFox7",
+     "url": "site:company/RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta/",
      "for_model": true
     },
     {
@@ -8641,7 +8579,7 @@
    "mint": "Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta",
    "symbol": "FUTARDIO",
    "name": "Futardio cult",
-   "hash": "ef55a4fc81c37071cf1d86b6bc54b8ace7af51c1c3fc473ff5a8b3af5589e0e9",
+   "hash": "ead9587ac882865aa6beab8438ab10f3e2c6cc4edffdc36b5dfd1f9653a9c1dc",
    "facts": [
     {
      "id": "FUTARDIO.raise",
@@ -8665,19 +8603,6 @@
      "for_model": true
     },
     {
-     "id": "FUTARDIO.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $2,500.00.",
-     "display_values": [
-      "$2,500.00",
-      "$2,500",
-      "$2.5K",
-      "FUTARDIO"
-     ],
-     "url": "https://explorer.solana.com/address/3EZBeQPQNHYkxnbrMRXG56DK1QRG8DR7VhYAUyvUFBzK",
-     "for_model": true
-    },
-    {
      "id": "FUTARDIO.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $17,023.00 USDC.",
@@ -8694,10 +8619,10 @@
     {
      "id": "FUTARDIO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190010, 9.25 months after the raise.",
+     "text": "That balance was read at slot 480365673, 9.27 months after the raise.",
      "display_values": [
-      "480190010",
-      "9.25",
+      "480365673",
+      "9.27",
       "FUTARDIO"
      ],
      "url": "https://explorer.solana.com/address/5nX4ejGFqTZTL3aLrU9QgLUwMHrZtQAPVPWXHpumRUMA",
@@ -8723,13 +8648,16 @@
     {
      "id": "FUTARDIO.limit_now",
      "kind": "budget",
-     "text": "The spending limit now allows $50.00 per month.",
+     "text": "The spending limit now allows $50.00 per month; at launch the budget was set to $2,500.00.",
      "display_values": [
       "$50.00",
       "$50",
+      "$2,500.00",
+      "$2,500",
+      "$2.5K",
       "FUTARDIO"
      ],
-     "url": "https://explorer.solana.com/address/Creu7sZj1BKGdKyQWQLTptUPU5m1QHy98Emvsj6jYfj5",
+     "url": "site:company/Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta/",
      "for_model": true
     },
     {
@@ -8763,14 +8691,14 @@
     {
      "id": "FUTARDIO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0051 and the pool held $10,061.53 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0049 and the pool held $9,854.41 USDC.",
      "display_values": [
-      "$0.0051",
-      "$0.01",
-      "0.0051 USDC",
-      "$10,061.53",
-      "$10,062",
-      "$10.1K",
+      "$0.0049",
+      "$0.00",
+      "0.0049 USDC",
+      "$9,854.41",
+      "$9,854",
+      "$9.9K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -8923,7 +8851,7 @@
    "mint": "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta",
    "symbol": "SUPER",
    "name": "Superclaw",
-   "hash": "fcc2b6ac92a47f06421349086ff5e9bfa4f81103c0638b55de48641615c63b19",
+   "hash": "e80864f1653fba7b6df9ccaaefd8382fe968df00204f97e8bd2159d77c1e017b",
    "facts": [
     {
      "id": "SUPER.raise",
@@ -8947,19 +8875,6 @@
      "for_model": true
     },
     {
-     "id": "SUPER.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $5,000.00.",
-     "display_values": [
-      "$5,000.00",
-      "$5,000",
-      "$5K",
-      "SUPER"
-     ],
-     "url": "https://explorer.solana.com/address/5BV8dmpaYz7Rj54EFisJiw2EjfgupqAELbjy5mV5sCrE",
-     "for_model": true
-    },
-    {
      "id": "SUPER.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $2.00 USDC.",
@@ -8975,10 +8890,10 @@
     {
      "id": "SUPER.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190215, 9.23 months after the raise.",
+     "text": "That balance was read at slot 480365879, 9.24 months after the raise.",
      "display_values": [
-      "480190215",
-      "9.23",
+      "480365879",
+      "9.24",
       "SUPER"
      ],
      "url": "https://explorer.solana.com/address/HnWaWCP686PhVa1RM8bL6Cf7rKjHJCjUzMMc7xKxsqU9",
@@ -9003,16 +8918,16 @@
      "for_model": true
     },
     {
-     "id": "SUPER.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $5,000.00 per month.",
+     "id": "SUPER.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $5,000.00.",
      "display_values": [
       "$5,000.00",
       "$5,000",
       "$5K",
       "SUPER"
      ],
-     "url": "https://explorer.solana.com/address/AMzfkpx4pk8ozjPy5egxBX29PJ2gaFDVWTvhyPf3XGgB",
+     "url": "site:company/5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta/",
      "for_model": true
     },
     {
@@ -9095,7 +9010,7 @@
    "mint": "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta",
    "symbol": "P2P",
    "name": "P2P Protocol",
-   "hash": "1d4bd86be4de2e1a2416ca6506d2f0af4228410f626c97fff430e10fc1fff313",
+   "hash": "c653a794d4a95c166c70f3e4a6d53e115f35d985fc78272b0b9cdaaaa429f7cf",
    "facts": [
     {
      "id": "P2P.raise",
@@ -9119,19 +9034,6 @@
      "for_model": true
     },
     {
-     "id": "P2P.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $175,000.00.",
-     "display_values": [
-      "$175,000.00",
-      "$175,000",
-      "$175K",
-      "P2P"
-     ],
-     "url": "https://explorer.solana.com/address/H5ng9t1tPRvGx8QoLFjjuXKdkUjicNXiADFdqB6t8ifJ",
-     "for_model": true
-    },
-    {
      "id": "P2P.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $2,809,947.89 USDC.",
@@ -9148,10 +9050,10 @@
     {
      "id": "P2P.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190229, 8.34 months after the raise.",
+     "text": "That balance was read at slot 480365891, 8.36 months after the raise.",
      "display_values": [
-      "480190229",
-      "8.34",
+      "480365891",
+      "8.36",
       "P2P"
      ],
      "url": "https://explorer.solana.com/address/iXhNzbR1wJigh6e1mybgwmatkKT5F68tWYb1SjNNaEb",
@@ -9173,16 +9075,16 @@
      "for_model": true
     },
     {
-     "id": "P2P.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $175,000.00 per month.",
+     "id": "P2P.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $175,000.00.",
      "display_values": [
       "$175,000.00",
       "$175,000",
       "$175K",
       "P2P"
      ],
-     "url": "https://explorer.solana.com/address/5zXN7Gsa9hosFqDsUDRiunSJeSfJF4NHtfiMXGfJ6hhv",
+     "url": "site:company/P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta/",
      "for_model": true
     },
     {
@@ -9202,14 +9104,14 @@
     {
      "id": "P2P.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.3778 and the pool held $952,177.40 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.3779 and the pool held $952,335.71 USDC.",
      "display_values": [
-      "$0.3778",
+      "$0.3779",
       "$0.38",
-      "0.3778 USDC",
-      "$952,177.40",
-      "$952,177",
-      "$952.2K",
+      "0.3779 USDC",
+      "$952,335.71",
+      "$952,336",
+      "$952.3K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -9240,13 +9142,13 @@
     {
      "id": "P2P.code",
      "kind": "code",
-     "text": "Public code on GitHub (p2pdotme): 712 commits in the last 6 months read; the last commit was on 2026-12-10.",
+     "text": "Public code on GitHub (p2pdotme): 721 commits in the last 6 months read; the last commit was on 2026-12-11.",
      "display_values": [
       "p2pdotme",
-      "712",
+      "721",
       "6",
-      "2026-12-10",
-      "10 December 2026",
+      "2026-12-11",
+      "11 December 2026",
       "December 2026",
       "P2P"
      ],
@@ -9300,7 +9202,7 @@
    "mint": "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
    "symbol": "RAWR",
    "name": "Jurassic",
-   "hash": "91f8775cb5d5a10f76a842de9771ea51b0339acf6349b1c2ed6e44529c946faf",
+   "hash": "27b39baf9f056475756cc468873137f3308940af7e5aff259140837dcde7adc2",
    "facts": [
     {
      "id": "RAWR.raise",
@@ -9324,19 +9226,6 @@
      "for_model": true
     },
     {
-     "id": "RAWR.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $8,000.00.",
-     "display_values": [
-      "$8,000.00",
-      "$8,000",
-      "$8K",
-      "RAWR"
-     ],
-     "url": "https://explorer.solana.com/address/F5A6BchpqGbbBABtgRycJZGkqy2i5AgVJP1VKW5AGotG",
-     "for_model": true
-    },
-    {
      "id": "RAWR.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $154,217.99 USDC.",
@@ -9353,10 +9242,10 @@
     {
      "id": "RAWR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190265, 6.90 months after the raise.",
+     "text": "That balance was read at slot 480365926, 6.91 months after the raise.",
      "display_values": [
-      "480190265",
-      "6.90",
+      "480365926",
+      "6.91",
       "RAWR"
      ],
      "url": "https://explorer.solana.com/address/3RpZfvt2MDPL7w62RSMPk6t3kPcEXGcFUHTHMRd4oU7d",
@@ -9365,29 +9254,32 @@
     {
      "id": "RAWR.team_budget",
      "kind": "budget",
-     "text": "The team drew $56,000.00 through its spending limit; that is 100.0% of the $56,000.00 the launch budget allowed for the months started so far.",
+     "text": "The team drew $56,000.00 through its spending limit; that is 87.5% of the $64,000.00 the launch budget allowed for the months started so far.",
      "display_values": [
       "$56,000.00",
       "$56,000",
       "$56K",
-      "100.0%",
-      "100%",
+      "87.5%",
+      "88%",
+      "$64,000.00",
+      "$64,000",
+      "$64K",
       "RAWR"
      ],
      "url": "site:company/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta/",
      "for_model": true
     },
     {
-     "id": "RAWR.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $8,000.00 per month.",
+     "id": "RAWR.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $8,000.00.",
      "display_values": [
       "$8,000.00",
       "$8,000",
       "$8K",
       "RAWR"
      ],
-     "url": "https://explorer.solana.com/address/6PFwnq9CFYCqcSAkZ6itEwdts8UfdwCP5aBKxGV9qP2w",
+     "url": "site:company/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta/",
      "for_model": true
     },
     {
@@ -9407,14 +9299,14 @@
     {
      "id": "RAWR.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0294 and the pool held $48,538.85 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0276 and the pool held $47,007.15 USDC.",
      "display_values": [
-      "$0.0294",
+      "$0.0276",
       "$0.03",
-      "0.0294 USDC",
-      "$48,538.85",
-      "$48,539",
-      "$48.5K",
+      "0.0276 USDC",
+      "$47,007.15",
+      "$47,007",
+      "$47K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -9495,7 +9387,7 @@
    "mint": "DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta",
    "symbol": "GSIM",
    "name": "GeSIM",
-   "hash": "a47c69b84d3e6d05c0f6d864c61470e6af62c14329040c3d8fd7e3ebeb8c1195",
+   "hash": "05f0e05318f02fa73629429fefaf8e4a96555062c7c5e56faef0bfc1454e8d30",
    "facts": [
     {
      "id": "GSIM.raise",
@@ -9519,19 +9411,6 @@
      "for_model": true
     },
     {
-     "id": "GSIM.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $4,600.00.",
-     "display_values": [
-      "$4,600.00",
-      "$4,600",
-      "$4.6K",
-      "GSIM"
-     ],
-     "url": "https://explorer.solana.com/address/9qEQo5P6kwcWg1YhyPB5CEX6MAzufsT3a25HuxQg7WhC",
-     "for_model": true
-    },
-    {
      "id": "GSIM.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $200.00 USDC.",
@@ -9547,10 +9426,10 @@
     {
      "id": "GSIM.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190293, 6.06 months after the raise.",
+     "text": "That balance was read at slot 480365955, 6.08 months after the raise.",
      "display_values": [
-      "480190293",
-      "6.06",
+      "480365955",
+      "6.08",
       "GSIM"
      ],
      "url": "https://explorer.solana.com/address/FCSLr3yz9bHtXjGjxoYV9hDHZYUpU4VNvxpVh3K3EKtF",
@@ -9572,16 +9451,16 @@
      "for_model": true
     },
     {
-     "id": "GSIM.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $4,600.00 per month.",
+     "id": "GSIM.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $4,600.00.",
      "display_values": [
       "$4,600.00",
       "$4,600",
       "$4.6K",
       "GSIM"
      ],
-     "url": "https://explorer.solana.com/address/J4vyFnZSrjtsWrK6Pzsx5eWdd3G5GStsp5wbLL5bbeGt",
+     "url": "site:company/DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta/",
      "for_model": true
     },
     {
@@ -9640,7 +9519,7 @@
    "mint": "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta",
    "symbol": "ARL",
    "name": "Areal Finance",
-   "hash": "6cbb3e20e2e59e38b9eafeb7a2b49500b1055cf5b541649baa9701fb69653658",
+   "hash": "fe1134afedeb3fbb9a49db33a0ca1da74e0b17e3f60daaf960742f8c3c6b7b85",
    "facts": [
     {
      "id": "ARL.raise",
@@ -9663,19 +9542,6 @@
      "for_model": true
     },
     {
-     "id": "ARL.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $1,650.00.",
-     "display_values": [
-      "$1,650.00",
-      "$1,650",
-      "$1.7K",
-      "ARL"
-     ],
-     "url": "https://explorer.solana.com/address/DGRgqaGL2sQnGM6WzBmvXTT5XhnEkTdKecGmF1mswtL5",
-     "for_model": true
-    },
-    {
      "id": "ARL.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $9,000.25 USDC.",
@@ -9692,10 +9558,10 @@
     {
      "id": "ARL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190310, 5.57 months after the raise.",
+     "text": "That balance was read at slot 480365975, 5.59 months after the raise.",
      "display_values": [
-      "480190310",
-      "5.57",
+      "480365975",
+      "5.59",
       "ARL"
      ],
      "url": "https://explorer.solana.com/address/Gz93odC2mDLKeUyfyaTocd2WAWbfToPQ4APBacpgrrRj",
@@ -9720,16 +9586,16 @@
      "for_model": true
     },
     {
-     "id": "ARL.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $1,650.00 per month.",
+     "id": "ARL.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $1,650.00.",
      "display_values": [
       "$1,650.00",
       "$1,650",
       "$1.7K",
       "ARL"
      ],
-     "url": "https://explorer.solana.com/address/DTCG548hoLbtVVX7fhYUp9qmCijuDK9xBMkJhFDGUvov",
+     "url": "site:company/6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta/",
      "for_model": true
     },
     {
@@ -9854,7 +9720,7 @@
    "mint": "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta",
    "symbol": "LASO",
    "name": "Laso Finance",
-   "hash": "c5d6af0b45cb9931786fdaae03e9225c5d649a1dabc7f1bea20dd0f0f6fe6ad5",
+   "hash": "84a9b40210b675ead440326469b6b80cf775b2463d421872f5e4611f560cb043",
    "facts": [
     {
      "id": "LASO.raise",
@@ -9881,24 +9747,11 @@
      "for_model": true
     },
     {
-     "id": "LASO.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $50,000.00.",
-     "display_values": [
-      "$50,000.00",
-      "$50,000",
-      "$50K",
-      "LASO"
-     ],
-     "url": "https://explorer.solana.com/address/3UU7HP5NwWTznkZ5CqNBpSnKu7Jyzt1YqB2RpreDjWcp",
-     "for_model": true
-    },
-    {
      "id": "LASO.treasury",
      "kind": "treasury",
-     "text": "The DAO treasury held $582,795.25 USDC.",
+     "text": "The DAO treasury held $582,795.38 USDC.",
      "display_values": [
-      "$582,795.25",
+      "$582,795.38",
       "$582,795",
       "$582.8K",
       "USDC",
@@ -9910,10 +9763,10 @@
     {
      "id": "LASO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190325, 5.25 months after the raise.",
+     "text": "That balance was read at slot 480365987, 5.26 months after the raise.",
      "display_values": [
-      "480190325",
-      "5.25",
+      "480365987",
+      "5.26",
       "LASO"
      ],
      "url": "https://explorer.solana.com/address/65RTavxs9UogjpNCSoQiHn93atVxJ4cXPc7nqgKGLx1V",
@@ -9940,26 +9793,29 @@
     {
      "id": "LASO.limit_now",
      "kind": "budget",
-     "text": "The spending limit now allows $68,333.00 per month.",
+     "text": "The spending limit now allows $68,333.00 per month; at launch the budget was set to $50,000.00.",
      "display_values": [
       "$68,333.00",
       "$68,333",
       "$68.3K",
+      "$50,000.00",
+      "$50,000",
+      "$50K",
       "LASO"
      ],
-     "url": "https://explorer.solana.com/address/EV36kw1P6v2AhvHSV4DDCQ7DoqqxL63YAwTw39gtbKhP",
+     "url": "site:company/LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta/",
      "for_model": true
     },
     {
      "id": "LASO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0702 and the pool held $167,623.71 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0702 and the pool held $167,622.93 USDC.",
      "display_values": [
       "$0.0702",
       "$0.07",
       "0.0702 USDC",
-      "$167,623.71",
-      "$167,624",
+      "$167,622.93",
+      "$167,623",
       "$167.6K",
       "2026-12-11",
       "11 December 2026",
@@ -9987,13 +9843,13 @@
     {
      "id": "LASO.code",
      "kind": "code",
-     "text": "Public code on GitHub (LasoFinance): 344 commits in the last 6 months read; the last commit was on 2026-12-09.",
+     "text": "Public code on GitHub (LasoFinance): 346 commits in the last 6 months read; the last commit was on 2026-12-11.",
      "display_values": [
       "LasoFinance",
-      "344",
+      "346",
       "6",
-      "2026-12-09",
-      "9 December 2026",
+      "2026-12-11",
+      "11 December 2026",
       "December 2026",
       "LASO"
      ],
@@ -10039,7 +9895,7 @@
    "mint": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
    "symbol": "CRED",
    "name": "Credible Finance",
-   "hash": "52a50c3b42251d7b511f5942b220e30452d3e7d98f4e54cb09e79ca6646a5426",
+   "hash": "21062adb494709b014ff80df9dd089a13e4c8dea6c134d8a382784ef9f451ede",
    "facts": [
     {
      "id": "CRED.raise",
@@ -10066,19 +9922,6 @@
      "for_model": true
     },
     {
-     "id": "CRED.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $250,000.00.",
-     "display_values": [
-      "$250,000.00",
-      "$250,000",
-      "$250K",
-      "CRED"
-     ],
-     "url": "https://explorer.solana.com/address/6GAk85NBtButdHm7ASZ6fykGsc6bB7dUUVky5QFZgm5h",
-     "for_model": true
-    },
-    {
      "id": "CRED.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $1,450,000.02 USDC.",
@@ -10095,10 +9938,10 @@
     {
      "id": "CRED.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190647, 4.82 months after the raise.",
+     "text": "That balance was read at slot 480366302, 4.83 months after the raise.",
      "display_values": [
-      "480190647",
-      "4.82",
+      "480366302",
+      "4.83",
       "CRED"
      ],
      "url": "https://explorer.solana.com/address/461tLQmVQurKgdCHmVt8nY9CELXtzJq3EFgxgeRD4hXJ",
@@ -10123,16 +9966,16 @@
      "for_model": true
     },
     {
-     "id": "CRED.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $250,000.00 per month.",
+     "id": "CRED.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $250,000.00.",
      "display_values": [
       "$250,000.00",
       "$250,000",
       "$250K",
       "CRED"
      ],
-     "url": "https://explorer.solana.com/address/HfofisqLQDi3BAu7ih9C8ZS8Gb6HJCb5qPwyv4fFiWWY",
+     "url": "site:company/CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta/",
      "for_model": true
     },
     {
@@ -10152,13 +9995,13 @@
     {
      "id": "CRED.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.7068 and the pool held $1,063,428.66 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.7028 and the pool held $1,060,432.09 USDC.",
      "display_values": [
-      "$0.7068",
-      "$0.71",
-      "0.7068 USDC",
-      "$1,063,428.66",
-      "$1,063,429",
+      "$0.7028",
+      "$0.70",
+      "0.7028 USDC",
+      "$1,060,432.09",
+      "$1,060,432",
       "$1.06M",
       "2026-12-11",
       "11 December 2026",
@@ -10259,7 +10102,7 @@
    "mint": "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta",
    "symbol": "CARS",
    "name": "Rip Cars",
-   "hash": "b314e0db0dcea06668dab7c129b34205a6648c73ebd441b05a2bf5210ce1d469",
+   "hash": "11603c4e12afe6ff9c3bd8dd3e3524a83b129e0d0fc8c7b7ef4c301764d880d1",
    "facts": [
     {
      "id": "CARS.raise",
@@ -10283,19 +10126,6 @@
      "for_model": true
     },
     {
-     "id": "CARS.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $40,000.00.",
-     "display_values": [
-      "$40,000.00",
-      "$40,000",
-      "$40K",
-      "CARS"
-     ],
-     "url": "https://explorer.solana.com/address/8uMemVUT1ToSuda2jBVhcaPmJWq5C3bKe7DhrM5wkqZP",
-     "for_model": true
-    },
-    {
      "id": "CARS.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $645,000.01 USDC.",
@@ -10312,10 +10142,10 @@
     {
      "id": "CARS.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190673, 4.56 months after the raise.",
+     "text": "That balance was read at slot 480366330, 4.57 months after the raise.",
      "display_values": [
-      "480190673",
-      "4.56",
+      "480366330",
+      "4.57",
       "CARS"
      ],
      "url": "https://explorer.solana.com/address/Dw8o34ELfUSMLaVSVB6XLhoz21Frqva79viToMMVZ66P",
@@ -10340,16 +10170,16 @@
      "for_model": true
     },
     {
-     "id": "CARS.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $40,000.00 per month.",
+     "id": "CARS.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $40,000.00.",
      "display_values": [
       "$40,000.00",
       "$40,000",
       "$40K",
       "CARS"
      ],
-     "url": "https://explorer.solana.com/address/FW85bT6pdhZTRDZoYEQJV5s51uForAQgz1PjgbaHUyjR",
+     "url": "site:company/CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta/",
      "for_model": true
     },
     {
@@ -10369,14 +10199,14 @@
     {
      "id": "CARS.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.1706 and the pool held $130,604.02 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.1691 and the pool held $130,044.96 USDC.",
      "display_values": [
-      "$0.1706",
+      "$0.1691",
       "$0.17",
-      "0.1706 USDC",
-      "$130,604.02",
-      "$130,604",
-      "$130.6K",
+      "0.1691 USDC",
+      "$130,044.96",
+      "$130,045",
+      "$130K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -10483,7 +10313,7 @@
    "mint": "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta",
    "symbol": "ORDR",
    "name": "ORDR",
-   "hash": "2d65a43620010e622ce73d0b3519025ce400998fe5fbec94c8cd0a819e2ad1c3",
+   "hash": "b0a28cbc23c6d537f20c712014f470ebc58809b2c8e8f595b308e5db6afc6bc2",
    "facts": [
     {
      "id": "ORDR.raise",
@@ -10506,19 +10336,6 @@
      "for_model": true
     },
     {
-     "id": "ORDR.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $15,000.00.",
-     "display_values": [
-      "$15,000.00",
-      "$15,000",
-      "$15K",
-      "ORDR"
-     ],
-     "url": "https://explorer.solana.com/address/HwvxqXHcRNKikH8RsqRRaV6NCpzxg1g5tHgnMfsdaaEj",
-     "for_model": true
-    },
-    {
      "id": "ORDR.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $45,000.00 USDC.",
@@ -10535,10 +10352,10 @@
     {
      "id": "ORDR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190708, 4.36 months after the raise.",
+     "text": "That balance was read at slot 480366364, 4.38 months after the raise.",
      "display_values": [
-      "480190708",
-      "4.36",
+      "480366364",
+      "4.38",
       "ORDR"
      ],
      "url": "https://explorer.solana.com/address/13gvwmEVPGei7kF3ipKW9B4p61SRrs1yhJyBES5hXo9",
@@ -10560,27 +10377,27 @@
      "for_model": true
     },
     {
-     "id": "ORDR.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $15,000.00 per month.",
+     "id": "ORDR.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $15,000.00.",
      "display_values": [
       "$15,000.00",
       "$15,000",
       "$15K",
       "ORDR"
      ],
-     "url": "https://explorer.solana.com/address/4nrEPDtV3P6UqySZHy7xprhyQCFeEwWdxmdvFWUhFvVz",
+     "url": "site:company/FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta/",
      "for_model": true
     },
     {
      "id": "ORDR.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0041 and the pool held $15,643.20 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0041 and the pool held $15,642.85 USDC.",
      "display_values": [
       "$0.0041",
       "$0.00",
       "0.0041 USDC",
-      "$15,643.20",
+      "$15,642.85",
       "$15,643",
       "$15.6K",
       "2026-12-11",
@@ -10636,7 +10453,7 @@
    "mint": "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta",
    "symbol": "BASKET",
    "name": "Basket",
-   "hash": "0566d2261e3cf1896395c0dab53f6bd0f183fed989e0a787faab19878b2ec93d",
+   "hash": "18d1a559d090da8c17c7b7fa0fa028b4769617aae04d19d8816986fb81104e54",
    "facts": [
     {
      "id": "BASKET.raise",
@@ -10660,19 +10477,6 @@
      "for_model": true
     },
     {
-     "id": "BASKET.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $1,000.00.",
-     "display_values": [
-      "$1,000.00",
-      "$1,000",
-      "$1K",
-      "BASKET"
-     ],
-     "url": "https://explorer.solana.com/address/AtBwB8fYsxLLSt3mwK9Ma4joCpG9yuPzxBEcSsEaiSAT",
-     "for_model": true
-    },
-    {
      "id": "BASKET.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $3,078.35 USDC.",
@@ -10689,10 +10493,10 @@
     {
      "id": "BASKET.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190721, 4.20 months after the raise.",
+     "text": "That balance was read at slot 480366373, 4.21 months after the raise.",
      "display_values": [
-      "480190721",
-      "4.20",
+      "480366373",
+      "4.21",
       "BASKET"
      ],
      "url": "https://explorer.solana.com/address/CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje",
@@ -10714,16 +10518,16 @@
      "for_model": true
     },
     {
-     "id": "BASKET.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $1,000.00 per month.",
+     "id": "BASKET.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $1,000.00.",
      "display_values": [
       "$1,000.00",
       "$1,000",
       "$1K",
       "BASKET"
      ],
-     "url": "https://explorer.solana.com/address/C5tbVNfhaxQjdBnR8vp59ucNcVMtYgjQvXXtFaWWFzR3",
+     "url": "site:company/2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta/",
      "for_model": true
     },
     {
@@ -10816,7 +10620,7 @@
    "mint": "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta",
    "symbol": "KIMIA",
    "name": "Kimia",
-   "hash": "81ccbd1a7582a2b9729da5005ece402b886e8833f5ad2bbfdcf44f1fae130753",
+   "hash": "9ea458e57f120b2d2f400b922f9ab40f1af356d3281605e33750c095881f7f2a",
    "facts": [
     {
      "id": "KIMIA.raise",
@@ -10840,19 +10644,6 @@
      "for_model": true
     },
     {
-     "id": "KIMIA.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $9,600.00.",
-     "display_values": [
-      "$9,600.00",
-      "$9,600",
-      "$9.6K",
-      "KIMIA"
-     ],
-     "url": "https://explorer.solana.com/address/FwCDgK9C8mjWr7wULPFzEv4QBt6koTnMQrKTC45TxWAk",
-     "for_model": true
-    },
-    {
      "id": "KIMIA.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $0.00 USDC.",
@@ -10868,10 +10659,10 @@
     {
      "id": "KIMIA.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190819, 4.20 months after the raise.",
+     "text": "That balance was read at slot 480366473, 4.21 months after the raise.",
      "display_values": [
-      "480190819",
-      "4.20",
+      "480366473",
+      "4.21",
       "KIMIA"
      ],
      "url": "https://explorer.solana.com/address/6PkkonfbPccDaxDhJbbYE6FiiBVi6VvKoUcQUqeZQf2X",
@@ -10893,16 +10684,16 @@
      "for_model": true
     },
     {
-     "id": "KIMIA.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $9,600.00 per month.",
+     "id": "KIMIA.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $9,600.00.",
      "display_values": [
       "$9,600.00",
       "$9,600",
       "$9.6K",
       "KIMIA"
      ],
-     "url": "https://explorer.solana.com/address/amH6X7SR5Ef9ns6KhuZQqF68hhouikBseX88SynqJKQ",
+     "url": "site:company/BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta/",
      "for_model": true
     },
     {
@@ -10973,7 +10764,7 @@
    "mint": "5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta",
    "symbol": "LFOWN",
    "name": "LFOWN",
-   "hash": "442c6f6984305051e63b2713b0b2614b670fb949c4d1963fb5d5c2fca2afbba4",
+   "hash": "dd0bc40a4c9b4bf3339ffbb66a544c7222ffccad21c5db67aeb23390afd3604c",
    "facts": [
     {
      "id": "LFOWN.raise",
@@ -10996,18 +10787,6 @@
      "for_model": true
     },
     {
-     "id": "LFOWN.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $1.00.",
-     "display_values": [
-      "$1.00",
-      "$1",
-      "LFOWN"
-     ],
-     "url": "https://explorer.solana.com/address/5Lfuib2f4NRqxRkqXDpuokbAbchxY947CRtjxZoawWm",
-     "for_model": true
-    },
-    {
      "id": "LFOWN.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $7,897.93 USDC.",
@@ -11024,10 +10803,10 @@
     {
      "id": "LFOWN.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190836, 3.09 months after the raise.",
+     "text": "That balance was read at slot 480366487, 3.10 months after the raise.",
      "display_values": [
-      "480190836",
-      "3.09",
+      "480366487",
+      "3.10",
       "LFOWN"
      ],
      "url": "https://explorer.solana.com/address/J7WMa7anKSRQsbNU5y2Fgo4HfjSGwr7XusJGVSWSFfxD",
@@ -11052,13 +10831,15 @@
     {
      "id": "LFOWN.limit_now",
      "kind": "budget",
-     "text": "The spending limit now allows $58.71 per month.",
+     "text": "The spending limit now allows $58.71 per month; at launch the budget was set to $1.00.",
      "display_values": [
       "$58.71",
       "$59",
+      "$1.00",
+      "$1",
       "LFOWN"
      ],
-     "url": "https://explorer.solana.com/address/71ZB1ST9Rxzc5KetoUyPRYZAh7kmMBBgj1gz3i2D6qaQ",
+     "url": "site:company/5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta/",
      "for_model": true
     },
     {
@@ -11177,7 +10958,7 @@
    "mint": "CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta",
    "symbol": "NECTAR",
    "name": "HiveBits",
-   "hash": "1540660d3960c54be82668a9711bbed5c10345139cbfe9fe95c919ec73e3237c",
+   "hash": "b3cfa29205797767663b8974c6414686a864a5e2dff5dc905a6ae9308df23ab7",
    "facts": [
     {
      "id": "NECTAR.raise",
@@ -11201,19 +10982,6 @@
      "for_model": true
     },
     {
-     "id": "NECTAR.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $10,000.00.",
-     "display_values": [
-      "$10,000.00",
-      "$10,000",
-      "$10K",
-      "NECTAR"
-     ],
-     "url": "https://explorer.solana.com/address/AbTuTsoBJS2jQggvfb7d1LA2SfbHa5NB5HbJqX8C2PnS",
-     "for_model": true
-    },
-    {
      "id": "NECTAR.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $82,000.00 USDC.",
@@ -11230,10 +10998,10 @@
     {
      "id": "NECTAR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190871, 2.88 months after the raise.",
+     "text": "That balance was read at slot 480366519, 2.90 months after the raise.",
      "display_values": [
-      "480190871",
-      "2.88",
+      "480366519",
+      "2.90",
       "NECTAR"
      ],
      "url": "https://explorer.solana.com/address/Dy3HpD2HuhZRYqBt5cEu43LtqdU2ZpDtnKAYG1Bk5cri",
@@ -11255,16 +11023,16 @@
      "for_model": true
     },
     {
-     "id": "NECTAR.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $10,000.00 per month.",
+     "id": "NECTAR.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $10,000.00.",
      "display_values": [
       "$10,000.00",
       "$10,000",
       "$10K",
       "NECTAR"
      ],
-     "url": "https://explorer.solana.com/address/2vzR6wUUKypw94aQvqbe32r41D4xA7JiLN1w1VyLaX9K",
+     "url": "site:company/CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta/",
      "for_model": true
     },
     {
@@ -11355,7 +11123,7 @@
    "mint": "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta",
    "symbol": "ACCRUE",
    "name": "ACCRUE",
-   "hash": "82b1ca7e4cc6b1dea0184dc62114cdc0f1c59d02209c4808edfd0b76d83fe67f",
+   "hash": "f2f6069835766ae1cf9ad11b98b5d32c0a4c646a20fd0c0449e71868e05fa8c3",
    "facts": [
     {
      "id": "ACCRUE.raise",
@@ -11467,7 +11235,7 @@
    "mint": "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta",
    "symbol": "TSET",
    "name": "Tset",
-   "hash": "acfe3fd254cae40f106a567cfa21168a87cbc5ea786ec4db4cc9f204a6dd7f2d",
+   "hash": "cca48a6e84945b0bd4bf2f002c2ea4706a06c4a94f121fb444d0ef3fe2fee9fe",
    "facts": [
     {
      "id": "TSET.raise",
@@ -11574,7 +11342,7 @@
    "mint": "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta",
    "symbol": "PREDICT",
    "name": "PREDICT",
-   "hash": "15a49ff212fd696a0330cde0370268ba14d826ab5219a05f32031a5ea2b09440",
+   "hash": "dabce13cdc6714d8ea701e2c0e8f9c38f3057fbf57eeff542c6adef678b44ec2",
    "facts": [
     {
      "id": "PREDICT.raise",
@@ -11597,18 +11365,6 @@
      "for_model": true
     },
     {
-     "id": "PREDICT.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $1.00.",
-     "display_values": [
-      "$1.00",
-      "$1",
-      "PREDICT"
-     ],
-     "url": "https://explorer.solana.com/address/E4qjZxcFtC2dHmyq9GBZU1UeRQLbVVKkdNadjyCoSsyn",
-     "for_model": true
-    },
-    {
      "id": "PREDICT.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $7,100.34 USDC.",
@@ -11625,10 +11381,10 @@
     {
      "id": "PREDICT.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190900, 2.62 months after the raise.",
+     "text": "That balance was read at slot 480366547, 2.64 months after the raise.",
      "display_values": [
-      "480190900",
-      "2.62",
+      "480366547",
+      "2.64",
       "PREDICT"
      ],
      "url": "https://explorer.solana.com/address/HdLPMNJ9M65hzrDbzAyeBZAuLz95fq61C9xUCRv65QN6",
@@ -11651,15 +11407,15 @@
      "for_model": true
     },
     {
-     "id": "PREDICT.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $1.00 per month.",
+     "id": "PREDICT.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $1.00.",
      "display_values": [
       "$1.00",
       "$1",
       "PREDICT"
      ],
-     "url": "https://explorer.solana.com/address/DtqRCCtRjSeLz2K1DqGEF4zu8AJreTUyHhNhKXH9TsP5",
+     "url": "site:company/5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta/",
      "for_model": true
     },
     {
@@ -11679,13 +11435,13 @@
     {
      "id": "PREDICT.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0009 and the pool held $1,940.40 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0009 and the pool held $1,930.87 USDC.",
      "display_values": [
       "$0.0009",
       "$0.00",
       "0.0009 USDC",
-      "$1,940.40",
-      "$1,940",
+      "$1,930.87",
+      "$1,931",
       "$1.9K",
       "2026-12-11",
       "11 December 2026",
@@ -11787,7 +11543,7 @@
    "mint": "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta",
    "symbol": "GANG",
    "name": "The Syndicate",
-   "hash": "ea48e1047f3a301be3c1b6dd5519fdafcc50f7c841b4a46f9e41ecf6a8cf1013",
+   "hash": "937dc36ffdcb4504525c2fb44d9e287a5f28137d1a7e1d3b51f692b20947c146",
    "facts": [
     {
      "id": "GANG.raise",
@@ -11814,19 +11570,6 @@
      "for_model": true
     },
     {
-     "id": "GANG.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $41,666.00.",
-     "display_values": [
-      "$41,666.00",
-      "$41,666",
-      "$41.7K",
-      "GANG"
-     ],
-     "url": "https://explorer.solana.com/address/EFUKEM6oaUMdCtVvgaqeV2E9baZ1ikkLng1kTakvjU7k",
-     "for_model": true
-    },
-    {
      "id": "GANG.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $396,668.01 USDC.",
@@ -11843,10 +11586,10 @@
     {
      "id": "GANG.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190943, 1.99 months after the raise.",
+     "text": "That balance was read at slot 480366593, 2.01 months after the raise.",
      "display_values": [
-      "480190943",
-      "1.99",
+      "480366593",
+      "2.01",
       "GANG"
      ],
      "url": "https://explorer.solana.com/address/B9fLzGEPUyEoomMEz5PpLP9n2dbodiuJiwrH9deNHDjM",
@@ -11871,29 +11614,29 @@
      "for_model": true
     },
     {
-     "id": "GANG.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $41,666.00 per month.",
+     "id": "GANG.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $41,666.00.",
      "display_values": [
       "$41,666.00",
       "$41,666",
       "$41.7K",
       "GANG"
      ],
-     "url": "https://explorer.solana.com/address/GphKkhv5SRCnkf7Aw4hvayPda6iFdMBpnqzhmuzSogPe",
+     "url": "site:company/syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta/",
      "for_model": true
     },
     {
      "id": "GANG.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0225 and the pool held $73,560.31 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0225 and the pool held $73,410.68 USDC.",
      "display_values": [
       "$0.0225",
       "$0.02",
       "0.0225 USDC",
-      "$73,560.31",
-      "$73,560",
-      "$73.6K",
+      "$73,410.68",
+      "$73,411",
+      "$73.4K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -11947,7 +11690,7 @@
    "mint": "5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta",
    "symbol": "KREW",
    "name": "MimiKrew",
-   "hash": "7c15c4dcdb8e7340472fbeae90c70aa36e696e2db4076783802e96cf054e2112",
+   "hash": "83d15ed74a56617ed8f7c304971f46dd403e773c8ad9dc12e2b9402460aebc14",
    "facts": [
     {
      "id": "KREW.raise",
@@ -11971,19 +11714,6 @@
      "for_model": true
     },
     {
-     "id": "KREW.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $2,000.00.",
-     "display_values": [
-      "$2,000.00",
-      "$2,000",
-      "$2K",
-      "KREW"
-     ],
-     "url": "https://explorer.solana.com/address/GNdWZYqnTZPLxAQ8VivUqQ3PE4i7KHnXL2TzjprbzTut",
-     "for_model": true
-    },
-    {
      "id": "KREW.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $12,229.04 USDC.",
@@ -12000,10 +11730,10 @@
     {
      "id": "KREW.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190948, 1.93 months after the raise.",
+     "text": "That balance was read at slot 480366600, 1.95 months after the raise.",
      "display_values": [
-      "480190948",
-      "1.93",
+      "480366600",
+      "1.95",
       "KREW"
      ],
      "url": "https://explorer.solana.com/address/5qJtcjiHbstwK4o5ubBwDvNDWRibkKeU6qkx3QSKadg1",
@@ -12025,29 +11755,29 @@
      "for_model": true
     },
     {
-     "id": "KREW.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $2,000.00 per month.",
+     "id": "KREW.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $2,000.00.",
      "display_values": [
       "$2,000.00",
       "$2,000",
       "$2K",
       "KREW"
      ],
-     "url": "https://explorer.solana.com/address/41hEjRfJG5MSjCJUcCZmQdkZLYp4wv3ZQyjrHW8nnb8m",
+     "url": "site:company/5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta/",
      "for_model": true
     },
     {
      "id": "KREW.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0022 and the pool held $4,169.65 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0020 and the pool held $3,993.05 USDC.",
      "display_values": [
-      "$0.0022",
+      "$0.0020",
       "$0.00",
-      "0.0022 USDC",
-      "$4,169.65",
-      "$4,170",
-      "$4.2K",
+      "0.0020 USDC",
+      "$3,993.05",
+      "$3,993",
+      "$4K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -12111,7 +11841,7 @@
    "mint": "95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta",
    "symbol": "ORENDAL",
    "name": "Orendal",
-   "hash": "8d8b1b93d1b01cb780aa758d7d0a288544715fb5837a165e35e986d5572f410d",
+   "hash": "17f2fd5793370a1c676982a06fb2beeb90774b4c1382787b0f7540c314312ac6",
    "facts": [
     {
      "id": "ORENDAL.raise",
@@ -12133,19 +11863,6 @@
      "for_model": true
     },
     {
-     "id": "ORENDAL.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $3,000.00.",
-     "display_values": [
-      "$3,000.00",
-      "$3,000",
-      "$3K",
-      "ORENDAL"
-     ],
-     "url": "https://explorer.solana.com/address/GQnX6vt9VBtGpsLyyrXJkjpVroFAAtCQjySvx1hii6iT",
-     "for_model": true
-    },
-    {
      "id": "ORENDAL.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $2,000.00 USDC.",
@@ -12162,10 +11879,10 @@
     {
      "id": "ORENDAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190961, 1.56 months after the raise.",
+     "text": "That balance was read at slot 480366617, 1.58 months after the raise.",
      "display_values": [
-      "480190961",
-      "1.56",
+      "480366617",
+      "1.58",
       "ORENDAL"
      ],
      "url": "https://explorer.solana.com/address/6MrNJCcKxgaA6kSwhkMwWDZFrbGACNDgZqXQTKkN8xs9",
@@ -12187,16 +11904,16 @@
      "for_model": true
     },
     {
-     "id": "ORENDAL.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $3,000.00 per month.",
+     "id": "ORENDAL.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $3,000.00.",
      "display_values": [
       "$3,000.00",
       "$3,000",
       "$3K",
       "ORENDAL"
      ],
-     "url": "https://explorer.solana.com/address/5eg5S223PxtRPjAKKn9vvMsiPYJrNPjZoPCqEFL3qxZQ",
+     "url": "site:company/95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta/",
      "for_model": true
     },
     {
@@ -12216,13 +11933,13 @@
     {
      "id": "ORENDAL.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0008 and the pool held $2,574.83 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0008 and the pool held $2,555.84 USDC.",
      "display_values": [
       "$0.0008",
       "$0.00",
       "0.0008 USDC",
-      "$2,574.83",
-      "$2,575",
+      "$2,555.84",
+      "$2,556",
       "$2.6K",
       "2026-12-11",
       "11 December 2026",
@@ -12289,7 +12006,7 @@
    "mint": "2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta",
    "symbol": "DRAWUP",
    "name": "DRAWUP",
-   "hash": "14df1896133e638e9c351c02ee69b3632f309936b2d2a5b1b81b90f5d5918d64",
+   "hash": "f510ddb44815b31900b26d92d7f8660a45c59f5e3d5300fea5669b762255ed71",
    "facts": [
     {
      "id": "DRAWUP.raise",
@@ -12312,19 +12029,6 @@
      "for_model": true
     },
     {
-     "id": "DRAWUP.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $2,000.00.",
-     "display_values": [
-      "$2,000.00",
-      "$2,000",
-      "$2K",
-      "DRAWUP"
-     ],
-     "url": "https://explorer.solana.com/address/6JchnoE9U6yVuKqCAc8EmDK5Y8KGaYyGhaXK9ACfcvDw",
-     "for_model": true
-    },
-    {
      "id": "DRAWUP.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $12,000.00 USDC.",
@@ -12341,10 +12045,10 @@
     {
      "id": "DRAWUP.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190973, 1.71 months after the raise.",
+     "text": "That balance was read at slot 480366626, 1.72 months after the raise.",
      "display_values": [
-      "480190973",
-      "1.71",
+      "480366626",
+      "1.72",
       "DRAWUP"
      ],
      "url": "https://explorer.solana.com/address/2pXDjVYQD1wXyZHc48imA5oQYcWQQjNuS9s7igr2KPuQ",
@@ -12366,16 +12070,16 @@
      "for_model": true
     },
     {
-     "id": "DRAWUP.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $2,000.00 per month.",
+     "id": "DRAWUP.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $2,000.00.",
      "display_values": [
       "$2,000.00",
       "$2,000",
       "$2K",
       "DRAWUP"
      ],
-     "url": "https://explorer.solana.com/address/GuPTyjrsLmnnzxdp9hdWBZKjDHT6PFXDMEJEe2LAKbwE",
+     "url": "site:company/2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta/",
      "for_model": true
     },
     {
@@ -12451,7 +12155,7 @@
    "mint": "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta",
    "symbol": "POKER",
    "name": "The Inner Table",
-   "hash": "9b60a8b3ee104bb557690b02d4a2158d99a30cd6c0127b5a07c6018a85c4623e",
+   "hash": "4f7eab43c766eb2af03235d949952a0c5c7cc28c77797eff97630a2f7f720560",
    "facts": [
     {
      "id": "POKER.raise",
@@ -12475,19 +12179,6 @@
      "for_model": true
     },
     {
-     "id": "POKER.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $25,000.00.",
-     "display_values": [
-      "$25,000.00",
-      "$25,000",
-      "$25K",
-      "POKER"
-     ],
-     "url": "https://explorer.solana.com/address/BGyEf4Ew3VYhrfJBh7aAfr1CR73YivmsGNnaNC3JibRz",
-     "for_model": true
-    },
-    {
      "id": "POKER.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $77,563.48 USDC.",
@@ -12504,10 +12195,10 @@
     {
      "id": "POKER.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190984, 1.57 months after the raise.",
+     "text": "That balance was read at slot 480366632, 1.58 months after the raise.",
      "display_values": [
-      "480190984",
-      "1.57",
+      "480366632",
+      "1.58",
       "POKER"
      ],
      "url": "https://explorer.solana.com/address/J7vVwyygychfzueE6WzQsYLrvAMQCqNce5CNdjfNjk3s",
@@ -12529,28 +12220,28 @@
      "for_model": true
     },
     {
-     "id": "POKER.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $25,000.00 per month.",
+     "id": "POKER.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $25,000.00.",
      "display_values": [
       "$25,000.00",
       "$25,000",
       "$25K",
       "POKER"
      ],
-     "url": "https://explorer.solana.com/address/HhTRnVVZtrwgeyQtzsnGUVYbvFo4QhZeWao5aV47C3kg",
+     "url": "site:company/GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta/",
      "for_model": true
     },
     {
      "id": "POKER.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0067 and the pool held $20,731.37 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0067 and the pool held $20,711.19 USDC.",
      "display_values": [
       "$0.0067",
       "$0.01",
       "0.0067 USDC",
-      "$20,731.37",
-      "$20,731",
+      "$20,711.19",
+      "$20,711",
       "$20.7K",
       "2026-12-11",
       "11 December 2026",
@@ -12597,7 +12288,7 @@
    "mint": "JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta",
    "symbol": "COPE",
    "name": "Cope",
-   "hash": "7b8ff933c39c8c6803ee9d33df2cfb66d5f048c77858abaa772b3642f7e097ad",
+   "hash": "122d6ace585f7d196b2e43ebe3a7794c4c3af5ee59981558d5426b724b41ad33",
    "facts": [
     {
      "id": "COPE.raise",
@@ -12621,19 +12312,6 @@
      "for_model": true
     },
     {
-     "id": "COPE.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $5,000.00.",
-     "display_values": [
-      "$5,000.00",
-      "$5,000",
-      "$5K",
-      "COPE"
-     ],
-     "url": "https://explorer.solana.com/address/PbXeyj6LK7zHcUpAo5NjVSmmmBbBNmRGCWgyrsKrYez",
-     "for_model": true
-    },
-    {
      "id": "COPE.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $30,000.00 USDC.",
@@ -12650,10 +12328,10 @@
     {
      "id": "COPE.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480190997, 1.24 months after the raise.",
+     "text": "That balance was read at slot 480366648, 1.25 months after the raise.",
      "display_values": [
-      "480190997",
-      "1.24",
+      "480366648",
+      "1.25",
       "COPE"
      ],
      "url": "https://explorer.solana.com/address/Hn9UVjz3cog1ZKT9ZNA9awJZbUKDxHniZz5qfD5QVnnN",
@@ -12675,16 +12353,16 @@
      "for_model": true
     },
     {
-     "id": "COPE.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $5,000.00 per month.",
+     "id": "COPE.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $5,000.00.",
      "display_values": [
       "$5,000.00",
       "$5,000",
       "$5K",
       "COPE"
      ],
-     "url": "https://explorer.solana.com/address/EkyGB2n3ixeMKSSTQ5jmPRMbiLJG5pLm6Yx6QbypFa1K",
+     "url": "site:company/JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta/",
      "for_model": true
     },
     {
@@ -12743,7 +12421,7 @@
    "mint": "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta",
    "symbol": "SAT",
    "name": "SAT",
-   "hash": "e8d1690aa6d9ae7235f7f56b997fe6a91024ef8689b84b0c6bd7e2ca4aa620b3",
+   "hash": "81674ca350f38ad8a3406e661b64b974b637a6191357bdb6ceceb6120cd5c94f",
    "facts": [
     {
      "id": "SAT.raise",
@@ -12766,19 +12444,6 @@
      "for_model": true
     },
     {
-     "id": "SAT.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $16,000.00.",
-     "display_values": [
-      "$16,000.00",
-      "$16,000",
-      "$16K",
-      "SAT"
-     ],
-     "url": "https://explorer.solana.com/address/B9QX36vNtxsSr3o1A2wNpihUC2bELehqP7hvYUsDcuRT",
-     "for_model": true
-    },
-    {
      "id": "SAT.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $64,000.00 USDC.",
@@ -12795,10 +12460,10 @@
     {
      "id": "SAT.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480191000, 1.04 months after the raise.",
+     "text": "That balance was read at slot 480366653, 1.05 months after the raise.",
      "display_values": [
-      "480191000",
-      "1.04",
+      "480366653",
+      "1.05",
       "SAT"
      ],
      "url": "https://explorer.solana.com/address/Ed9XYo25hmoTtyf3HE3BsTTVxBoyx78JkKM7YqKnpbk3",
@@ -12823,29 +12488,29 @@
      "for_model": true
     },
     {
-     "id": "SAT.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $16,000.00 per month.",
+     "id": "SAT.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $16,000.00.",
      "display_values": [
       "$16,000.00",
       "$16,000",
       "$16K",
       "SAT"
      ],
-     "url": "https://explorer.solana.com/address/4PWSmHcQ7mVaEwSXMSg98VjbukhcSmeELmvwNfEZoTBC",
+     "url": "site:company/BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta/",
      "for_model": true
     },
     {
      "id": "SAT.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0098 and the pool held $19,756.30 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0097 and the pool held $19,660.91 USDC.",
      "display_values": [
-      "$0.0098",
+      "$0.0097",
       "$0.01",
-      "0.0098 USDC",
-      "$19,756.30",
-      "$19,756",
-      "$19.8K",
+      "0.0097 USDC",
+      "$19,660.91",
+      "$19,661",
+      "$19.7K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -12891,7 +12556,7 @@
    "mint": "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta",
    "symbol": "FINAL",
    "name": "Final",
-   "hash": "ba5738d52f764e7f773c2f58629349b93541d45642969329bf18a42a55ccc351",
+   "hash": "2be761438179933811dd8aa5edd542fccb1c67b684cc140b3871294f56f0220c",
    "facts": [
     {
      "id": "FINAL.raise",
@@ -12915,19 +12580,6 @@
      "for_model": true
     },
     {
-     "id": "FINAL.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $5,000.00.",
-     "display_values": [
-      "$5,000.00",
-      "$5,000",
-      "$5K",
-      "FINAL"
-     ],
-     "url": "https://explorer.solana.com/address/6N8A8XhebDimbCBXamamSTPPFcpwAVWDPUVQmo3DC7MA",
-     "for_model": true
-    },
-    {
      "id": "FINAL.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $35,686.17 USDC.",
@@ -12944,10 +12596,10 @@
     {
      "id": "FINAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480191003, 1.03 months after the raise.",
+     "text": "That balance was read at slot 480366658, 1.05 months after the raise.",
      "display_values": [
-      "480191003",
-      "1.03",
+      "480366658",
+      "1.05",
       "FINAL"
      ],
      "url": "https://explorer.solana.com/address/8t3k3WqFvjUAes6QnZxrRjjvZVhUr8GhkL7HdYB7rdXr",
@@ -12972,28 +12624,28 @@
      "for_model": true
     },
     {
-     "id": "FINAL.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $5,000.00 per month.",
+     "id": "FINAL.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $5,000.00.",
      "display_values": [
       "$5,000.00",
       "$5,000",
       "$5K",
       "FINAL"
      ],
-     "url": "https://explorer.solana.com/address/2u1ugaqXQvD8weWNewmSrCxMfbV6BiYZiieK43yJULky",
+     "url": "site:company/4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta/",
      "for_model": true
     },
     {
      "id": "FINAL.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0058 and the pool held $10,868.39 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0058 and the pool held $10,890.77 USDC.",
      "display_values": [
       "$0.0058",
       "$0.01",
       "0.0058 USDC",
-      "$10,868.39",
-      "$10,868",
+      "$10,890.77",
+      "$10,891",
       "$10.9K",
       "2026-12-11",
       "11 December 2026",
@@ -13052,7 +12704,7 @@
    "mint": "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta",
    "symbol": "MORI",
    "name": "Mori Finance",
-   "hash": "f90c79923eb2c8de11af22b5f33265b8c1929ca1842eb90d8bea4c6af48dac83",
+   "hash": "d86e0925c5cd428952121c0fe12b55fd97f1c35359bddfc6e0b8b1d730d01954",
    "facts": [
     {
      "id": "MORI.raise",
@@ -13076,19 +12728,6 @@
      "for_model": true
     },
     {
-     "id": "MORI.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $40,000.00.",
-     "display_values": [
-      "$40,000.00",
-      "$40,000",
-      "$40K",
-      "MORI"
-     ],
-     "url": "https://explorer.solana.com/address/BFVqq3Br9frUabrdgczu4obJ2TGNzKnys42j2pwrmXGZ",
-     "for_model": true
-    },
-    {
      "id": "MORI.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $160,000.00 USDC.",
@@ -13105,10 +12744,10 @@
     {
      "id": "MORI.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480191012, 0.91 months after the raise.",
+     "text": "That balance was read at slot 480366662, 0.92 months after the raise.",
      "display_values": [
-      "480191012",
-      "0.91",
+      "480366662",
+      "0.92",
       "MORI"
      ],
      "url": "https://explorer.solana.com/address/7zSTByEHDcCHXhYmpB2AbyKdqBRd6UjD5swViR6iNYsm",
@@ -13130,29 +12769,29 @@
      "for_model": true
     },
     {
-     "id": "MORI.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $40,000.00 per month.",
+     "id": "MORI.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $40,000.00.",
      "display_values": [
       "$40,000.00",
       "$40,000",
       "$40K",
       "MORI"
      ],
-     "url": "https://explorer.solana.com/address/56GKpXfFGUHZDkjJ95uFrxQ9Hqt4TBHBgnrrmeBm4UhD",
+     "url": "site:company/MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta/",
      "for_model": true
     },
     {
      "id": "MORI.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0543 and the pool held $73,718.31 USDC.",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0504 and the pool held $71,003.45 USDC.",
      "display_values": [
-      "$0.0543",
+      "$0.0504",
       "$0.05",
-      "0.0543 USDC",
-      "$73,718.31",
-      "$73,718",
-      "$73.7K",
+      "0.0504 USDC",
+      "$71,003.45",
+      "$71,003",
+      "$71K",
       "2026-12-11",
       "11 December 2026",
       "December 2026",
@@ -13198,7 +12837,7 @@
    "mint": "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta",
    "symbol": "DFD",
    "name": "DeFi Drones",
-   "hash": "b5ae5595fb33b990b18e98ea2a246b08c86cbc1890f38232e0867362c9215fdd",
+   "hash": "8fcd0214eb56cc326f5275702d72ab7820d5792d5bdcfe4a8e2f138588d0d2c2",
    "facts": [
     {
      "id": "DFD.raise",
@@ -13222,19 +12861,6 @@
      "for_model": true
     },
     {
-     "id": "DFD.budget_at_launch",
-     "kind": "budget",
-     "text": "At launch the team's monthly budget was set to $1,333.00.",
-     "display_values": [
-      "$1,333.00",
-      "$1,333",
-      "$1.3K",
-      "DFD"
-     ],
-     "url": "https://explorer.solana.com/address/BauKKwgxSzRTJPMYWFVCFQgAaspvPnCzX1RgyKr9SuQS",
-     "for_model": true
-    },
-    {
      "id": "DFD.treasury",
      "kind": "treasury",
      "text": "The DAO treasury held $0.00 USDC.",
@@ -13250,10 +12876,10 @@
     {
      "id": "DFD.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480191014, 0.55 months after the raise.",
+     "text": "That balance was read at slot 480366667, 0.57 months after the raise.",
      "display_values": [
-      "480191014",
-      "0.55",
+      "480366667",
+      "0.57",
       "DFD"
      ],
      "url": "https://explorer.solana.com/address/7rqtRF6R6ra7r1i83T1JA4CSXNUZLNUSqHqDhxSitpgV",
@@ -13275,16 +12901,16 @@
      "for_model": true
     },
     {
-     "id": "DFD.limit_now",
-     "kind": "budget",
-     "text": "The spending limit now allows $1,333.00 per month.",
+     "id": "DFD.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $1,333.00.",
      "display_values": [
       "$1,333.00",
       "$1,333",
       "$1.3K",
       "DFD"
      ],
-     "url": "https://explorer.solana.com/address/G76rNCSfViyTyCA8AGBvXjZYHtW4gpmNnU6C62D8Tohc",
+     "url": "site:company/GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta/",
      "for_model": true
     },
     {
@@ -13387,6 +13013,141 @@
       "USDC"
      ],
      "url": "site:company/GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta/#asked-done",
+     "for_model": true
+    }
+   ]
+  },
+  {
+   "mint": "Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta",
+   "symbol": "GARDEN",
+   "name": "Gardenly",
+   "hash": "9a5c9f479e9b81668c25ae476030ab3b7253ab3a9713aafceeb837679c480038",
+   "facts": [
+    {
+     "id": "GARDEN.raise",
+     "kind": "raise",
+     "text": "Gardenly (GARDEN) raised $50,000.00 on the MetaDAO launchpad (curated track); investors committed $52,198.01; the minimum was $50,000.00; the raise completed on 2026-12-11.",
+     "display_values": [
+      "GARDEN",
+      "Gardenly",
+      "Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta",
+      "$50,000.00",
+      "$50,000",
+      "$50K",
+      "$52,198.01",
+      "$52,198",
+      "$52.2K",
+      "2026-12-11",
+      "11 December 2026",
+      "December 2026"
+     ],
+     "url": "https://explorer.solana.com/address/7JabTTUUvzX21QTSyNF68WgcT6xnDftFPbsDnwi34Dzo",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.treasury",
+     "kind": "treasury",
+     "text": "The DAO treasury held $40,000.00 USDC.",
+     "display_values": [
+      "$40,000.00",
+      "$40,000",
+      "$40K",
+      "USDC",
+      "GARDEN"
+     ],
+     "url": "https://explorer.solana.com/address/CxQZpUNkyvnpK4dkrJtx2Lsu81dNwPAMvHrWpXsr1okt",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.treasury_read",
+     "kind": "treasury",
+     "text": "That balance was read at slot 480366683, 0.00 months after the raise.",
+     "display_values": [
+      "480366683",
+      "0.00",
+      "GARDEN"
+     ],
+     "url": "https://explorer.solana.com/address/CxQZpUNkyvnpK4dkrJtx2Lsu81dNwPAMvHrWpXsr1okt",
+     "for_model": false
+    },
+    {
+     "id": "GARDEN.team_budget",
+     "kind": "budget",
+     "text": "The team drew $0.00 through its spending limit; that is 0.0% of the $5,000.00 the launch budget allowed for the months started so far.",
+     "display_values": [
+      "$0.00",
+      "$0",
+      "0.0%",
+      "0%",
+      "$5,000.00",
+      "$5,000",
+      "$5K",
+      "GARDEN"
+     ],
+     "url": "site:company/Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta/",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.limit_same",
+     "kind": "limit_same",
+     "text": "The spending limit allows the same monthly amount the launch budget set: $5,000.00.",
+     "display_values": [
+      "$5,000.00",
+      "$5,000",
+      "$5K",
+      "GARDEN"
+     ],
+     "url": "site:company/Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta/",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.market",
+     "kind": "market",
+     "text": "At the scan of 2026-12-11 the token's price in the DAO pool was $0.0047 and the pool held $9,653.58 USDC.",
+     "display_values": [
+      "$0.0047",
+      "$0.00",
+      "0.0047 USDC",
+      "$9,653.58",
+      "$9,654",
+      "$9.7K",
+      "2026-12-11",
+      "11 December 2026",
+      "December 2026",
+      "USDC",
+      "GARDEN"
+     ],
+     "url": "https://explorer.solana.com/address/FEiK2eRbidCD6z1t3pdP1fh3h1epBZjJsSCP8AQ4rYAg",
+     "for_model": false
+    },
+    {
+     "id": "GARDEN.team",
+     "kind": "team",
+     "text": "The site has not recorded this project's team yet; no people are named.",
+     "display_values": [
+      "GARDEN"
+     ],
+     "url": "site:company/Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta/",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.code",
+     "kind": "code",
+     "text": "No public GitHub repository was found for this project.",
+     "display_values": [
+      "GARDEN"
+     ],
+     "url": "site:company/Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta/",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.proposals",
+     "kind": "proposals",
+     "text": "No proposal of this DAO was launched for trading.",
+     "display_values": [
+      "GARDEN"
+     ],
+     "url": "site:company/Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta/",
      "for_model": true
     }
    ]

@@ -1,9 +1,9 @@
-# Treasury report — 2026-12-11T11:47:50.936Z
+# Treasury report — 2026-12-11T22:16:45.531Z
 
-Read raises.json sha256: 114dd6387c48d1ecf22d32d173c507c090d80a6f470bb38d2091901f0ca62325, from the scan at slot 480185012
+Read raises.json sha256: 036e1d52f6fe19c856eb9ea452581121f7c0d26c8a88b67260026b3e9f06eb31, from the scan at slot 480360662
 
-Treasuries: 32 of 34. RPC calls: 6888.
-Reconciled (history sums exactly to today's balance): 32/32
+Treasuries: 33 of 35. RPC calls: 6654.
+Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 191 (decode errors: 0)
 
@@ -40,7 +40,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - FUTARDIO: drew 450 over 10 period(s) of 2500/month at launch (allowed 25000); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
 - SUPER: drew 39998 over 10 period(s) of 5000/month at launch (allowed 50000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - P2P: drew 1575000 over 9 period(s) of 175000/month at launch (allowed 1575000); limit now 175000.00 Month; changed: no; largest 30-day draw 350000
-- RAWR: drew 56000 over 7 period(s) of 8000/month at launch (allowed 56000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
+- RAWR: drew 56000 over 8 period(s) of 8000/month at launch (allowed 64000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
 - GSIM: drew 32200 over 7 period(s) of 4600/month at launch (allowed 32200); limit now 4600.00 Month; changed: no; largest 30-day draw 9200
 - ARL: drew 8000 over 6 period(s) of 1650/month at launch (allowed 9900); limit now 1650.00 Month; changed: no; largest 30-day draw 3300
 - LASO: drew 354999 over 6 period(s) of 50000/month at launch (allowed 300000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
@@ -62,6 +62,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - FINAL: drew 5000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - MORI: drew 40000 over 1 period(s) of 40000/month at launch (allowed 40000); limit now 40000.00 Month; changed: no; largest 30-day draw 40000
 - DFD: drew 1333 over 1 period(s) of 1333/month at launch (allowed 1333); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
+- GARDEN: drew 0 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 0
 
 ## Unclassified outflows
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
@@ -78,17 +79,17 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - bskthjNM:CollectLargeBasketIntentFees: 41
 - bskthjNM:FinalizeLargeBasketMintIntent: 39
 - bskthjNM:ExecuteLargeBasketRedeemBatch: 34
-- futarchy:InitializeDao: 32
-- squads:MultisigCreateV2: 32
-- squads:MultisigAddSpendingLimit: 32
-- futarchy:ProvideLiquidity: 32
-- cpamdpZC:InitializePoolWithDynamicConfig: 32
-- TokenzQd:InitializeMintCloseAuthority: 32
-- TokenzQd:InitializeMint2: 32
-- TokenzQd:InitializeAccount3: 31
-- TokenzQd:MintTo: 31
+- futarchy:InitializeDao: 33
+- squads:MultisigCreateV2: 33
+- squads:MultisigAddSpendingLimit: 33
+- futarchy:ProvideLiquidity: 33
+- cpamdpZC:InitializePoolWithDynamicConfig: 33
+- TokenzQd:InitializeMintCloseAuthority: 33
+- TokenzQd:InitializeMint2: 33
+- TokenzQd:InitializeAccount3: 32
+- TokenzQd:MintTo: 32
 - GV1FMGHR:Swap: 28
-- launchpad_v07:CompleteLaunch: 26
+- launchpad_v07:CompleteLaunch: 27
 - SMRTzfY6:LogEvent: 22
 - whirLbMi:Swap: 17
 - cpamdpZC:ClaimPositionFee: 13
