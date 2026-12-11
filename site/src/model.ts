@@ -10,6 +10,7 @@ import {
 
 export { MIN_REAL_RAISE } from './constants.ts';
 import { C, MIN_REAL_RAISE } from './constants.ts';
+import { readResearch, type Research } from './research.ts';
 
 export type Inputs = {
   readonly raises: readonly (Raise | UndecodedLaunch)[];
@@ -24,6 +25,8 @@ export type Inputs = {
   /** Token price and pool liquidity per company (market.csv); empty when the scan has not written the file yet. */
   readonly market: readonly MarketRow[];
   readonly projects: readonly Project[];
+  /** data/facts.json + registry/ai-summaries.json (Asked -> Done, research files); empty when the files are not there. */
+  readonly research?: Research;
   /** sha256 of raises.csv exactly as the site read it (line endings normalised to LF, as the scan wrote it). */
   readonly raisesCsvSha: string;
 };
@@ -43,6 +46,7 @@ export function readInputs(dataDir: string, registryDir: string): Inputs {
     shipped: parseShipped(f('shipped.csv')),
     market: existsSync(join(dataDir, 'market.csv')) ? parseMarket(f('market.csv')) : [],
     projects: parseProjects(readFileSync(join(registryDir, 'projects.json'), 'utf8')),
+    research: readResearch(dataDir, registryDir),
   };
 }
 

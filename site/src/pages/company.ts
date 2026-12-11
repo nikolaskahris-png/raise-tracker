@@ -10,6 +10,7 @@ export { PERIOD_MS } from '../constants.ts';
 import { AVERAGE_MONTH_MS, CONSTANT_TEXT, LEDGER_MIN, PERIOD_MS, constant } from '../constants.ts';
 import { programChip } from './methodology.ts';
 import { TREASURY_MOVED } from '../invariants.ts';
+import { askedDoneSection, EMPTY_RESEARCH, researchFileSection } from '../research.ts';
 export const ADMIN_KEYS: Readonly<Record<string, string>> = {
   CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2: 'futarchy admin (execute)',
   '6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf': 'futarchy admin (enqueue approval)',
@@ -410,13 +411,17 @@ function notRead(c: Company): string {
   return `<section class="wrap" style="padding-top:56px"><div class="note note-p"><div><b>Treasury not read: the USDC account changed owner.</b> The USDC account at this DAO's expected address now belongs to ${addr(owner!)}, an address we have not labeled, and held ${fig(fmtUsd(BigInt(amount!.replace('.', '')), { decimals: 2 }), { kind: 'account', address: account! })} at the scan.${changed} Because the account is no longer controlled by the DAO's vault, we show no balance or movements for it rather than a figure that would no longer mean "the team's treasury". The raise figures above are read directly from the launch account.</div></div></section>`;
 }
 
-export function companyPage(ctx: Ctx, _site: Site, c: Company): string {
+export function companyPage(ctx: Ctx, site: Site, c: Company): string {
   const t = c.treasury;
+  const research = site.inputs.research ?? EMPTY_RESEARCH;
+  const symbolOfMint = new Map(site.decoded.filter((r) => r.metadataSymbol).map((r) => [r.mint, r.metadataSymbol as string]));
   const body = [
     header(ctx, c, t ? t.flows.length : null),
     stats(ctx, c),
     market(c),
     publicCodeSection(ctx, c),
+    researchFileSection(ctx, c.raise.mint, research),
+    c.name.kind === 'onchain' ? askedDoneSection(ctx, c.name.symbol, research, symbolOfMint) : '',
     t ? raiseToTreasury(ctx, c, t) : '',
     t ? whereItWent(ctx, t, c.displayName) : notRead(c),
     t ? decisions(ctx, t) : '',

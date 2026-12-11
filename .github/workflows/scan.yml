@@ -18,6 +18,9 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    # A secret cannot be read in a step's `if`; this flag can. True only when the ANTHROPIC_API_KEY secret is set.
+    env:
+      HAS_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     steps:
       # A run waits in the queue for the data writer before it starts. Without `ref`, checkout uses the commit that was
       # current when the run was queued, so a run that waited behind another data commit would build on a stale base and
@@ -60,11 +63,30 @@ jobs:
       # Only when Classify treasury flows succeeded in THIS run: beside a stale treasury-flows.csv a proposal that was just paid
       # would come out as asked_not_found.
       - name: Read what each proposal asks for from the chain
+        id: asks
         if: steps.treasury.outcome == 'success' && steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         env:
           RPC_URL: https://mainnet.helius-rpc.com/?api-key=${{ secrets.HELIUS_API_KEY }}
         run: python collector/onchain_asks.py
+      # The facts the site shows for Asked -> Done and the research files (data/facts.json): code only, no key, no network.
+      - name: Write the facts
+        id: facts
+        if: steps.asks.outcome == 'success' && steps.fresh.outputs.skip != 'true'
+        continue-on-error: true
+        run: python collector/facts.py
+      # One line per proposal and a research file per company, written by Claude Haiku 5.5 from the facts of collector/facts.py
+      # and kept only where code checks every number against those facts (collector/summaries.py, DECISIONS.md 2026-12-11).
+      # Only after onchain_asks succeeded in THIS run (the facts are read from its CSV) and only when the secret exists. A request
+      # is sent only for an item whose facts changed; a batch that has not finished is continued by the next run. Never fails the scan.
+      - name: Write AI summaries from the facts
+        # The batch id is kept in registry/ai-batches/ (committed: an id and hashes, no secret), because .cache/ does not survive
+        # a run in Actions and a batch can take up to 24 hours.
+        if: steps.facts.outcome == 'success' && steps.fresh.outputs.skip != 'true' && env.HAS_ANTHROPIC_KEY == 'true'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python collector/summaries.py --max-wait 1200 --batch-dir registry/ai-batches
       - name: Read token price and pool liquidity
         if: always() && steps.fresh.outputs.skip != 'true'
         # A failed price read must not make the whole scan look failed on the site: market.csv then keeps the previous hour's rows, each with its own scanned_at.
@@ -77,7 +99,7 @@ jobs:
         run: |
           git config user.name "raise-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/
+          git add -A data/ registry/
           git diff --cached --quiet || git commit -m "data: scan $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase
           git push
