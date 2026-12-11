@@ -50,7 +50,40 @@ DONE_TEXT = {
 # collector/summaries.py refuses a sentence or question that cites it and speaks of the limit changing (the review of PR #50 found
 # four questions that claimed a change the data does not show: ARL, COPE, SOLO, AVICI).
 LIMIT_SAME_KIND = "limit_same"
+# How a recorded spending-limit change was approved (treasury.csv `spending_limit_changes`, field `path`), in words.
+LIMIT_PATH_TEXT = {"admin": "by an admin key",
+                   "proposal": "by a proposal that passed a market vote",
+                   "other": "by a transaction whose approval path was not read"}
 NETTING = "netted"   # BASKET-1: the reason a missing outflow does not prove the transfer did not happen
+
+
+def limit_changes(t):
+    """Every spending-limit change treasury.csv recorded for this company, oldest first (`spending_limit_changes`).
+
+    The list is complete, and that is why a fact may say that no change has been RECORDED since launch:
+    scripts/treasury.mjs builds it with spendingLimitChanges() (scripts/classify.mjs), which walks allSignatures() of the limit
+    account -- pages of 1000 until a short page, with no cap on the number of transactions and no time window -- and keeps every
+    one that runs Squads MultisigAddSpendingLimit or MultisigRemoveSpendingLimit. The account is a PDA of the multisig and the DAO
+    (scripts/treasury.mjs), so a limit that is removed and added again lands on the same address and stays in the same history.
+    Measured on the chain 11/12/2026 for three companies whose limit equals the launch budget: ARL 7 transactions, AVICI 37,
+    SOLO 17 -- one page each, all of them read, and the only MultisigAddSpendingLimit in each is the launch transaction itself
+    (it equals that row's launch_signature, which spendingLimitChanges() skips). So an empty list means nothing moved the limit.
+    """
+    out = []
+    for c in (t.get("spending_limit_changes") or "").split():
+        time, signature, path, action, amount, period = c.split("|")
+        out.append({"time": time, "signature": signature, "path": path, "action": action, "amount": amount, "period": period})
+    return out
+
+
+def _last_limit_change(changes):
+    """The words for the last recorded change: 'the limit was last set on 27 October 2026 by a proposal...' -> (text, date forms)."""
+    if not changes:
+        return "no transaction that set this limit is recorded in the limit account's history", []
+    c = changes[-1]
+    when = date_forms(c["time"])
+    verb = "set" if c["action"] == "set" else "changed"
+    return f"the limit was last {verb} on {when[1]} {LIMIT_PATH_TEXT[c['path']]}", when
 
 
 def done_text(label, label_reason):
@@ -370,20 +403,37 @@ def company_facts(r, inp):
                           f"The team drew {usd_forms(tb)[0]} through its spending limit; that is {pct_forms(t['team_budget_used_pct'])[0]} "
                           f"of the {usd_forms(t['budget_allowed_usd'])[0]} the launch budget allowed for the months started so far.",
                           usd_forms(tb) + pct_forms(t["team_budget_used_pct"]) + usd_forms(t["budget_allowed_usd"]), page))
-        # The two monthly amounts in one fact (both known, the limit is a monthly one). Equal amounts get their own kind, which
-        # summaries.py refuses to let a text call a change: the code knows the two amounts are equal, NOT that the limit was never
-        # moved in between, so the fact never says "has not changed since launch". The source is this company's page, which shows
-        # the limit with its account and the launch budget with the launch account, each as its own link.
-        if merged and Decimal(limit) == Decimal(budget):
+        # The two monthly amounts in one fact (both known, the limit is a monthly one). The source is this company's page, which
+        # shows the limit with its account and the launch budget with the launch account, each as its own link. What the fact says
+        # about movement comes from the recorded history of the limit account, which is read whole (limit_changes above):
+        #   equal amounts and an empty history -> the fact says no change has been RECORDED since launch, and its own kind, which
+        #     summaries.py refuses to let a text call a movement of that limit;
+        #   equal amounts but a recorded change (moved and set back, or set again to the same amount) -> a plain `budget` fact that
+        #     gives that change, so a text MAY speak of it: a fact states it;
+        #   amounts that differ -> both figures and the date and path of the last recorded change (or that none is recorded).
+        changes = limit_changes(t)
+        if merged and Decimal(limit) == Decimal(budget) and not changes:
             facts.append(fact(f"{sym}.limit_same", LIMIT_SAME_KIND,
-                              f"The spending limit allows the same monthly amount the launch budget set: {usd_forms(limit)[0]}.",
+                              f"The spending limit allows the same monthly amount the launch budget set: {usd_forms(limit)[0]}, "
+                              "and no change to the limit has been recorded since launch.",
                               usd_forms(limit), page))
+        elif merged and Decimal(limit) == Decimal(budget):
+            last, when = _last_limit_change(changes)
+            facts.append(fact(f"{sym}.limit_now", "budget",
+                              f"The spending limit now allows {usd_forms(limit)[0]} per month, the same monthly amount the launch "
+                              f"budget set; {last}.",
+                              usd_forms(limit) + when, page))
         elif merged:
+            last, when = _last_limit_change(changes)
             facts.append(fact(f"{sym}.limit_now", "budget",
                               f"The spending limit now allows {usd_forms(limit)[0]} per month; at launch the budget was set to "
-                              f"{usd_forms(budget)[0]}.",
-                              usd_forms(limit) + usd_forms(budget), page))
+                              f"{usd_forms(budget)[0]}; {last}.",
+                              usd_forms(limit) + usd_forms(budget) + when, page))
         elif limit:
+            # A limit whose period is not Month (Day, Week, OneTime) is never compared with the monthly launch budget: a daily
+            # $5,000.00 and a monthly $5,000.00 are not the same allowance, and the code has no rate to convert one into the other.
+            # So this fact gives only the current limit with its own period, the launch budget stays its own fact above (`merged`
+            # is False), and neither fact says anything about the two being equal or about the limit having moved.
             facts.append(fact(f"{sym}.limit_now", "budget",
                               f"The spending limit now allows {usd_forms(limit)[0]} per {t['spending_limit_period'].lower()}.",
                               usd_forms(limit), addr_url(t["spending_limit_account"] or t["squads_multisig"])))

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { unsourcedDigits } from '../src/check-html.ts';
 import type { Ctx } from '../src/layout.ts';
-import { askedDoneSection, renderAiText, researchFileSection, type Fact, type Research } from '../src/research.ts';
+import { askedDoneSection, methodologyAi, renderAiText, researchFileSection, type Fact, type Research } from '../src/research.ts';
 
 const ctx: Ctx = { base: '/', scanAt: new Date('2026-12-10T21:45:00Z'), scanSlot: 1, builtAt: new Date('2026-12-10T22:00:00Z'), siteTrigger: null, scanTrigger: null, lastScan: null, commit: null, repo: 'x/y' };
 const fact = (id: string, kind: string, values: string[], url = 'https://explorer.solana.com/address/A', text = 't'): Fact => ({ id, kind, text, display_values: values, url });
@@ -153,4 +153,21 @@ test('no AI entry at all says the text has not been written yet', () => {
   const none: Research = { ...research('h1', 'h1'), ai: { proposals: {}, companies: {} } };
   assert.match(researchFileSection(ctx, 'M', none), /has not been written yet/);
   assert.match(askedDoneSection(ctx, 'RNGR', none, new Map()), /has not been written yet/);
+});
+
+// g5g: the methodology must say exactly what the code refuses -- no more and no less (item 2 of the session, from the review of
+// PR #51, which found the page claiming more than collector/summaries.py checks).
+test('the methodology names every word the limit rule refuses, its scope, and the five concepts checked in a question', () => {
+  const html = methodologyAi(ctx);
+  for (const w of ['changed', 'increased', 'decreased', 'reduced', 'lowered', 'adjusted', 'revised', 'moved', 'rose', 'higher',
+                   'up from', 'no longer', 'originally', 'used to', 'raised', 'now', 'unchanged', 'stayed', 'never']) {
+    assert.ok(html.includes(w), `the methodology does not name "${w}"`);
+  }
+  assert.match(html, /no change to the limit has been recorded since launch/);
+  assert.match(html, /whole signature history of the limit account/);
+  assert.match(html, /a text that speaks of a limit at all/);
+  assert.match(html, /date and approval path of the last recorded change/);
+  for (const c of ['an audit', 'a milestone', 'a roadmap', 'a KPI', 'a partnership']) assert.ok(html.includes(c), c);
+  // and it no longer claims that NO code checks what a question may ask about
+  assert.doesNotMatch(html, /code does not check them/);
 });
