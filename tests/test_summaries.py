@@ -357,13 +357,54 @@ def test_line_length_and_one_sentence():
 def test_report_and_question_counts():
     s = {"text": "RNGR raised $8M.", "facts": ["RNGR.raise"]}
     out, rej = sm.verify({"report": [s] * 7, "questions": GOOD_Q}, COMPANY)
-    assert out["report"] == [] and rej[0]["reason"] == "7 sentences, more than 6" and len(out["questions"]) == 3
+    assert len(out["report"]) == 6 and len(out["questions"]) == 3
     out, rej = sm.verify({"report": [s], "questions": GOOD_Q[:2]}, COMPANY)
     assert out["questions"] == [] and rej[0]["reason"] == "2 questions, not 3 to 5"
     q = [dict(x) for x in GOOD_Q]
     q[0]["text"] = "Who received the $8M raised."
     out, rej = sm.verify({"report": [s], "questions": q}, COMPANY)
     assert len(out["questions"]) == 2 and rej[0]["reason"] == "a question must end with ?"
+
+
+def test_the_seventh_sentence_alone_is_rejected_with_its_text():
+    """g5e: the model wrote 7 sentences for ACCRUE and TSET and both lost their whole report. The first 6 are checked as always
+    and every sentence after them is rejected alone, with its text, so the file keeps its report and the review file shows what
+    was dropped."""
+    sentences = [{"text": f"RNGR raised $8M, sentence {n}.".replace(str(n), ""), "facts": ["RNGR.raise"]} for n in range(7)]
+    out, rej = sm.verify({"report": sentences, "questions": GOOD_Q}, COMPANY)
+    assert len(out["report"]) == 6
+    extra = [r for r in rej if r["reason"] == "more than 6 sentences"]
+    assert len(extra) == 1 and extra[0]["part"] == "report[6]" and extra[0]["text"] == sentences[6]["text"]
+    # the 6 kept are the first 6, and a bad sentence among them is still rejected on its own merits
+    bad = [dict(x) for x in sentences]
+    bad[2] = {"text": "RNGR raised $9M.", "facts": ["RNGR.raise"]}
+    out, rej = sm.verify({"report": bad, "questions": GOOD_Q}, COMPANY)
+    assert len(out["report"]) == 5
+    assert {r["part"] for r in rej} == {"report[2]", "report[6]"}
+
+
+def test_the_prompt_asks_for_less_length_than_the_code_allows():
+    """g5e: g5d lost 4 proposal lines to length alone. The model is asked for 180/270 while the code still allows 200/300, so a
+    sentence a little over the model's target is published instead of dropped. No second call shortens an answer."""
+    assert (sm.ASK_LINE, sm.ASK_REPORT_SENTENCE, sm.ASK_QUESTION) == (180, 270, 180)
+    assert sm.ASK_LINE < sm.MAX_LINE and sm.ASK_REPORT_SENTENCE < sm.MAX_REPORT_SENTENCE and sm.ASK_QUESTION < sm.MAX_QUESTION
+    assert f"sentence of at most {sm.ASK_LINE} characters" in sm.SYSTEM_PROPOSAL
+    assert f"at most {sm.ASK_REPORT_SENTENCE} characters" in sm.SYSTEM_COMPANY
+    assert f"each at most {sm.ASK_QUESTION} characters" in sm.SYSTEM_COMPANY
+    # no prompt still names a code limit as the target (the memo quote keeps its own 3 to 200, which code checks the same way)
+    for prompt, limits in ((sm.SYSTEM_PROPOSAL, (sm.MAX_LINE,)), (sm.SYSTEM_COMPANY, (sm.MAX_REPORT_SENTENCE, sm.MAX_QUESTION))):
+        for n in limits:
+            assert f"at most {n} characters" not in prompt
+    # a line between the prompt's target and the code's limit is kept
+    text = "RNGR-4 asks to liquidate Ranger " + "and more " * 18 + "now."
+    assert sm.ASK_LINE < len(text) <= sm.MAX_LINE
+    out, rej = sm.verify(line(text), RNGR4)
+    assert rej == [] and out["line"]["text"] == text
+
+
+def test_a_new_prompt_version_for_g5e():
+    """The prompt changed, so the version changed: without it the stored text would stay and the new margins never reach the model."""
+    assert sm.PROMPT_VERSION == "g5e-2026-12-11"
 
 
 # --- rule (g): no URL -----------------------------------------------------------------------------------------------------
@@ -636,3 +677,40 @@ def test_the_question_scope_rule_is_in_the_prompt_only():
     q = {"text": "When will the next audit of the code and treasury be published?", "facts": ["RNGR.team"]}
     out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
     assert len(out["questions"]) == 3 and rej == []
+
+
+# --- g5e: --store, and the review file names the facts the model never saw --------------------------------------------------
+
+def test_store_path_option_writes_somewhere_else(monkeypatch, tmp_path):
+    """--store lets a whole run be reviewed without touching registry/ai-summaries.json, which the CI writes on main."""
+    import review_file as rf
+    preview, committed = tmp_path / "preview.json", tmp_path / "must-not-be-written.json"
+    monkeypatch.setattr(sm, "STORE_PATH", str(committed))
+    monkeypatch.setattr(sm.fx, "all_items", lambda: [RNGR4, COMPANY])
+    assert sm.main(["--store", str(preview)], client=FakeClient(_ans), log=lambda m: None) == 0
+    assert not committed.exists()
+    written = json.load(open(preview, encoding="utf-8"))
+    assert written["proposals"]["RNGR-4"]["output"]["line"]["text"].startswith("RNGR-4")
+    assert written["companies"]["RNGRmint"]["hash"] == sm.item_hash(COMPANY)
+    # review_file reads that same store, so the review file shows the preview run and not the committed one
+    monkeypatch.setattr(rf.fx, "load_inputs", lambda: None)
+    monkeypatch.setattr(rf.fx, "all_items", lambda inp=None: [RNGR4, COMPANY])
+    monkeypatch.setattr(rf, "pick_proposals", lambda items, n=12: [RNGR4])
+    monkeypatch.setattr(rf, "pick_companies", lambda items, inp, n=8: ([], lambda c: ("", "", "")))
+    monkeypatch.setattr(rf.fx, "done_text", lambda *a: "d")
+    RNGR4.setdefault("row", {"state": "Passed", "label": "no_money", "label_reason": "", "memo": RNGR4["memo"]})
+    assert "RNGR-4 asks holders to approve" in rf.build(store_path=str(preview))
+    assert "No AI text yet (not run)." in rf.build(store_path=str(committed))
+
+
+def test_the_review_file_marks_a_fact_the_model_was_not_given():
+    """g5e: without the mark the review file reads as if the model had seen the price, and a reader could blame it for leaving out
+    a figure it never got."""
+    import review_file as rf
+    hidden = F("RNGR.market", "market", ["$0.2262"], text="At the scan the price was $0.2262.")
+    hidden["for_model"] = False
+    md = rf.facts_md({**COMPANY, "facts": [COMPANY["facts"][0], hidden]})
+    assert "(δεν δόθηκε στο μοντέλο)" in md
+    assert md.count("(δεν δόθηκε στο μοντέλο)") == 1              # only the hidden one is marked
+    assert "`RNGR.market` (market) **(δεν δόθηκε στο μοντέλο)**:" in md
+    assert "`RNGR.raise` (raise):" in md                          # a fact the model saw keeps its plain line

@@ -2,8 +2,10 @@
 
 12 proposals: at least one of every label present, plus RNGR-4, BASKET-1, ZKFG-5, one not_decoded and one whose memo holds a link.
 8 companies: with and without a named team, with and without a public repository, with and without a price.
-Usage: python collector/review_file.py OUT.md   (reads data via facts.py and registry/ai-summaries.json; no network)
+Usage: python collector/review_file.py OUT.md [--store PATH]   (reads data via facts.py and the store; no network)
+--store reads another store than registry/ai-summaries.json, so a preview run can be reviewed without committing the CI's store.
 """
+import argparse
 import os
 import sys
 
@@ -59,8 +61,14 @@ def pick_companies(items, inp, n=8):
 
 
 def facts_md(item):
-    return "\n".join(f"- `{f['id']}` ({f['kind']}): {f['text']}  \n  values: {', '.join(f['display_values']) or '—'} · <{f['url']}>"
-                     for f in item["facts"])
+    """Every fact, with the ones the model was never given marked as such (facts.for_model: the price, the pool, the date of the
+    scan, the slot of a balance, the months since the raise). Without the mark the review file would read as if the model had seen
+    them, and a reader could blame it for not using a figure it never got."""
+    def line(f):
+        mark = "" if f.get("for_model", True) else " **(δεν δόθηκε στο μοντέλο)**"
+        return (f"- `{f['id']}` ({f['kind']}){mark}: {f['text']}  \n"
+                f"  values: {', '.join(f['display_values']) or '—'} · <{f['url']}>")
+    return "\n".join(line(f) for f in item["facts"])
 
 
 def ai_md(item, store):
@@ -87,10 +95,10 @@ def ai_md(item, store):
     return ("\n".join(lines) or "_nothing passed_") + meta, rej
 
 
-def build(store=None, inp=None):
+def build(store=None, inp=None, store_path=None):
     inp = inp or fx.load_inputs()
     items = fx.all_items(inp)
-    store = store or sm.load_store()
+    store = store or sm.load_store(store_path or sm.STORE_PATH)
     props = pick_proposals(items)
     comps, kinds = pick_companies(items, inp)
     out = ["# 27 — Υλικό ελέγχου AI (γ5)", "",
@@ -114,12 +122,24 @@ def build(store=None, inp=None):
     return "\n".join(out) + "\n"
 
 
-if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else None
-    text = build()
-    if path:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("out", nargs="?", default=None, metavar="OUT.md", help="where to write (stdout when left out)")
+    ap.add_argument("--store", default=None, metavar="PATH",
+                    help="read this store instead of registry/ai-summaries.json (a relative path is taken from the repo root)")
+    args = ap.parse_args(argv)
+    store_path = None
+    if args.store:
+        store_path = args.store if os.path.isabs(args.store) else os.path.join(fx.ROOT, args.store)
+    text = build(store_path=store_path)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        print(f"wrote {path}")
+        print(f"wrote {args.out}")
     else:
         sys.stdout.write(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

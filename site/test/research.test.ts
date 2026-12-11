@@ -52,7 +52,7 @@ test('the research file shows AI text with its facts\' links and the notice, and
 test('AI text written from other facts (another hash) is not shown: only the facts', () => {
   const html = researchFileSection(ctx, 'M', research('h2', 'h1'));
   assert.doesNotMatch(html, /Written by/);
-  assert.match(html, /only the facts are shown/);
+  assert.match(html, /The AI text for these facts has not been written yet, so only the facts are shown\./);
   assert.match(html, /<details[^>]* open>/);
   assert.match(html, /Ranger Finance \(RNGR\) raised \$8,000,000\.00\./);
   assert.deepEqual(unsourcedDigits(main(html)), []);
@@ -84,6 +84,41 @@ test('AI text that cites a fact the model was never given is not shown', () => {
   const withMarket: Research = { ...r, ai: { ...r.ai, companies: { M: { ...r.ai.companies.M!, output: { report: [{ text: 'The price was $0.2262.', facts: ['RNGR.market'] }], questions: [] } } } } };
   const html = researchFileSection(ctx, 'M', withMarket);
   assert.doesNotMatch(html, /The price was/);
-  assert.match(html, /No AI text passed the checks/);
+  assert.match(html, /No AI text passed the checks for this company yet, so only the facts are shown\./);
   assert.deepEqual(unsourcedDigits(main(html)), []);
+});
+
+// g5e: two different reasons for no AI text, and the page must not give the first as the reason for the second.
+// (a) there IS an entry for exactly these facts and nothing in it passed; (b) there is NO entry for these facts, because they
+// changed and the AI has not been run over them again. Before this, (b) said "No AI text passed the checks", which is untrue.
+test('nothing passed the checks: the research file and the Asked -> Done row say so', () => {
+  const r = research('h1', 'h1');
+  const nothing: Research = { ...r, ai: {
+    proposals: { 'RNGR-4': { ...r.ai.proposals['RNGR-4']!, output: { line: null, memo_quote: null } } },
+    companies: { M: { ...r.ai.companies.M!, output: { report: [], questions: [] } } },
+  } };
+  const file = researchFileSection(ctx, 'M', nothing);
+  assert.match(file, /No AI text passed the checks for this company yet, so only the facts are shown\./);
+  assert.doesNotMatch(file, /has not been written yet/);
+  const row = askedDoneSection(ctx, 'RNGR', nothing, new Map());
+  assert.match(row, /No AI text passed the checks for this proposal yet, so only the facts are shown\./);
+  assert.doesNotMatch(row, /has not been written yet/);
+  assert.deepEqual(unsourcedDigits(main(file + row)), []);
+});
+
+test('the facts changed and the AI has not run again: both places say that, not that the checks failed', () => {
+  const stale = research('h2', 'h1');                 // the items' hash is h2, the stored text was written from h1
+  const file = researchFileSection(ctx, 'M', stale);
+  assert.match(file, /The AI text for these facts has not been written yet, so only the facts are shown\./);
+  assert.doesNotMatch(file, /passed the checks/);
+  const row = askedDoneSection(ctx, 'RNGR', stale, new Map());
+  assert.match(row, /The AI text for these facts has not been written yet, so only the facts are shown\./);
+  assert.doesNotMatch(row, /passed the checks/);
+  assert.deepEqual(unsourcedDigits(main(file + row)), []);
+});
+
+test('no AI entry at all says the text has not been written yet', () => {
+  const none: Research = { ...research('h1', 'h1'), ai: { proposals: {}, companies: {} } };
+  assert.match(researchFileSection(ctx, 'M', none), /has not been written yet/);
+  assert.match(askedDoneSection(ctx, 'RNGR', none, new Map()), /has not been written yet/);
 });

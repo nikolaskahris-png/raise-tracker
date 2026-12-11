@@ -16,8 +16,10 @@ Rules checked here (each has a test that failed before the rule existed):
   (c) memo_quote, if given, occurs word for word in the memo and is 3 to 200 characters;
   (d) no word from FORBIDDEN (judgements and advice) in any text, the memo quote included;
   (e) a sentence that cites a fact of kind admin_move_in_time_window says "not linked" or "does not link";
-  (f) lengths and counts: a proposal line is one sentence of at most 200 characters; a company report has at most 6 sentences, each
-      at most 300 characters; 3 to 5 questions, each at most 200 characters and ending with "?";
+  (f) lengths and counts: a proposal line is one sentence of at most 200 characters; a company report keeps its first 6 sentences,
+      each at most 300 characters, and rejects every sentence after the sixth alone, with its text; 3 to 5 questions, each at most
+      200 characters and ending with "?". The prompt asks the model for 180/270 instead, so a sentence a little over its target is
+      still published; there is no second call that shortens an answer;
   (g) no URL, web address or domain in any text;
   (h) a question does not set one fact against another: asking why (also "what is the reason", "how come") together with when /
       while / despite / even though / although / whereas / only / against / instead of is refused (the ZKFG question that asked
@@ -31,7 +33,8 @@ methodology page says so in public.
 
 Store: registry/ai-summaries.json. Key = item id; a new request is sent only when sha256(the facts the model is given + memo +
 PROMPT_VERSION + MODEL + system prompt) changed. Each entry keeps the model, the date, the API's `usage`, what passed and what was rejected with the reason.
-Without ANTHROPIC_API_KEY: a message, exit 0. --max-requests (default 200) caps one run; --limit N sends only N.
+Without ANTHROPIC_API_KEY: a message, exit 0. --max-requests (default 200) caps one run; --limit N sends only N; --store PATH
+writes somewhere else than registry/ai-summaries.json (a preview run that is not committed, so the CI's store is not touched).
 The Batches client is the one of extract.py (BatchClient, open_batches, _write_batch, _scrub), used as it is.
 """
 import argparse
@@ -52,13 +55,16 @@ STORE_PATH = os.path.join(ROOT, "registry", "ai-summaries.json")
 BATCH_DIR = os.path.join(ROOT, ".cache", "batches-summaries")   # git-ignored, separate from extract.py's .cache/batches
 MODEL = ex.MODEL                                                 # claude-haiku-5-5
 MODEL_NAME = "Claude Haiku 5.5"
-PROMPT_VERSION = "g5d-2026-12-11"   # g5d: a question may only ask about a thing a cited fact mentions (prompt only, no code rule)
+PROMPT_VERSION = "g5e-2026-12-11"   # g5e: the prompt asks for 180/270 characters while code allows 200/300 (a margin, not a second call)
 MAX_TOKENS = 16000          # adaptive thinking counts toward it; only used tokens are billed (as extract.py)
 EFFORT = "low"
 MAX_LINE = 200
 MAX_REPORT_SENTENCE = 300
 MAX_REPORT = 6
 MIN_Q, MAX_Q, MAX_QUESTION = 3, 5, 200
+# What the PROMPT asks for is lower than what the code allows, so a sentence that runs a few words over the model's target is still
+# published instead of dropped (g5d lost 4 proposal lines to length alone). There is no second call that shortens an answer.
+ASK_LINE, ASK_REPORT_SENTENCE, ASK_QUESTION = 180, 270, 180
 MIN_MEMO_QUOTE, MAX_MEMO_QUOTE = 3, 200
 DEFAULT_MAX_REQUESTS = 200
 DEFAULT_MAX_WAIT = 3600
@@ -101,7 +107,7 @@ SYSTEM_PROPOSAL = """You write one plain sentence that says what one governance 
 Answer with ONE JSON object: {"line": {"text": string, "facts": [fact ids], "memo_quote": string or null}}.
 
 Rules:
-- "text" is ONE English sentence of at most 200 characters about WHAT the proposal asks for or does (from its instructions and its memo). Do NOT say whether it was paid, executed or carried out.
+- "text" is ONE English sentence of at most 180 characters about WHAT the proposal asks for or does (from its instructions and its memo). Do NOT say whether it was paid, executed or carried out.
 - "facts" lists the id of every fact the sentence uses (at least one).
 - Every number, amount, percentage, date, wallet address and ticker in "text" must be copied exactly, character for character, from the "display_values" of a fact you list in "facts". Do not round, convert or recalculate. If you cannot say it with those exact spellings, leave the number out.
 - Write every count as digits, copied from a fact ("4 proposals", not "four proposals").
@@ -115,8 +121,8 @@ SYSTEM_COMPANY = """You write a short research file about one company that raise
 Answer with ONE JSON object: {"report": [{"text": string, "facts": [fact ids]}], "questions": [{"text": string, "facts": [fact ids]}]}.
 
 Rules:
-- "report": at most 6 sentences, each one plain English sentence of at most 300 characters, saying what the facts show: the raise, the treasury and team budget, the market, the team, the public code, the proposals and what was done with them.
-- "questions": 3 to 5 questions an investor could ask the team because of these facts, each at most 200 characters and ending with "?". A question asks for information the facts do not give, and it begins with What, Which, How, When, Who, or "Can the team explain". Do not ask a question a fact already answers. Do not take anything for granted that no fact states.
+- "report": at most 6 sentences, each one plain English sentence of at most 270 characters, saying what the facts show: the raise, the treasury and team budget, the market, the team, the public code, the proposals and what was done with them.
+- "questions": 3 to 5 questions an investor could ask the team because of these facts, each at most 180 characters and ending with "?". A question asks for information the facts do not give, and it begins with What, Which, How, When, Who, or "Can the team explain". Do not ask a question a fact already answers. Do not take anything for granted that no fact states.
 - Ask only about things the facts you cite mention. Every thing a question is about (an audit, a roadmap, a partnership, a programme, a person, a payment) must appear in a fact listed in that question's "facts"; if no fact mentions it, do not write the question.
 - Never set two amounts against each other ("Why did the team draw X when the budget allowed Y?"). Drawing less than a budget allows, or paying the recipient a fact already names, is not a discrepancy. Ask about one amount at a time, unless a fact itself says that one figure is above another (a percentage over 100%, for instance). Do not write "only", "instead of", "despite" or "even though" about a figure: the facts give the figure, not what it should have been.
 - Each sentence and each question lists in "facts" the id of every fact it uses (at least one).
@@ -337,11 +343,16 @@ def verify_company(parsed, item):
     report, questions = parsed.get("report"), parsed.get("questions")
     if not isinstance(report, list):
         rejected.append({"part": "report", "text": None, "reason": "report is not a list"})
-    elif len(report) > MAX_REPORT:
-        rejected.append({"part": "report", "text": None, "reason": f"{len(report)} sentences, more than {MAX_REPORT}"})
     else:
+        # More sentences than MAX_REPORT: the first MAX_REPORT are checked as always and each one after them is rejected alone,
+        # with its text, so the file keeps its report instead of losing the whole block (g5e: ACCRUE and TSET had no report at all
+        # because the model wrote 7 sentences).
         for n, p in enumerate(report):
             p = _part(p)
+            if n >= MAX_REPORT:
+                rejected.append({"part": f"report[{n}]", "text": p.get("text"),
+                                 "reason": f"more than {MAX_REPORT} sentences"})
+                continue
             reason = check_text(p.get("text"), p.get("facts"), by_id, MAX_REPORT_SENTENCE, one_sentence=True)
             if reason:
                 rejected.append({"part": f"report[{n}]", "text": p.get("text"), "reason": reason})
@@ -577,12 +588,17 @@ def main(argv=None, items=None, store_path=None, client=None, log=print):
                     help="where the id of a sent batch is kept until its results are read (default .cache/batches-summaries; "
                          "in Actions registry/ai-batches, because .cache does not survive a run)")
     ap.add_argument("--only", choices=("proposals", "companies"), default=None, help="send only this kind of item")
+    ap.add_argument("--store", default=None, metavar="PATH",
+                    help="write the store here instead of registry/ai-summaries.json (a relative path is taken from the repo root); "
+                         "for a run whose store is not committed, so the one the CI writes on main stays as it is")
     args = ap.parse_args(argv)
     import proposal_fields                          # its .env reader, used as it is (reads ANTHROPIC_API_KEY only, never prints it)
     proposal_fields.load_key_from_env_file()
     items = items if items is not None else fx.all_items()
     if args.only:
         items = [i for i in items if _section(i) == args.only]
+    if args.store:
+        store_path = os.path.join(ROOT, args.store) if not os.path.isabs(args.store) else args.store
     store_path = store_path or STORE_PATH
     store = load_store(store_path)
     try:

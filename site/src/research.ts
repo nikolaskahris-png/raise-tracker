@@ -122,6 +122,18 @@ function current(e: Entry | undefined, hash: string): Entry | null {
   return e && e.hash === hash && e.output ? e : null;
 }
 
+/**
+ * Why there is no AI text here, and the two cases are not the same thing:
+ *   (a) an entry for exactly these facts exists, and nothing in it passed the code checks;
+ *   (b) there is no entry for these facts at all -- they changed and the AI has not been run over them again.
+ * Saying (a) in case (b) would blame the model for text it was never asked to write (found in the review of PR #49).
+ */
+export function noAiText(e: Entry | undefined, hash: string, subject: string): string {
+  return e !== undefined && e.hash === hash
+    ? `No AI text passed the checks for ${subject} yet, so only the facts are shown.`
+    : 'The AI text for these facts has not been written yet, so only the facts are shown.';
+}
+
 function tokens(x: string): string {
   const [w = '0', f = ''] = x.split('.');
   const whole = w.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -148,7 +160,9 @@ export function askedDoneSection(ctx: Ctx, symbol: string, r: Research, symbolOf
     const lineHtml = e?.output?.line ? renderAiText(ctx, e.output.line.text, e.output.line.facts, byId) : null;
     const memoFact = p.facts.find((f) => f.kind === 'memo');
     const quote = e?.output?.memo_quote && memoFact ? ` ${fig(`“${e.output.memo_quote}”`, memoFact.url, 'Quoted word for word from the on-chain memo (checked by code)')}` : '';
-    const line = lineHtml ? `${lineHtml}${factLinks(ctx, e!.output!.line!.facts, byId)}${quote}` : '<span class="muted">no AI line</span>';
+    const line = lineHtml
+      ? `${lineHtml}${factLinks(ctx, e!.output!.line!.facts, byId)}${quote}`
+      : `<span class="muted">${esc(noAiText(r.ai.proposals[p.id], p.hash, 'this proposal'))}</span>`;
     return `<tr><td>${fig(p.id, `https://explorer.solana.com/address/${p.proposal}`, 'Opens the proposal account')}<br><span class="muted">${esc(p.state)}</span></td><td>${line}</td><td>${asked}</td><td>${done}</td></tr>`;
   }).join('\n');
   return `<section class="wrap" id="asked-done" style="margin-top:56px">
@@ -183,7 +197,7 @@ export function researchFileSection(ctx: Ctx, mint: string, r: Research): string
     ? `${report.length ? `<ul style="margin-top:12px">${report.join('')}</ul>` : ''}
 ${questions.length ? `<h3 style="font-size:18px;font-weight:500;margin-top:20px">Questions an investor could ask the team</h3><ul style="margin-top:8px">${questions.join('')}</ul>` : ''}
 <p class="muted" style="font-size:13px;margin-top:12px">Written by ${modelLink(ctx)} on ${aiDate(e!)} from the facts linked; its values are checked by code against them (<a href="${url(ctx, 'methodology/#ai')}">what is checked</a>); no opinion.</p>`
-    : '<p class="soft" style="margin-top:8px">No AI text passed the checks for this company yet, so only the facts are shown.</p>';
+    : `<p class="soft" style="margin-top:8px">${esc(noAiText(r.ai.companies[mint], c.hash, 'this company'))}</p>`;
   return `<section class="wrap" id="research-file" style="margin-top:56px">
 <h2 style="font-size:26px;font-weight:500">Research file</h2>
 ${ai}
