@@ -64,6 +64,8 @@ def test_done_text_is_fixed_wording():
     basket = fx.done_text("asked_not_found", "asks 382 USDC ... is netted and shows no outflow: no linked outflow does not prove ...")
     assert basket.startswith("no linked outflow found") and "netted" in basket
     assert fx.done_text("not_decoded", "not_decoded: token:mint_to is not modelled") == "not decoded: token:mint_to is not modelled"
+    raw = "not_decoded: program X is not identified. The chain links a movement of 300000.000000 USDC to it."
+    assert fx.done_text("not_decoded", raw).endswith("a movement of 300,000.00 USDC to it")   # spelt like every amount; no ".."
     with pytest.raises(KeyError):
         fx.done_text("a_new_label", "")
 
@@ -84,6 +86,8 @@ def test_real_data_facts():
     basket = {f["id"]: f for f in by["BASKET-1"]["facts"]}
     assert "382.00 USDC" in basket["BASKET-1.ask"]["display_values"]
     assert by["ZKFG-5"]["memo"].startswith("MetaDAO proposal")
+    hpbd = {f["id"]: f for f in by["HPBD-1"]["facts"]}["HPBD-1.ask"]      # owner not read by onchain_asks: no '?' in a fact
+    assert "?" not in hpbd["text"] and "?" not in hpbd["display_values"] and "was not read" in hpbd["text"]
 
 
 # --- rule (a): fact ids --------------------------------------------------------------------------------------------------
@@ -147,6 +151,40 @@ def test_program_names_with_digits_are_not_numbers():
     item = {**RNGR4, "facts": RNGR4["facts"] + [F("RNGR-4.x", "programs", ["jupiter-dca:open_dca_v2"])]}
     out, rej = sm.verify(line("RNGR-4 opens a DCA order through open_dca_v2.", facts=("RNGR-4.state", "RNGR-4.x")), item)
     assert rej == [] or "DCA" in rej[0]["reason"]          # 'v2' is never a number; DCA is an all-caps word not in the facts
+
+
+def test_the_first_live_rejection_now_passes():
+    """g5b: the 1st live output (batch msgbatch_016iWTQgJXNjmyDdmNs4HnLR) was right but rejected 'not in the cited facts: 8, 1':
+    the digits inside the id 8PHuBBwq-1 were read as numbers. On the real facts it must pass now."""
+    item = next(i for i in fx.all_items() if i["id"] == "8PHuBBwq-1")
+    text = ("If proposal 8PHuBBwq-1 passes, its instructions transfer 1,000,000.00 USDC from the DAO to the owner "
+            "3fKDKt85rxfwT3A1BHjcxZ27yKb1vYutxoZek7H2rEVE.")
+    out, rej = sm.verify(line(text, facts=("8PHuBBwq-1.ask",)), item)
+    assert rej == [] and out["line"]["text"] == text
+    for wrong, bad in (("8PHuBBwq-2", "8PHuBBwq-2"), ("1,000,001.00", "1,000,001.00")):   # a wrong id or amount still fails
+        out, rej = sm.verify(line(text.replace("8PHuBBwq-1" if wrong.startswith("8") else "1,000,000.00", wrong),
+                                  facts=("8PHuBBwq-1.ask",)), item)
+        assert out["line"] is None and bad in rej[0]["reason"]
+
+
+@pytest.mark.parametrize("text,tokens", [
+    ("8PHuBBwq-1 moves 5 USDC", ["8PHuBBwq-1", "5", "USDC"]),
+    ("ZKFG-5 asks 2,000,000 ZKFG", ["ZKFG-5", "2,000,000", "ZKFG"]),
+    ("open_dca_v2 and v2 and 8PHuBBwq", []),
+    ("$5.1M in 24h, the 1st time, 5M", ["$5.1M", "24", "1", "5M"]),
+])
+def test_numbers_are_not_read_inside_names(text, tokens):
+    assert [t for a, b, t in sm.checkable_tokens(text)] and sorted(t for a, b, t in sm.checkable_tokens(text)) == sorted(tokens) \
+        if tokens else sm.checkable_tokens(text) == []
+
+
+def test_every_fact_carries_its_proposal_id_or_ticker():
+    for i in fx.all_items():
+        name = i["id"] if i["kind"] == "proposal" else i["symbol"]
+        assert all(name in f["display_values"] for f in i["facts"]), i["id"]
+        if i["kind"] == "proposal" and i["row"]["ticker"]:
+            assert all(i["row"]["ticker"] in f["display_values"] for f in i["facts"]), i["id"]   # 'CARS-3, a proposal of CARS'
+
 
 
 # --- rule (c): memo quote --------------------------------------------------------------------------------------------------
@@ -373,3 +411,24 @@ def test_numeric_edges_like_stands_alone(text):
     assert out["line"] is None and rej[0]["reason"].startswith("not in the cited facts")
     out, rej = sm.verify(line("RNGR-4 asks for $105.", facts=("RNGR-4.state", "RNGR-4.ask")), item)
     assert rej == []
+
+
+def test_a_forecast_question_is_rejected():
+    q = {"text": "What is the token's price outlook given the $8M raise?", "facts": ["RNGR.raise"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
+    assert len(out["questions"]) == 2 and "forbidden word: outlook" in rej[0]["reason"]
+
+
+def test_recheck_applies_new_rules_to_stored_text_without_a_call():
+    """A rule added later does not change the hash; recheck moves stored text that now fails to 'rejected'."""
+    store = sm.load_store("does-not-exist.json")
+    bad = {"text": "What is the token's price outlook given the $8M raise?", "facts": ["RNGR.raise"]}
+    store["companies"][COMPANY["id"]] = {"hash": sm.item_hash(COMPANY), "rejected": [],
+                                         "output": {"report": [], "questions": GOOD_Q + [bad]}}
+    assert sm.recheck([COMPANY], store) == 1
+    e = store["companies"][COMPANY["id"]]
+    assert e["output"]["questions"] == GOOD_Q and e["rejected"][0]["reason"] == "recheck: forbidden word: outlook"
+    assert sm.recheck([COMPANY], store) == 0                     # idempotent
+    store["companies"][COMPANY["id"]]["hash"] = "old"            # a stale entry is left for the next model run
+    store["companies"][COMPANY["id"]]["output"]["questions"].append(bad)
+    assert sm.recheck([COMPANY], store) == 0

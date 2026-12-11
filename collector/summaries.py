@@ -42,7 +42,7 @@ STORE_PATH = os.path.join(ROOT, "registry", "ai-summaries.json")
 BATCH_DIR = os.path.join(ROOT, ".cache", "batches-summaries")   # git-ignored, separate from extract.py's .cache/batches
 MODEL = ex.MODEL                                                 # claude-haiku-5-5
 MODEL_NAME = "Claude Haiku 5.5"
-PROMPT_VERSION = "g5-2026-12-11"
+PROMPT_VERSION = "g5b-2026-12-11"   # g5b: ids and tickers are tokens; no digits read inside names
 MAX_TOKENS = 16000          # adaptive thinking counts toward it; only used tokens are billed (as extract.py)
 EFFORT = "low"
 MAX_LINE = 200
@@ -59,7 +59,8 @@ FORBIDDEN = ("fraud", "scam", "rug", "rugpull", "rugged", "stole", "steal", "the
              "suspect", "illegal", "unlawful", "criminal", "mismanag", "incompeten", "negligen", "dishonest", "shady", "ponzi",
              "recommend", "should buy", "should sell", "should invest", "worth buying", "buy now", "sell now", "undervalued",
              "overvalued", "guarantee", "risk-free", "risky", "bullish", "bearish", "great investment", "bad investment",
-             "good investment", "trustworthy", "untrustworthy", "red flag", "warning sign", "alarming", "worrying")
+             "good investment", "trustworthy", "untrustworthy", "red flag", "warning sign", "alarming", "worrying",
+             "outlook", "forecast", "price target")   # g5b: 'What is the token's price outlook ...?' asked for a forecast
 FORBIDDEN_RE = re.compile(r"\b(?:" + "|".join(re.escape(w).replace(r"\ ", r"\s+") for w in FORBIDDEN) + r")", re.IGNORECASE)
 # Short all-caps words that are words, not tickers: allowed without a fact.
 COMMON_CAPS = {"DAO", "AMM", "OTC", "IP", "CEO", "COO", "CTO", "CFO", "API", "SDK", "NFT", "OK"}
@@ -188,14 +189,8 @@ def occurrences(value, text):
 
 def checkable_tokens(text):
     """(start, end, token) of every token rule (b) checks."""
-    out = []
-    for rx in (fx.ADDRESS_RE, fx.NUMBER_RE, fx.TICKER_RE, fx.NUMBER_WORD_RE):
-        for m in rx.finditer(text):
-            tok = m.group(0)
-            if rx is fx.TICKER_RE and tok.lstrip("$") in COMMON_CAPS:
-                continue
-            out.append((m.start(), m.end(), tok))
-    return out
+    return [(a, b, tok) for a, b, tok, rx in fx.token_spans(text)
+            if not (rx is fx.TICKER_RE and tok.lstrip("$") in COMMON_CAPS)]
 
 
 def uncovered_tokens(text, cited):
@@ -313,6 +308,40 @@ def verify_company(parsed, item):
 
 def verify(parsed, item):
     return verify_proposal(parsed, item) if item["kind"] == "proposal" else verify_company(parsed, item)
+
+
+def recheck(items, store):
+    """Apply the CURRENT rules to text already stored, without a model call: a rule added later (a forbidden word) does not
+    change the hash, so without this the old text would stay. A part that now fails moves to 'rejected'. Returns how many moved."""
+    moved = 0
+    for item in items:
+        e = store[_section(item)].get(item["id"])
+        if not e or e.get("hash") != item_hash(item) or not e.get("output"):
+            continue
+        by_id = {f["id"]: f for f in item["facts"]}
+        o, rej = e["output"], e.setdefault("rejected", [])
+        if item["kind"] == "proposal":
+            ln = o.get("line")
+            if ln:
+                r = check_text(ln["text"], ln["facts"], by_id, MAX_LINE, one_sentence=True)
+                if r:
+                    rej.append({"part": "line", "text": ln["text"], "reason": "recheck: " + r}); o["line"] = None; moved += 1
+            q = o.get("memo_quote")
+            if q is not None:
+                r = check_memo_quote(q, item.get("memo"))
+                if r:
+                    rej.append({"part": "memo_quote", "text": q, "reason": "recheck: " + r}); o["memo_quote"] = None; moved += 1
+        else:
+            for part, mx, kw in (("report", MAX_REPORT_SENTENCE, {"one_sentence": True}), ("questions", MAX_QUESTION, {"question": True})):
+                keep = []
+                for p in o.get(part) or []:
+                    r = check_text(p["text"], p["facts"], by_id, mx, **kw)
+                    if r:
+                        rej.append({"part": part, "text": p["text"], "reason": "recheck: " + r}); moved += 1
+                    else:
+                        keep.append(p)
+                o[part] = keep
+    return moved
 
 
 # --- the store ----------------------------------------------------------------------------------------------------------
@@ -507,8 +536,11 @@ def main(argv=None, items=None, store_path=None, client=None, log=print):
     except Exception as e:                          # never fail the scan, never print the key
         log(ex._scrub(f"AI summaries failed: {type(e).__name__}: {e}", os.environ.get("ANTHROPIC_API_KEY")))
         return 0
-    if res["status"] == "done":
-        if not args.only:
+    moved = recheck(items, store)
+    if moved:
+        log(f"recheck: {moved} stored part(s) fail the current rules and moved to 'rejected'")
+    if res["status"] == "done" or moved:
+        if res["status"] == "done" and not args.only:
             drop_gone(items, store)
         save_store(store, store_path)
     return 0

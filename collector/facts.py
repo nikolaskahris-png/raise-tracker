@@ -56,7 +56,9 @@ def done_text(label, label_reason):
         t += ("; the treasury data records the net change per transaction, so a transfer that shares its transaction with an "
               "inflow is netted and shows no outflow: this does not prove the transfer did not happen")
     if label == "not_decoded":
-        reason = re.sub(r"^not_decoded:\s*", "", label_reason or "").strip()
+        reason = re.sub(r"^not_decoded:\s*", "", label_reason or "").strip().rstrip(".")
+        # a raw amount the code wrote ('300000.000000 USDC') is spelt like every other amount ('300,000.00 USDC')
+        reason = re.sub(r"\b(\d+\.\d+) ([A-Z][A-Z0-9]{1,11})\b", lambda m: amount_forms(m.group(1), m.group(2))[0], reason)
         t += f": {reason}" if reason else ""
     return t
 
@@ -129,11 +131,44 @@ URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)   # links inside a
 NUMBER_WORD_RE = re.compile(r"\b(?:hundred|thousand|million|billion|trillion|dozen)s?\b", re.IGNORECASE)
 
 
+# A proposal id: letters and digits, a hyphen, a number ('ZKFG-5', '8PHuBBwq-1'). Checked as ONE token, so the digits inside it
+# are never read as numbers; it must equal a display_value (every proposal fact carries its id).
+ID_RE = re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*-\d+(?![A-Za-z0-9_]|[.,]\d)")
+# A run of letters and digits that is a name, not a number: it starts with a letter, or holds 3+ letters ('8PHuBBwq', 'v2',
+# 'open_dca_v2', a short base58 id). Numbers inside such a run are not extracted. '5M', '24h', '1st' have <3 letters and start with a
+# digit, so their numbers are still checked.
+RUN_RE = re.compile(r"[A-Za-z0-9_]+")
+
+
+def _name_runs(text):
+    out = []
+    for m in RUN_RE.finditer(text):
+        run = m.group(0)
+        letters = sum(c.isalpha() for c in run)
+        if letters and any(c.isdigit() for c in run) and (run[0].isalpha() or run[0] == "_" or letters >= 3):
+            out.append((m.start(), m.end()))
+    return out
+
+
+def token_spans(text):
+    """(start, end, token, regex) of every checkable token of `text`: proposal ids, addresses, numbers (not inside an id or a name
+    run), tickers (not inside an id) and number words."""
+    ids = [(m.start(), m.end()) for m in ID_RE.finditer(text)]
+    runs = _name_runs(text)
+    inside = lambda a, b, spans: any(s <= a and b <= e for s, e in spans)
+    out = [(a, b, text[a:b], ID_RE) for a, b in ids]
+    for rx in (ADDRESS_RE, NUMBER_RE, TICKER_RE, NUMBER_WORD_RE):
+        for m in rx.finditer(text):
+            a, b = m.start(), m.end()
+            if inside(a, b, ids) or (rx is NUMBER_RE and inside(a, b, runs)):
+                continue
+            out.append((a, b, m.group(0), rx))
+    return out
+
+
 def tokens_in(text):
     """The checkable tokens of a text, in order: what a fact made from that text (a memo) allows a model to copy."""
-    found = []
-    for rx in (ADDRESS_RE, NUMBER_RE, TICKER_RE, NUMBER_WORD_RE):
-        found += [m.group(0).strip() for m in rx.finditer(text)]
+    found = [t.strip() for a, b, t, rx in sorted(token_spans(text), key=lambda x: x[0])]
     return list(dict.fromkeys(t for t in found if t))
 
 
@@ -228,8 +263,12 @@ def proposal_facts(row, inp, sym_by_mint=None):
             forms = amount_forms(a, tok)
             parts.append(f"{forms[0]}" + ("" if tok in ("USDC",) or tok != m else " (token mint)"))
             values += forms + ([tok] if tok != m else [m])
-        recs = list(dict.fromkeys(row["ask_recipient_owner"].split()))
-        to = (f" to the owner {recs[0]}" if len(recs) == 1 else f" to the owners {' and '.join(recs)}" if recs else "")
+        # '?' = onchain_asks could not read the owner of the receiving account: say so, never print the '?'
+        recs = [r for r in dict.fromkeys(row["ask_recipient_owner"].split()) if r != "?"]
+        unread = "?" in row["ask_recipient_owner"].split()
+        to = (f" to the owner {recs[0]}" if len(recs) == 1 else f" to the owners {' and '.join(recs)}" if recs else "") \
+            + (" (the owner of the receiving account was not read)" if unread and not recs
+               else " (the owner of one receiving account was not read)" if unread else "")
         text = f"If {pid} passes, its instructions transfer {' and '.join(parts)} from the DAO{to}."
         facts.append(fact(f"{pid}.ask", "ask", text, values + recs, addr_url(row["vault_transaction"])))
     if row["programs"]:
@@ -240,6 +279,8 @@ def proposal_facts(row, inp, sym_by_mint=None):
         facts.append(fact(f"{pid}.memo", "memo",
                           f"{pid} carries an on-chain memo (its full text is given in <memo>).", tokens_in(URL_RE.sub(" ", row["memo"])),
                           addr_url(row["vault_transaction"])))
+    for f in facts:   # the id (and ticker) is part of every fact the model sees, so a sentence may name what it cites
+        f["display_values"] = list(dict.fromkeys(f["display_values"] + [pid] + ([row["ticker"]] if row["ticker"] else [])))
     return facts
 
 
@@ -298,16 +339,16 @@ def company_facts(r, inp):
         if Decimal(t["market_approved_usd"] or "0"):
             facts.append(fact(f"{sym}.market_approved", "flows",
                               f"USDC paid out by a proposal that passed a market vote: {usd_forms(t['market_approved_usd'])[0]} in all.",
-                              usd_forms(t["market_approved_usd"]), page))
+                              usd_forms(t["market_approved_usd"]) + ["USDC"], page))
         admin = Decimal(t["admin_after_vote_usd"] or "0")
         if admin:
             facts.append(fact(f"{sym}.admin_after_vote", "admin_move_in_time_window",
                               f"USDC moved by an admin key after a vote passed: {usd_forms(admin)[0]} in all. The chain does not link "
                               "these movements to a proposal; the site pairs them with the last passed vote by time only.",
-                              usd_forms(admin), page))
+                              usd_forms(admin) + ["USDC"], page))
         if Decimal(t["liquidation_usd"] or "0"):
             facts.append(fact(f"{sym}.liquidation", "flows",
-                              f"USDC paid out in a liquidation: {usd_forms(t['liquidation_usd'])[0]}.", usd_forms(t["liquidation_usd"]), page))
+                              f"USDC paid out in a liquidation: {usd_forms(t['liquidation_usd'])[0]}.", usd_forms(t["liquidation_usd"]) + ["USDC"], page))
 
     m = next((x for x in inp["market"] if x["mint"] == mint), None)
     if m:
@@ -383,11 +424,13 @@ def company_facts(r, inp):
             else:
                 vals = []
             kind = "admin_move_in_time_window" if x["label"] == "admin_move_in_time_window" else "proposal_done"
-            facts.append(fact(f"{pid}.done", kind,
-                              f"{pid} ({x['state']}).{ask} Done: {done_text(x['label'], x['label_reason'])}.",
-                              [pid, sym] + vals, page + "#asked-done"))
+            done = done_text(x["label"], x["label_reason"])   # written by code: its tokens may be copied
+            facts.append(fact(f"{pid}.done", kind, f"{pid} ({x['state']}).{ask} Done: {done}.",
+                              [pid, sym] + vals + tokens_in(done), page + "#asked-done"))
     else:
         facts.append(fact(f"{sym}.proposals", "proposals", "No proposal of this DAO was launched for trading.", [], page))
+    for f in facts:   # the ticker is part of every fact the model sees, so a sentence may name the company it is about
+        f["display_values"] = list(dict.fromkeys(f["display_values"] + [sym]))
     return facts
 
 
