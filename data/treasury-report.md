@@ -1,6 +1,6 @@
-# Treasury report — 2026-12-11T11:14:11.555Z
+# Treasury report — 2026-12-11T11:47:50.936Z
 
-Read raises.json sha256: b334fff879651e607f1d491fc27e049b6846f500ead6a59f2302e4b259558a56, from the scan at slot 480175597
+Read raises.json sha256: 114dd6387c48d1ecf22d32d173c507c090d80a6f470bb38d2091901f0ca62325, from the scan at slot 480185012
 
 Treasuries: 32 of 34. RPC calls: 6888.
 Reconciled (history sums exactly to today's balance): 32/32

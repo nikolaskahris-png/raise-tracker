@@ -2243,37 +2243,42 @@
    "written_utc": "2026-12-11T10:23:48+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_011qZXQFoDHdAXVYFNToHYaA",
+   "batch_id": "msgbatch_01RbSqTSsrdvrbtZuceZQCsk",
    "error": null,
-   "hash": "d5abed690607dafbf70dbae4725de6449c0abf3dc714b08af9ac30ce10cf9815",
+   "hash": "c5d6af0b45cb9931786fdaae03e9225c5d649a1dabc7f1bea20dd0f0f6fe6ad5",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "LASO-1.done",
-       "LASO.proposals"
+       "LASO.team_budget"
       ],
-      "text": "Which spending was approved in LASO-1, and what was its outcome after it passed?"
+      "text": "How did the team arrive at the 118.3% draw against the launch budget of $300,000.00?"
      },
      {
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "How did the team's spending of $354,999.00 come to be above the $300,000.00 the launch budget allowed?"
-     },
-     {
-      "facts": [
-       "LASO.team"
-      ],
-      "text": "Who are the team members beyond Hunter Monk and Daniel Kelly, and what are their roles?"
+      "text": "What spending did the team's $354,999.00 draw pay for?"
      },
      {
       "facts": [
        "LASO.releases"
       ],
-      "text": "When does the team plan its next GitHub release, given that none has been published since the raise?"
+      "text": "Which work did the team plan to ship in the GitHub releases since the raise, given that 0 have been published?"
+     },
+     {
+      "facts": [
+       "LASO-1.done"
+      ],
+      "text": "Can the team explain what the LASO-1 proposal was for, given it had no transfer in its instructions?"
+     },
+     {
+      "facts": [
+       "LASO.team"
+      ],
+      "text": "Who among Hunter Monk and Daniel Kelly holds which responsibilities day to day?"
      }
     ],
     "report": [
@@ -2281,13 +2286,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) against a $750,000.00 minimum, with investors committing $25,637,316.00 and the raise completing on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, against a minimum of $750,000.00, and the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $581,745.20 USDC."
+      "text": "The DAO treasury held $582,795.25 USDC."
      },
      {
       "facts": [
@@ -2306,14 +2311,16 @@
       "facts": [
        "LASO.team"
       ],
-      "text": "The team's own Blockworks filing names Hunter Monk as Founder and Daniel Kelly as Marketing and UX."
+      "text": "The team's Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX)."
      },
      {
       "facts": [
        "LASO.code",
-       "LASO.releases"
+       "LASO.releases",
+       "LASO.proposals",
+       "LASO-1.done"
       ],
-      "text": "Public code on GitHub (LasoFinance) shows 344 commits in the last 6 months read, with the last commit on 2026-12-09, and 0 GitHub releases published since the raise."
+      "text": "The public GitHub code under LasoFinance shows 344 commits in the last 6 months read, with the last commit on 2026-12-09, and 0 GitHub releases have been published since the raise; 1 proposal was launched for trading and it Passed, with no transfer in its instructions."
      }
     ]
    },
@@ -2328,14 +2335,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2641,
-    "output_tokens": 680,
+    "output_tokens": 770,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-11T10:23:48+00:00"
+   "written_utc": "2026-12-11T11:49:25+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_011qZXQFoDHdAXVYFNToHYaA",
