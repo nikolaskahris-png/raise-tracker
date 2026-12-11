@@ -19,7 +19,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "8745e6576c4b528bf35035523952f02f4ac9cd8117258859fb31f4d324dc424b",
+   "hash": "cfddefb0c4609ed3ee50f1724d5afb399e4aaaf8010f0187f1ebc617e0d554ac",
    "facts": [
     {
      "id": "8PHuBBwq-1.state",
@@ -80,7 +80,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c0a011172a1d4a701691bf07813dc055b6c389307177b378447425535a90e636",
+   "hash": "a2e65e3c3f5a20bfc99c2c40462862d5d9f4394527158b4117689b383a43ec2f",
    "facts": [
     {
      "id": "8WcHZ6U5-1.state",
@@ -136,7 +136,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Authorize the Sanctum team to burn the remaining Community Reserve of 259M CLOUD.",
-   "hash": "2113c926b34d4d210fba487089e0f9eb629903be8dead8e388cbfca5f877d5bf",
+   "hash": "e33689e6049dfa836b4af6c8e3f675741fe53d51796e0bd98868a0f1a931549c",
    "facts": [
     {
      "id": "BMquEDGF-1.state",
@@ -185,7 +185,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "1d94658b281edbd0079ab451dc86a00c3b422c72bf1c6d8bf07937412fa8fedf",
+   "hash": "1a007ce568a519ce083d9b01319df9703bca745d0371bd6c349a5e6db9ad7e87",
    "facts": [
     {
      "id": "DuVWckJP-1.state",
@@ -223,7 +223,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We authorize the signature on the pending agreement and transfer of funds as outlined in the proposal.",
-   "hash": "61724831b250c68cf4af2e50be7a59fb9ff2b249c0aa5bccbec0c2e32c045f3d",
+   "hash": "b917387a13bea9718ef57bc1125c59c83e38077a4109d03ac7c64c322bccb5f0",
    "facts": [
     {
      "id": "Dt6QxTta-2.state",
@@ -270,7 +270,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "f16b39b062f12c18e84d8b8ece85b273366fdd9d423fd12366fd50f7e429f79d",
+   "hash": "89a22f93b59f458c9970ec467db94884bbe76bf59fb8c3d4176433fb287641b3",
    "facts": [
     {
      "id": "B8LxDoqY-3.state",
@@ -312,7 +312,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "13134ef9e4e914d104017fd432036a7bd986675526dfec8955bacc3e06631dc4",
+   "hash": "927a2b9991365252224f01648489961344554ed74d9aa5f44d0b00d5fb1e9971",
    "facts": [
     {
      "id": "FG93KeoU-3.state",
@@ -368,7 +368,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2c667ca1f4aea159bf0bede2ae19298484d16fcacfe900c4d0368b5fa21a2d71",
+   "hash": "0e3f87ccea03d086534ca35a00adb44270c9c0b259406595adc054f063dcb531",
    "facts": [
     {
      "id": "4oueUQbi-4.state",
@@ -411,7 +411,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "d4fe5fc5c8ab9b337e623f5a0da7805bab29030c7698a1ee739bcde6f0b7e177",
+   "hash": "864e586cf01721ad02c45e0156f7082d6bd39ac10c6710d11c4af3e77e8c0318",
    "facts": [
     {
      "id": "8HW2EN4e-4.state",
@@ -471,7 +471,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "5880efacfa287881afb15e1d826367c689df2c170dffe9772a39969f87045f8a",
+   "hash": "3c5736c29dddeb23d644a63090b0622f2607ef4aa7f6b24ec6dcc75eea20c8ad",
    "facts": [
     {
      "id": "CbtEC2Yd-5.state",
@@ -527,7 +527,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the utilization of treasury tokens for exchange listings, market making and / or integrations.",
-   "hash": "4230fc09fbdee33ca2647216e6c8446692cfe45d8449a12ccd2bc945e4c993b4",
+   "hash": "12d03eaa46869900c000f1be1574a4ec6b5ec37231d45a535696357c8f3dcbf3",
    "facts": [
     {
      "id": "Fy5NzNUq-6.state",
@@ -574,7 +574,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the execution of the proposal as outlined in the content. Specifically authorization, amendment, donation and custody.",
-   "hash": "c0859418e46a7fac2eb311b6d008a1367cdfe0833f038a574194ad2e64e9d41e",
+   "hash": "b73eec4114b296cd230e85e52404978c8673321c474bda77b668a37f6afcbfb2",
    "facts": [
     {
      "id": "ALmPskju-7.state",
@@ -625,7 +625,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "ACCRUE: Move the Meteora LP position to Spark and shorten decision markets to 24h. Full text: https://drive.proton.me/urls/0N179QAC28#MgYrbbu7MIJH",
-   "hash": "28c8f36b593ed3c7f9e82b813d5b9e92eccae823551057b2bc3679f3ba824010",
+   "hash": "52f203067713d09330a55bf8515f6ca2a16ed117471463bb3897d03188daad54",
    "facts": [
     {
      "id": "ACCRUE-1.state",
@@ -695,7 +695,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the termination of the DAO LLC, the release of IP and MetaDAO's execution of liquidation/redemption.",
-   "hash": "c5b79b6d92e91ecabc62e7d65ed5f0f4ce45695539922a8e004a5dc2d5dd8a74",
+   "hash": "82113fb4b6b2346508330d38b6a3b18e9e4a970920c7d8c0e99228c56f1a63dc",
    "facts": [
     {
      "id": "ACCRUE-2.state",
@@ -749,7 +749,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "ARL-001 Foundation: approve.\nARL mint:6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta\nMint 74209324 ARL to treasury ATA:AEJCGR459edsytSYDdv9cqFP9YtLCUdv3kjjxAgawp5S\nTreasury:E45yD8h2ZsJdHFMPdowKvrC6gS9BgrcansUwHDEDokiF\nRevoke mint authority.\nSend 20000000 ARL to team ATA:BptY99MekNXWvWcucy1v11FpKFLU6GfQEzBYrFzhpeuw\nTeam:ApDQBVjwy47EAffSehF8k18orUbJaLSURVEdx95bV8oA\n10M retrodrop;10M team.\nRetain 54209324;DAO proposals only.\nDAO:5BhKSFDV3mNzUxCaAyMZtbakhkbApwzLBD4gnQmNoz3Z\nSquads:6g3jo62yzqq4ARor3ajoeoSNkVLbxb5uc4uMNKewoLSh",
-   "hash": "f2727a63bf6b9917fd509fb4cd6c6322963d68cbb031aea994e4e4bbb5879b59",
+   "hash": "3bff2f33be8cf2281bbfcc7c41fc41eedfbb49fe5713109f3bf5f87840688ce3",
    "facts": [
     {
      "id": "ARL-1.state",
@@ -812,7 +812,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "28ee62b6105703cb65b003a5a40ce3255139360891659103df1b510f5ccd19ae",
+   "hash": "d7f3220234966b5a817b0f73db67fe016704789d5d4fd8f68438f26350a12c08",
    "facts": [
     {
      "id": "ARL-2.state",
@@ -856,7 +856,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "cb56dad664d30eee4ca9050469c6f8db1b07a2ea2077d7fb61b58cdb4909afc1",
+   "hash": "9a8816ad28e8589ed118cd33202e0548daa2cb4296519005a8821665d923ee93",
    "facts": [
     {
      "id": "ARL-3.state",
@@ -914,7 +914,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "94f2e17c02586340987cffa8d2d6f5ed994a31e26cdafdb3a848154fc9811fa5",
+   "hash": "cad5d3323633d7553088de21cbb9525b7ef08ad88f0b7464318faafe34e67b94",
    "facts": [
     {
      "id": "ARL-4.state",
@@ -956,7 +956,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the creation of the performance package and authorize the changes to the dao parameters",
-   "hash": "dc3f30b66b22c2da5eb84e1cd362a1a0367b00b476019747beb736425346aa9d",
+   "hash": "2412df095dde77b6b3e6226759b81b9fa3b2591d945e56c85191755610f5089c",
    "facts": [
     {
      "id": "AVICI-1.state",
@@ -1011,7 +1011,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: Redeploy 25% of the futarchy AMM liquidity to Omnipair\nFull proposal: https://drive.proton.me/urls/6YSDVG1XMG#qbCDbazl3G0A",
-   "hash": "f2e07f3614bf208853e58ef4bd24f083c8eb8c21e9d906419aa0ad17233c1082",
+   "hash": "a486f816de4cbc889b9c92b540010d2e28446d7316357ee2b2927b441d2822a6",
    "facts": [
     {
      "id": "BASKET-1.state",
@@ -1086,7 +1086,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "7f28943fb47dbbdd64aac376a21ad6c606f78bff26e781965152054bb978e991",
+   "hash": "493729042c7d637e543911838488eab02f3f65d0f659b09eb8fa00a746c55bd1",
    "facts": [
     {
      "id": "BASKET-2.state",
@@ -1131,7 +1131,7 @@
     "dysU7jtSFDHYDrtm8jUSa2JhDyCAmJpLMpbbovJ9bUwyVqDPPJXCBrczLRxEhoFSxXrP2c98L8jcLJDxgW3yaTz"
    ],
    "memo": null,
-   "hash": "13dbf386901af82fa401f1e250a0c9427a07dcd5b44b33a1b4c57fcc949cc446",
+   "hash": "eb1bcd0590b330d1e155dd9cc464d318bb05e24c22c72025dd46aa9a4f714c71",
    "facts": [
     {
      "id": "CARS-1.state",
@@ -1189,7 +1189,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "- Authorize the removal of the 18-month cliff on Rip Cars’ performance package (vesting removal)\n- Authorize a change to the performance package such that before 18 months, a maximum of either $100,000 or 5% of the total package would be allowed to be sold per month\n",
-   "hash": "37bc28d8a5c9f98f276fd18878037f1fa873c1ff44a3a81614eb591b98ea27f3",
+   "hash": "b3a846a8960a62bef925f0ac45aeb4926da11e79914ba479b20599f5714f3509",
    "facts": [
     {
      "id": "CARS-2.state",
@@ -1241,7 +1241,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "f96b4a592f154545dc5faff28d535c2b7598337d4b9113ad4ca7df9593d32ae9",
+   "hash": "5d28d83b71286b73aac71d96099297650f1e714a80e2645cc9cc26057b1cd75e",
    "facts": [
     {
      "id": "CARS-3.state",
@@ -1286,7 +1286,7 @@
     "28EHSVjt796G6jP4rFyjsS5LCBoQR2zs7hJxoPzpufm9THNnCgrfdsmYTkDa8nEUzhoFCzBPzv5Ru1QRuxkKoo3k"
    ],
    "memo": null,
-   "hash": "d4778a367f3e42fb137e66580eb2a678984ced2fcf87c7acafefa87a5ee7d0a8",
+   "hash": "3d46ff436f43bef621973c6baebf5b6272b603f98aa87781fc83b2af49e270f2",
    "facts": [
     {
      "id": "CARS-4.state",
@@ -1346,7 +1346,7 @@
     "4Gf7VCQA5PqV72KjyrTBBbqMYCzuowQv4ne3P5MH85Ucr45X1696vbgv8zd89Z3PhAQyBTmCd1Y3aSAu78k89Vty"
    ],
    "memo": null,
-   "hash": "389a82e49aaffcc13e205f359020bd79ac68fc9f238da66242300b570dd1d436",
+   "hash": "0644262e931c55b64b3ff3611460d527416beafa0b58f245cfdd0847634526d7",
    "facts": [
     {
      "id": "CRED-1.state",
@@ -1392,7 +1392,7 @@
     "3umLdA4kYMfSzk8eeksK4iKBa9pZDSPqr6P9kA8bEanev33rbZkUK2AWV537wcgbmH9eHvjh9Jg8ES7xyG6gm6hF"
    ],
    "memo": null,
-   "hash": "c397a7c0a6362d6a285484491f95389fa74a7470f28e0bf41c40bcd80c74b971",
+   "hash": "94154eaefa964482da721e7b0d9340af375b520419bfd2056cd883f796efb106",
    "facts": [
     {
      "id": "CRED-3.state",
@@ -1450,7 +1450,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "test",
-   "hash": "c6495d7a4b621eeb57961e86eef8081cd28ab4e2d86197cdb224cceff2d385a3",
+   "hash": "a6f49fea32b212abea65a3e62a56bb5f751cdcc10c18844719a2f44881c2ee2d",
    "facts": [
     {
      "id": "CRIME-1.state",
@@ -1499,7 +1499,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Another test",
-   "hash": "3b07438096049971895af41adff3b1cea869a2f1364823facc903f77eee1097c",
+   "hash": "91ac6422e6b2b575fdaacf913f7c70a42163def4217e80ac02a6a49e9b3b6734",
    "facts": [
     {
      "id": "CRIME-2.state",
@@ -1548,7 +1548,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "00817678a4f554d3d67fd0706bfa47393df3c2e7f5c26800495763e3bd7858cb",
+   "hash": "b913f188ec23972956c6040eebdaf1621f0ee377970d7f5542f0fbeeba6762da",
    "facts": [
     {
      "id": "CRIME-4.state",
@@ -1588,7 +1588,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "a20f822456bb33232e6f68d840ebfe6da208c62c6dcf21bd62619c27d47b2812",
+   "hash": "9077335eb594db89439ea08eb5646afe38a949514045df1ccab9b137c11b3de3",
    "facts": [
     {
      "id": "CRIME-5.state",
@@ -1628,7 +1628,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "92dff900d97149fefc0a41060e87baf25dd29047a6ff4ce50a1a915a9b77b9e1",
+   "hash": "113008db1feda3e8e8ec768ed3a56face0bd409e1400a6a0dfe96c84be2cdbf8",
    "facts": [
     {
      "id": "CRIME-6.state",
@@ -1667,7 +1667,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "0e148b8afdd114d2f65d299866a123fc4e7fcf7aa3467c700f3c7c8c51f2cb90",
+   "hash": "d47b6c4d6b48e6d66fedd3ca77c0907262c5076d337aa317a31b91fecedb5b75",
    "facts": [
     {
      "id": "CRIME-7.state",
@@ -1706,7 +1706,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc",
-   "hash": "28f82b61bb7eb5f6323b1537c746b21d83b9928dffb889f88e3059f98850f063",
+   "hash": "0f12bb34081541fcd26834355cb14f6ce73dbbb86fc9ec8d98652b1e88cb4e5b",
    "facts": [
     {
      "id": "CRIME-8.state",
@@ -1755,7 +1755,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc",
-   "hash": "57a1000e170c217b62511e33706f3916b8cfef26a1f6eae0567e88211502ef7f",
+   "hash": "fe00bc284cdbad283f6e31267a71f03d5ee86d9238404de9e040773de26f7d00",
    "facts": [
     {
      "id": "CRIME-9.state",
@@ -1804,7 +1804,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc",
-   "hash": "0bcd90dd8f1c0c49a6e696a622d0372a1e6f955f6a83112df6238ccb9d760c55",
+   "hash": "beb3550b48dd219182027d2e37659a89c666c026d1b240c40da84be99b4e46e4",
    "facts": [
     {
      "id": "CRIME-10.state",
@@ -1853,7 +1853,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "ce124b03bb24dda9025a634eec36ba16d28caa4412e909aff9397f242a56086e",
+   "hash": "3487775147e2a98674ee07b4a928df1745361537671e55e15aba2a26b7a6c47c",
    "facts": [
     {
      "id": "CRIME-12.state",
@@ -1898,7 +1898,7 @@
     "7dt4Bn6vqAr3uhEuCRS4Zd3B7S8UNgFzeAV1baD6PNBj7GJ9uP2hSVk2qyU4VZY95t6wGS4duyH1SWb5f3D9QTi"
    ],
    "memo": null,
-   "hash": "a17a92ea293193a75b60d1a4ac653200f998af89ffbaee86e7b07a6c7f300073",
+   "hash": "d1b098ff1fd376e09aeff65766ba0824afa6639f443a242b4dd13b0afecd6546",
    "facts": [
     {
      "id": "DFD-2.state",
@@ -1962,7 +1962,7 @@
     "3WkqcXRDzpytJ35HLprv74Yw7FXnhRHW7UViY8dCspBpGpZGdSDeHPSZNs1TbcGXbXhCrDZAzyydqHTjVGtnC6Pm"
    ],
    "memo": null,
-   "hash": "65b2255e16b5610c360f41198dc5b35c6b47557804bb9a110686ba184feff6c9",
+   "hash": "cdd7c79779cf61e6129d874840f32e1f495e1caef7bedc1f8ea4c508a811d9cb",
    "facts": [
     {
      "id": "DFD-4.state",
@@ -2024,7 +2024,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "DRAWUP Proposal #001: Redeployment of the Meteora LP managed by Spark. Full text: https://drive.proton.me/urls/6EWMXNRYJM#dyew8E7o3MEk",
-   "hash": "d68ae759b0f55bb297b92bffe5888add132b2b4bfab0bf0f5162dd798452dda0",
+   "hash": "f74f21921dee60af2aad32929e7dedab4803a1862ae4c5ba35697287ae081b24",
    "facts": [
     {
      "id": "DRAWUP-1.state",
@@ -2092,7 +2092,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "5c1ee2bf04c4e87ee03b6a875c810933626d76238b43ae126903ab1b8135d75a",
+   "hash": "ce0f821dafc9b66bda8cd037a44de6333505492f7698707ab3c345d34d334d9d",
    "facts": [
     {
      "id": "FINAL-1.state",
@@ -2131,7 +2131,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We authorize the token burn, reduction in monthly allowance and one time payment for Dexscreener/Jupiter update as per the proposal.",
-   "hash": "5bdad2be1e432d166d8ac94b5352d93ce13a39f3aaa77ecece7b99a248b0e054",
+   "hash": "79155c204d4ef08c43b6092ffb76db36aa6ae1f25db63d650fe6a1c5c69c04d6",
    "facts": [
     {
      "id": "FUTARDIO-1.state",
@@ -2186,7 +2186,7 @@
     "3aH9oSJFnmqGjWiirLKP7QrVSL6t6eMGKQVXKmjmcx9XUjamsK3zNdJ65JyPudYEFRivTEapMnzTviPKq5rzGseS"
    ],
    "memo": null,
-   "hash": "b1b8af3c1737db650eb5661698a8bdff4612c478d8b32c322c7d55536023c343",
+   "hash": "76b5f5092a3ef6174a93d3edf45da8c22d418b472b1456a739839dbe02a1b4e8",
    "facts": [
     {
      "id": "FUTARDIO-2.state",
@@ -2246,7 +2246,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "4b542f53c395c9e0f4e66ffde5fe7cb72b500ef34a1d50cf4e552426cb4614a1",
+   "hash": "1f999de10f1e6b6ab85ba0d11e4aa7c52cf1fdf60874bfbb409e954b0b8a88cd",
    "facts": [
     {
      "id": "FUTARDIO-3.state",
@@ -2285,7 +2285,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Content creator / Social media manager hire",
-   "hash": "b80abeec54c9d9249fa1fec4301a7fce16c117fbbb5d2e547ec45b1e2945e2b2",
+   "hash": "5279eb21618cf30625e0df61f62efd99908d69f01603c31c43e517808cb91376",
    "facts": [
     {
      "id": "FUTARDIO-4.state",
@@ -2340,7 +2340,7 @@
     "2PuQ9jmsP7oM1UYvtw11SSHuV5zBBD82wx6FB7T6SyneZT7mgJMqm5akWBgcNr4fjgo1dfV9xLCSNr9aDGSzS63A"
    ],
    "memo": null,
-   "hash": "9a1c2e77e89cd8382c9e3a9c7ca376b1704914a88afafad681aa35eb80c25d84",
+   "hash": "d67c9aa293902496601fd6d9545cdbdce4e403225633060016b5b37df93aeb8c",
    "facts": [
     {
      "id": "FUTARDIO-6.state",
@@ -2404,7 +2404,7 @@
     "4Rk4pmrFfpagFKU6vP34CKBH18GHKxxRznES8K3qSxDvwuvLDrW8Mtn7fjJsK9ZFiwJK6w1iyXsFSNhuKKKz2BhU"
    ],
    "memo": null,
-   "hash": "e9484fd5717814a0c7ed51eddd83f020385459bd6adedf93431c497b32c25bcb",
+   "hash": "ecb85798eda1b019a47803aa18531a1167c0145b81d5cf6f8980d1816e79f1d9",
    "facts": [
     {
      "id": "FUTARDIO-7.state",
@@ -2464,7 +2464,7 @@
     "4P9G8g5uhta3ARFdJwiQj3gao1o2qc6YZZp8gsn8io46WwVhLxsz1iavrQizCXeBcpaexdm6HjmqeJa93xoHNPAZ"
    ],
    "memo": null,
-   "hash": "189486da481019e92ae45d7fb5fb952aa89c3799e3faa9d11db8a2006a629fff",
+   "hash": "0679d14c123b3df9cfd875dfcd63eadea6f31930502cc6d8940bf42b28a38bc6",
    "facts": [
     {
      "id": "FUTARDIO-8.state",
@@ -2509,7 +2509,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "a77d43bc48cfa9b40d17efb64869eb373ec9326657b92006a3bb69774caac1b8",
+   "hash": "898f35686ec38eb1449db7922ea61fba64f02e1fba3af4ffab28917cb244e358",
    "facts": [
     {
      "id": "HPBD-1.state",
@@ -2569,7 +2569,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c0e87ddf45c020ceb4472afc3b331700aa9b77bbde56afd41cfa6daaa99f3d38",
+   "hash": "656e8cbd0bdf819a721a4b1e456618e5001c41cc7cf89a37f277f8b9cffa5431",
    "facts": [
     {
      "id": "KIDUNA_COP-1.state",
@@ -2624,7 +2624,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Proposal Title: Orderly liquidation of the $KIMIA treasury\nBody: We hereby authorize the liquidation of the treasury and return of IP to the original owners\nhttps://drive.proton.me/urls/720QVHR9W4#s18a59jqX90t",
-   "hash": "83571d3f2799eb41c3dca95547654e0681a2375702e6f073811fb312f7e8f1ae",
+   "hash": "3278c1ad4e1dbd469424463821e91e8aa8d8065145037d18b52b0f49cc160a47",
    "facts": [
     {
      "id": "KIMIA-1.state",
@@ -2679,7 +2679,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MimiKrew Proposal #001: Redeployment of the Meteora LP managed by Spark. Full text: https://drive.proton.me/urls/CHW4786JN4#xebwivNwYuw2",
-   "hash": "ef19eb044e3b6cc65386ac9a96c3780c068f8ca343864bb4bd9b43417a2311c9",
+   "hash": "101a0f7e648f3237eb85172e21fbe30715de33a759a1755c536f9b177260ab2a",
    "facts": [
     {
      "id": "KREW-1.state",
@@ -2747,7 +2747,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "7e50c79d3f5eeba04d31db0fe75c6f97d2626e6023e2c918dc10304c92604291",
+   "hash": "86363a66e4e36287c689c0881b206bd6d9c50bf08de70aaf67394759b3fa1ebe",
    "facts": [
     {
      "id": "LASO-1.state",
@@ -2787,7 +2787,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "e84ca2965d9e7a31fb9ac4eb11dd5db716e3c73598eaae2e05507f504d665d55",
+   "hash": "8777b885bf6efccdcee2bd64dd0ad4955472900739c1b12e234f2e12215ba625",
    "facts": [
     {
      "id": "LFOWN-2.state",
@@ -2831,7 +2831,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "LFOWN: Move the Meteora LP position to Spark and shorten decision markets to 24h. Full text: https://drive.proton.me/urls/VC7E6N1ERG#4mfHkCYVGGFq",
-   "hash": "7c6338b782765919258f0ec247e211e232c807fe59e745164a7c2c32f51d8a09",
+   "hash": "be450d6a178f3408d783cddb4615ce5d2fddfb76f88f98f88d82a22705cdd39d",
    "facts": [
     {
      "id": "LFOWN-3.state",
@@ -2907,7 +2907,7 @@
     "2WHx22R6kqDFMcp2AogyDdZ8rGnxxx8EtfUxKbqvDdTHwcLsrPEXa3bxyiEY5r6nVbaPF4QnQRG3g63tKDQeVtyM"
    ],
    "memo": null,
-   "hash": "f259fd05e5e84f5ebf23799999e0a417a4a011e0f603d26af37c977e4addc6ff",
+   "hash": "06f1c04636f396178671a9990343cdc679f40352ef9a03760ce79c7375e9ec4e",
    "facts": [
     {
      "id": "LFOWN-4.state",
@@ -2970,7 +2970,7 @@
     "3FN2WA1XStg3WuoqaJTDmhKi8decyDZ6yXpvMe4wzxGjWYK3xkpvz2Ak7Fv5zPDQXGB79pUN1EMauLgnVVoQawAK"
    ],
    "memo": null,
-   "hash": "c744373965f9b6cbae2a4912e669c56dccfbda10fd5a6bab47c97d9fff84e2bb",
+   "hash": "c5d9432dc8b7f03f77019473ed3235d0da5043842273e87edf3f94b8dbb59e39",
    "facts": [
     {
      "id": "LOYAL-1.state",
@@ -3029,7 +3029,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2659860e731a14404345f188b5cfece456aeb1cf18f00d9357606a6974e8fa83",
+   "hash": "6209430a1aecd83bd2891ebb4b3dd24e92ade011cf4cf5a6b075f4d7415f73c5",
    "facts": [
     {
      "id": "LOYAL-2.state",
@@ -3070,7 +3070,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Upon confirmation of the integrity of the Loyal Autonomous Treasury Vault, authorize the rebalancing of liquidity described in Part 1, the program migrations and upgrades described in Parts 3 and 4, and the OTC sale of up to 2,142,857 LOYAL from the treasury (targeting $300,000), subject to the conditions outlined in Part 2.",
-   "hash": "746b5b52b51a7990bbb2fbe0aac6801d8f3aa85d4cf546869462bd19f8947963",
+   "hash": "dfef6946aceffc058b709549085aba11cceb0c9b3f71293054c88097bfa34fc4",
    "facts": [
     {
      "id": "LOYAL-4.state",
@@ -3126,7 +3126,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Withdraw 50% of the DAO-owned futarchy AMM liquidity (125000000000000000000 of 250000000000000000000 units, ~67,730.71 USDC + ~922,777.93 LOYAL at proposal time) into the Loyal treasury vault AQyyTwCKemeeMu8ZPZFxrXMbVwAYTSbBhi1w4PBrhvYE.",
-   "hash": "9dfa70197a2f94dc0f8f89909eb960060f9117ef1963f8004b65f801713ef08f",
+   "hash": "a90a76ac61f5fc2a3842a154340b92bb3e252e317a4c213443afe0bbd7b984aa",
    "facts": [
     {
      "id": "LOYAL-5.state",
@@ -3189,7 +3189,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "3be95c5ca118149c7f936edb3bc74009eb1372d19b2d2dfcbbb70bfceb146cfa",
+   "hash": "e0923978fd0e663530c7f915af5e5f3485144e2e81100fc8b11207492031beab",
    "facts": [
     {
      "id": "NECTAR-1.state",
@@ -3247,7 +3247,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2d1238d5a7ff919b0f939339ff873469e8556f08bf6dc090763596625307072d",
+   "hash": "740fa172c36ba2a232edbf8a1107995efc788fea4bad5999202b80feeb27f33f",
    "facts": [
     {
      "id": "NECTAR-3.state",
@@ -3292,7 +3292,7 @@
     "fuucUffX3fPWDuMWykWtgRDxZ2HcV2eu6mkDwEXxCcjNo3BfqnNcBhZdQvP1rW9x3J5PHPDZ2ZTLpvUEHVhXjqN"
    ],
    "memo": null,
-   "hash": "9fbd4d0cf7525489b6b36f1c161773b0cfdb096300f974d1c158568cf252ff6c",
+   "hash": "bbba3f5b8b57e194bde9f8819bed52054b84f2ea6356c76ac6145c85ddacc7ea",
    "facts": [
     {
      "id": "ORENDAL-1.state",
@@ -3356,7 +3356,7 @@
     "2qFrtShBDUxgLVkueQzc3x7mps1gFF8sQHzhsfUvLgZw4RxHNyFJg4kwSnz1ufsVmgkwzQTjtLd5PgCF2cr6D9De"
    ],
    "memo": null,
-   "hash": "b82f5763f3322ef9efd558ce910b1d717c2f76fbad059ea561e360d486be4398",
+   "hash": "155fc20d1d977983eaee4d87549eb2e22d8224f0a1211ea12a145fdb717c15f4",
    "facts": [
     {
      "id": "P2P-1.state",
@@ -3422,7 +3422,7 @@
     "5ANco1UtDn3UENzv9XndvHqdokdS4jjHEzWu5w9Sxr84bP1ZkYAmbv7jLHA721TdvZgFqW7FqACzB4fRuwCc5Z6u"
    ],
    "memo": null,
-   "hash": "8c8ca7d0fc56223ba4710a45c88eeb447c4446a4eed45173abecd8da2e0aaca6",
+   "hash": "9cf4dec00f9fd2bd4c94f25f3685d59e722f6fd157ed1aebe2580869d721f1b4",
    "facts": [
     {
      "id": "PAYS-2.state",
@@ -3482,7 +3482,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the execution of the proposal as indicated",
-   "hash": "3f8c4503911b79d2912108786b8a1fd39629c16e2113e25e2439a65ee989d844",
+   "hash": "f2169b9038e1ae0f5efb8ed64c4403b746fe61656bea6975d427069fde578dfc",
    "facts": [
     {
      "id": "PAYS-4.state",
@@ -3531,7 +3531,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the termination of the DAO LLC, the release of IP and MetaDAO's execution of liquidation/redemption.",
-   "hash": "08a941af3cb2b675f7d81f73b6586aff8641b052e2946f67f0cb3e19fa242b53",
+   "hash": "2538c2730690b48bcaadbdd62b0d550ee5b61dba3ca53c08a6f26bb7811cf30a",
    "facts": [
     {
      "id": "PAYS-5.state",
@@ -3591,7 +3591,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "44cbcca6ec8de44c8a4e1d6c6e1fc36cd069b3479dd6f2b9e90be1375334c204",
+   "hash": "b299b1fee80572d9bb26becf76823e5d784264ccb6ed35d168fe792b75b7dec5",
    "facts": [
     {
      "id": "PPRD-1.state",
@@ -3654,7 +3654,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "PREDICT: Hand the Meteora LP to Spark, shorten decision markets to 24h, mint 2,000,000 to 85mByUWV…. Full text: https://drive.proton.me/urls/5KB162JAT4#Sd6OSsvPaWc6",
-   "hash": "0a24f5d13ca5587b3698819490c002ac45fcb70ece25f374b530c24c9431641a",
+   "hash": "59a6e5fa76474591ac75472862ecf0ad1fc6df7cd8335bb0516c5f8ef397b1de",
    "facts": [
     {
      "id": "PREDICT-1.state",
@@ -3731,7 +3731,7 @@
     "4vrVzzbm7sTHsiCnKndzPL1pTnjrhzFpGR91rzxc3WmfwNRhbi2XrZXg2vynssY426p6nxSUUdvJsMYBLSjgERKP"
    ],
    "memo": null,
-   "hash": "c7fc8f78fd698ff24a95ba7f6a4220430416f9e65c8e0a1cc58a90ea0bb159ad",
+   "hash": "863037ccdf8e928e4861e8adbad5bbb1b8a00de1692b19a6a1a96a205380503a",
    "facts": [
     {
      "id": "PREDICT-2.state",
@@ -3793,7 +3793,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "PREDICT Proposal #003: Transfers Meteora LP to Spark. Full text: https://drive.proton.me/urls/AFBE5ZRC2C#ouO5Iyy3GpkF",
-   "hash": "27e421ce96ce75543210ea0463016cd5bd7ef7fb52b92c3eb454527e444ece89",
+   "hash": "3f25ca22a9d784d7a3258e334c14b8ff0fc3ca09a8f9de6efc90805139b80c39",
    "facts": [
     {
      "id": "PREDICT-3.state",
@@ -3866,7 +3866,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "26a10c2c18601cec93f5c69f182254c858a2b352ffcd11dbb38c98282f280898",
+   "hash": "3bcd4386abca0141cbfddcbfab916c1c57afea5c553b39327c0eb7a8a93d79da",
    "facts": [
     {
      "id": "RABD-1.state",
@@ -3930,7 +3930,7 @@
     "2xyCi1VMdwgfYbF8LtYebipmkpE7TJcEKLaCJTrVcuY4CK6TcPQ1eYh8pkTYt2jE6UBZXEYdzSkqAQTZsn3pkkDM"
    ],
    "memo": null,
-   "hash": "e94bf67f2356b3cfcf9c1a12a25371522f82b9c82be2dabee4278127721a4c90",
+   "hash": "e836c0eb8d98e7a56ede5b258ef6bdde23762d8a8948bdeeca75aff45117c3a7",
    "facts": [
     {
      "id": "RAWR-1.state",
@@ -3988,7 +3988,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "a8a951caeaa36b14aeccffdd851d6a7f8161ffcfa04a9094c8b237ce3b31d048",
+   "hash": "849e8bb42bd52eb4ce2f386077aa0744acf7c8e0643c7fe0d4f323354032c0ca",
    "facts": [
     {
      "id": "RAWR-2.state",
@@ -4033,7 +4033,7 @@
     "2cRCErntcWUxd82xgwEmTtw281XRUs1qXWMGDeZyarH7naCTY2HAPzrQJkjkNfP3KHbyunsnjtVSHv9vJVBHZJbv"
    ],
    "memo": null,
-   "hash": "acce8463690c9e8463572ed4fd57c96b5e93eb35423594554caffb160ccec147",
+   "hash": "4276a3b4c602f9b3a8dce570ab13c7ab96b6d7a8a16411675e1cf647192fed8e",
    "facts": [
     {
      "id": "RNGR-2.state",
@@ -4093,7 +4093,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "41e75dfb6bbed0e143dabdf4dcf41d982e7cf1851ad175d5f14140e7fd5cbcef",
+   "hash": "1a2d6e1174a660029ff47c4c2799f8cd44b9921a8528797aec54149c4c7c4730",
    "facts": [
     {
      "id": "RNGR-3.state",
@@ -4133,7 +4133,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Approve the liquidation of Ranger and transfer the IP to Glint House Pte. Ltd.",
-   "hash": "30fb6db3b658167899d4d2aae91a580ac408621b99778323574c5dafca588386",
+   "hash": "7e5f103d440a9ce33ba9c911b92080bce914e612728eba03df8bb963fecce7ff",
    "facts": [
     {
      "id": "RNGR-4.state",
@@ -4189,7 +4189,7 @@
     "49cAKkSokrqyu4CX764j1MGgBw2YBoQtVx8Nioa3XUmGoscjKTSrHjKNf5n2BZKmgah2JHFZGEB5hYvLFFwDTX8e"
    ],
    "memo": null,
-   "hash": "ac421532560200ffa9afd6bba2c938a3fbdeda25dfefa53952bc88740390c3cc",
+   "hash": "52917d032a81269f61f83dded720cf60c3c7766ac639b71e41cbb1fe77b9e946",
    "facts": [
     {
      "id": "SOLO-1.state",
@@ -4254,7 +4254,7 @@
     "4tdJvuLJSjbYEAiX3YFwFhBZTJTEr4AnrLqW4Ug6WYo6XotLumHrpyRQWDJAUMCFtDP6ZdhCt1Kk5ZEXzW2Ze1XT"
    ],
    "memo": null,
-   "hash": "5777c1b65da2ec8b6ec6c523ab9987608570dbffc56a5591e9e39ecb5f26afa4",
+   "hash": "57b8beba93d723c165538a0b1d791ea6e975bf1aa53bf2739ce5abdb90715a5a",
    "facts": [
     {
      "id": "SOLO-2.state",
@@ -4320,7 +4320,7 @@
     "3Hr2BrmZiMwvr8migcWbqJgX29ujfnJVME7vzpW5SnKWGM3QCHRCUvJJ6McXxbCYqyLjwYUYpxXzU1qvQwyvxx74"
    ],
    "memo": "We hereby ratify the DP-00003 and its contents.",
-   "hash": "33a551bf714edecd84ba206cbe5e53436a6fe6851663518f32d94ccb8ba867cc",
+   "hash": "3f4f6867d4ce4dfaeef681e68e7fe73892721cb74a21eb0c49cd7f4bd65b33d8",
    "facts": [
     {
      "id": "SOLO-4.state",
@@ -4390,7 +4390,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize MetaDAO to carry out the additional execution required to satisfy the proposal.",
-   "hash": "4831c83423c2609a8bbb8f3d0e8d98bc7335b8ed836f49b8b09d3e5c791ccba7",
+   "hash": "be99257d3c3b8ad82e40ee4f376e35c88d223379aea6ffd7c4d578ddaf22ae6c",
    "facts": [
     {
      "id": "SOLO-5.state",
@@ -4440,7 +4440,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "a1ccf91ba84e4bc6d7abbd948e3db60331133db9c71cec8503e80139c7764bd7",
+   "hash": "0ab8d4f32e866747e6b1719ece881e1f38d04e1e23c225350e05c4e0d5329455",
    "facts": [
     {
      "id": "SOLO-6.state",
@@ -4482,7 +4482,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the liquidation of the treasury and return of IP to the original owners",
-   "hash": "c8ae14b64984fd5a1d2a365912d34f41f9570f8606bbc8356dd517721622e9e6",
+   "hash": "5d8d853510d1eae1989474ddd6420eb4f402a68726be8a5ab5e17842ff6fcb73",
    "facts": [
     {
      "id": "SUPER-3.state",
@@ -4532,7 +4532,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the burning of the performance package and approve the Q2 roadmap",
-   "hash": "58960f50a56fd8f88818706587099c936a08ae6bcb86eefc55ae1afb06f0594e",
+   "hash": "a6b94366d6608d0726909c244653248c67ee31b14189e5646ff0928d6475d024",
    "facts": [
     {
      "id": "SUPER-4.state",
@@ -4582,7 +4582,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "f7b1ef9afb973370909d8d3bbf08736c6136091c6b760e0e963f048497c506ca",
+   "hash": "a5c5ce01873b4da278d4cb673e8e629a4e61381fefbe7ff1eaee0bb7e08a13e6",
    "facts": [
     {
      "id": "TEST-1.state",
@@ -4621,7 +4621,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "52de4497de328d07d28bc5fe0965fa190bd7335232754f4db9cfc93c1689d39f",
+   "hash": "3f8ca15a89d42f836ab59f52489532fe27cbe6230ac24c20fda25fd4a13ac927",
    "facts": [
     {
      "id": "TEST-2.state",
@@ -4660,7 +4660,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "b5e5f70e5487a64cd11b18152432a95c071ad316380e872f631746b4992df115",
+   "hash": "e6b73c339443d63469ac56d9d721f2a5d72647a907d777268415e8c5884b4627",
    "facts": [
     {
      "id": "TEST-4.state",
@@ -4699,7 +4699,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "e7ea52a69bc00574988fe3ebb5c85a4ea12426ae98ff12c98e17090283d4ba12",
+   "hash": "d8a2e53e7b089f36559f8f10d9e3a1b95f94321401e8b161c8c67bd7ade5b732",
    "facts": [
     {
      "id": "TEST-5.state",
@@ -4738,7 +4738,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "c03ac6fab97ca3f9bdabd435cbaf1d48fee8e92f29ba5d222af57eb4e34c5da0",
+   "hash": "c752d46b7df10362e59d98270b14d9e550f77628ae9c3da252fa7bcaf700f218",
    "facts": [
     {
      "id": "TSET-1.state",
@@ -4778,7 +4778,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the termination of the DAO LLC, the release of IP and MetaDAO's execution of liquidation/redemption.",
-   "hash": "6ea8f657d96d251c2e855a44f4a9b39ce9be30ac2c297c0af7a2fe5545e24807",
+   "hash": "73a6f028cc9f325b977e40b78993c830a6df258ffa922b3ed3c5ff6e05358c02",
    "facts": [
     {
      "id": "TSET-2.state",
@@ -4832,7 +4832,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "this also be a memo",
-   "hash": "50ec3f855780065f8021e2ccb3f7f8960304b4e7f98d098a6f7f2f1b47ddc24a",
+   "hash": "e525737fe4f91dd7a34926315ab75a844e79f1dc662e95445f6ac86dd430b4ba",
    "facts": [
     {
      "id": "TST30M-1.state",
@@ -4881,7 +4881,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "m",
-   "hash": "37f561b5d8a526413b0c389ef2a7fbc2ddbb0571cb845faa85b782f975c6c652",
+   "hash": "fb889060bf32e39e9e31fa49ce38209662794e47c5fd1ffc3dc2e187256b5c80",
    "facts": [
     {
      "id": "TST30M-2.state",
@@ -4930,7 +4930,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "cc4e997fea03e062b5d9dfbc46bcec6d49ed8b204dccf486eb1e4d2d0cf4c5df",
+   "hash": "f59bbe3e6541a106bfd15784c15f9fae0fe3232335d0be9455bbfd47b6ac7079",
    "facts": [
     {
      "id": "TST30M-7.state",
@@ -4969,7 +4969,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "2877a0b07184aa891d609e7e4ebda701fb8575dbbf7742b967210b967ee354df",
+   "hash": "e8cba12a6b6d9c4689615ed5275f930e0b59b34238c39147d192d6676aecd86f",
    "facts": [
     {
      "id": "TST30M-16.state",
@@ -5008,7 +5008,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "1b954ae32756798c4b61bfb47579c7656abb4c1d648eec7db6daa4b731ce0c6d",
+   "hash": "1e616efad2a303ae05091d3346d75937031adaa6712f0e79ff5e77291540c354",
    "facts": [
     {
      "id": "TST30M-25.state",
@@ -5052,7 +5052,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "3157bf9315ef3f54d9912d421e649489bcc149d20c6132cfdfe3c642e740e72b",
+   "hash": "a49d5a4301ed66f715067def3ac4f7a38bf838b1cb240397f9f0e8120b2d5ebd",
    "facts": [
     {
      "id": "TST30M-26.state",
@@ -5109,7 +5109,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "test memo",
-   "hash": "b4000801a6dfb8e486a8b52a5046178980e3942fff73de14db92e6e73aa738c2",
+   "hash": "f68167f33920e52af17be8a153d8c2e59a7db8eb4a7505d3b261a51842d7a5ef",
    "facts": [
     {
      "id": "TST30M-27.state",
@@ -5158,7 +5158,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc indexer v2",
-   "hash": "5582ff3aeed319b55cb9a8ae0a980eb49ebe55af37ba97897dd5f2fadb53e091",
+   "hash": "ba41aa7916bd06c66b648efca9cf3fe40197214cdbc8408ff541082bc43a1914",
    "facts": [
     {
      "id": "TST30M-29.state",
@@ -5207,7 +5207,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc indexer 4",
-   "hash": "327c122c40fb5a621b0305c9c831b7ec596bf6460739809f0f5ea51c9bdbeeaf",
+   "hash": "a9aec62ebb2ed5d85e51b7ee094b05479b9eb665e544d947fd23c905dca95e10",
    "facts": [
     {
      "id": "TST30M-31.state",
@@ -5257,7 +5257,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "67609e264ed56380eb3ff0ff8dfcde59f452cdcdaad8950373ecefa490ead55f",
+   "hash": "a4de9edd297eec36edf020d4e970a3a420648ee8cac12ee170159ee80f6e6deb",
    "facts": [
     {
      "id": "TST30M-32.state",
@@ -5302,7 +5302,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "1fc64d4777a3e8cce90e72f08572496485a0965095031e09dd829a77adbdf5ab",
+   "hash": "227bee0aad16fdfe44e7d5e876e65d8836912563c5edd7357cddca603b063f55",
    "facts": [
     {
      "id": "TSTAVI-1.state",
@@ -5360,7 +5360,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "024aa0d59ba2e5d9dca521b39e04056089d1caea6084280660d53f6e38ea26f7",
+   "hash": "34d0c2fd278e1d7dd57e18aabc1c21d04b8b6eae6656f7da0622754b9ebb9dcd",
    "facts": [
     {
      "id": "TSTAVI-2.state",
@@ -5417,7 +5417,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "907b9f30eb493718045d951700ba66ed1e55cd1b5f9d28442c84d5d3bc425739",
+   "hash": "017fcb46657902cdcca12cf9a1db57273e6d9edde8f4714d70e55287c6b248ae",
    "facts": [
     {
      "id": "TSTAVI-5.state",
@@ -5456,7 +5456,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "416a5e38eac88d193b621310af591e71ef978844417d41077d7b666cf7b488c0",
+   "hash": "8deb72438c8a54f2bb1bf6149b48f09f68190be64d773acc8facaedaa532cccd",
    "facts": [
     {
      "id": "TSTAVI-6.state",
@@ -5495,7 +5495,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "testing grpc indexer",
-   "hash": "56e9ae98a5057d3f5bbbd70645d7cf56e69d80bd9aa38d429326af84a242368f",
+   "hash": "fc5e833f3b9a0d48ba42210ed5b4f5b36cc95ab144cf778bcbe8fbe6f8a17390",
    "facts": [
     {
      "id": "TSTAVI-7.state",
@@ -5544,7 +5544,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "6050325ea79781f51109efb0648ce99a72ef1c5a54828d10dafd470cc421a857",
+   "hash": "140e1d1fa142711f8f252e50c73d158a6d0550640c70f40a885d81bacec9666a",
    "facts": [
     {
      "id": "TSTAVI-8.state",
@@ -5591,7 +5591,7 @@
     "4R3UzACotNYkp5mYCQ8RCwbLdbXZG33YRsVtGVW5gpLZzFAVfXZyJBSYTtDWTdQAg8bcWqF82HAG8XrW8QJpH6gt"
    ],
    "memo": null,
-   "hash": "2495e4491aee1a75c916ddd89f77cb3decab3fbc940d0ece5a199dbe65f7f891",
+   "hash": "7b9ec7921a97f0b1192a35e0a050a65f1ed0a05861f86bf0c2ffe3f86f75d37f",
    "facts": [
     {
      "id": "UMBRA-1.state",
@@ -5655,7 +5655,7 @@
     "37H9iPHKHaM3eC7UrVWo24KfwEHar2RuF3evyMsYtgDg46V84VCxvTRZFg1UQNM8s7tGRUxiYCziG1Zthq51B2kS"
    ],
    "memo": null,
-   "hash": "9ce44de8d9d827ed389745259f472de9aa046ce7072f7b7c458adb72f03a11b1",
+   "hash": "c93ea0429ca3d9c8b7984b655fc9bfecd9d6992dbe2521e32f187e77d3299d2b",
    "facts": [
     {
      "id": "UMBRA-2.state",
@@ -5714,7 +5714,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the removal of liquidity OTC sale and creation of pool and if necessary a minting of additional supply.",
-   "hash": "3d23661037e2d4e0ce0660eb1523696b76d5100f880271c76c47229e57e05565",
+   "hash": "b80513062532ea7acf81cd96eada6cb9082c0dc8faee81059ec28c37a6c2ad26",
    "facts": [
     {
      "id": "UMBRA-4.state",
@@ -5768,7 +5768,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "da2a3f8c06e752a35a4bbba07c4514a0946b45e122264c09963befea3adef9b1",
+   "hash": "d3f3ee6c4ccb5abe9b36c2b40bc914988abe29765712a4f49259e8f1f04f5cd7",
    "facts": [
     {
      "id": "UMBRA-5.state",
@@ -5829,7 +5829,7 @@
     "2ir695DRnbr2rd4ck8BngBE7mnZsXtLihkzw2XnxhS14GejnkVc63KbyjAKKDiaLS73uvp7K71hp91uc1DTJ3PBJ"
    ],
    "memo": null,
-   "hash": "74b39408c35e8bb6f4247a42e21bb1f138162efbf5542c8cb619da235dbca430",
+   "hash": "68bbb6f1ff48cecd1741a20f6020f6e67f1a58aafee6bef90f4606c73116d8b6",
    "facts": [
     {
      "id": "UMBRA-7.state",
@@ -5891,7 +5891,7 @@
     "2YMEo3BTGoUU75SketFBq7etKQooNgH51kfpocmac1Sj6yPPRFaHtXgqdSDjEK6PZLsGXGned61PaNt5t9nndebL"
    ],
    "memo": null,
-   "hash": "4052f9c724fbf9ea53109ef810c763fc6d7e3251f2b3084d170e57b261946f4d",
+   "hash": "7ab294ff5b17568a5bf0ec8dd3fc607250e9bbb433318082fcd2b76780bf0632",
    "facts": [
     {
      "id": "UMBRA-9.state",
@@ -5931,7 +5931,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "1e4901d5a6cc27d8e74082181dfabfd2aa9054e818dbd1fc522e93c0c4f9fa69",
+   "hash": "98c17dcc61dc5fbb8fd95eaf81210cd6dd6a088fa8884a45ab9db334fb90faf0",
    "facts": [
     {
      "id": "UMBRA-10.state",
@@ -5974,7 +5974,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "bbc4bf5d4435f977fddda5e137c97858cecd2e37f6e074b266c957daea1ed15d",
+   "hash": "f7d3ef2da91d9dca7bf8f173874d83e5f4d45eefe56a7a3ca147b92cbedbad4a",
    "facts": [
     {
      "id": "UMBRA-11.state",
@@ -6028,7 +6028,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "6f75c6b119bf307898416b0c8147679e9a79e005c299e6d9ddcdbd0f9c1c9a6f",
+   "hash": "895a874be74952d8abfc17e7dc8c65bb9afab25dca6ed5abaed997679c03bbf4",
    "facts": [
     {
      "id": "UMBRA-12.state",
@@ -6068,7 +6068,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "Burn team performance package",
-   "hash": "86cc8650c455b569665a1b09c77b04024981bbd89b84cf509f1f47c3b3b7c29a",
+   "hash": "8c7211be26393ce9f9e8e746b8c3268dff57540346a14e6c4d4c4269b942da11",
    "facts": [
     {
      "id": "ZKFG-1.state",
@@ -6121,7 +6121,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "17d81d0adbba89e3fd29fbf2dbe7ed3d320de844ce5f182dfd7877fd8705c39f",
+   "hash": "ec3faa79760d1308ad42e9acab55c086dd1be8858d99fad065fab046d9903ee4",
    "facts": [
     {
      "id": "ZKFG-2.state",
@@ -6185,7 +6185,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "e0d6898b323c16f5c320389ec3341a2fa0a1de39ba3cdecb419e0990384a65f5",
+   "hash": "0db2b7388e47ff0d875620769565fe1447cc9a48d4fbdb1e7fcf2da8dbbf30bd",
    "facts": [
     {
      "id": "ZKFG-3.state",
@@ -6251,7 +6251,7 @@
     "5McZ997KRxU4CE18QSqLmAy5dBsLSN2QvqGB9GxDMwd5ssuvp3Ro9cPdM2BtxVzMQsavWRWrVX2CGk4tNDkEKLnd"
    ],
    "memo": null,
-   "hash": "ef2a05c1cde08075c71575e96e00a48e2b9c0ddb30c73996ed4a4b1c3782affb",
+   "hash": "8c438255a6838492f2f9aac044f576ce2a47ae8cc6ac8bee35c8522c2dd43dcc",
    "facts": [
     {
      "id": "ZKFG-4.state",
@@ -6311,7 +6311,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: ZKFG OTC\nBody: OTC sale:\nUp to 2,000,000 ZKFG at 75% of ZKFG/USDC market price.\nUSDC to treasury before/atomically with ZKFG transfer. \n\nFull proposal: https://drive.google.com/file/d/1Zv0G75gVJ45PO_afs-ZtFMNF2EaxAK_L/view?usp=drive_link",
-   "hash": "93d2d4de558b198d360c1263187929fe974bab70ac926938d65a6936bcff78f5",
+   "hash": "f3db36d656ff5d9442798f34c6aff1a49ceb6e2e7a986627e4c86791ed7f7313",
    "facts": [
     {
      "id": "ZKFG-5.state",
@@ -6364,7 +6364,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: Orderly ZKFG Liquidation Offer Capped at $0.15 per Token\nBody: Authorize an orderly ZKFG liquidation offer capped at $0.15 USDC per ZKFG.\nThe offer gives holders a clean premium exit and avoids a contested governance process.\nFull proposal: https://drive.google.com/file/d/1PP582ysjUE4BjCv_MVPbh_luuUsvIacA/view?usp=sharing",
-   "hash": "7595ff444effc86e673e11cc12c5ab11cc6ec511f0975b17ccbec8f75a7dfe82",
+   "hash": "461fdaf825955abe9721928ae5a1b0aca8ad81ddb45777485005ba6b7851c346",
    "facts": [
     {
      "id": "ZKFG-6.state",
@@ -6415,7 +6415,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "We hereby authorize the execution of the proposal to escrow and offer liquidation to ZKFG, if conditions not met, authorize a moratorium for up to 90 days.",
-   "hash": "1e2539b4c18dacc4ab4337700b0c27f28774272083d4924fb1150ecd47e46fc4",
+   "hash": "01504a39eebd01ef21a93e76aad53aff57a9bd92f248320cfea81a1b51918bc3",
    "facts": [
     {
      "id": "ZKFG-7.state",
@@ -6465,7 +6465,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": "MetaDAO proposal\nTitle: Take ZKFG private round 2\nBody: We hereby authorize the execution of the proposal\n\nhttps://assets.zinc.cash/prop-008/Take%20ZKFG%20private%20round%202.pdf",
-   "hash": "d108c5283f2d989bdc94c8031592e6ec478b28e784658d9bd6edb9e238b6cec4",
+   "hash": "111b12603435301e41c67f2cec44b394b6ad9aa2e0e09a41deee59ddf6361d82",
    "facts": [
     {
      "id": "ZKFG-8.state",
@@ -6507,7 +6507,7 @@
    "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
    "symbol": "UMBRA",
    "name": "Umbra",
-   "hash": "49259cf1dc2b00ba5a51f72a0524df1484d5a733a8541b55c1768c12fd18db76",
+   "hash": "e5c69c8cdb0e24959522f90f18031c47eff5248393b52e5290c9beecb0c832f5",
    "facts": [
     {
      "id": "UMBRA.raise",
@@ -6830,7 +6830,7 @@
    "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
    "symbol": "AVICI",
    "name": "Avici",
-   "hash": "5cb8f548c63424719a38c8cd885d83b7611df15a88177432a96ffefd8a03375c",
+   "hash": "c0d0afe07f512c2a6114db94004c1ed32481d2d2d1a16616cd004e0a7ba8d7f3",
    "facts": [
     {
      "id": "AVICI.raise",
@@ -6996,7 +6996,7 @@
    "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
    "symbol": "LOYAL",
    "name": "Loyal",
-   "hash": "39de88c4aab4a78f4d1b72ab468d18aa663ff0a1a5c428805365f0ae27257324",
+   "hash": "e22d9619ee5c1816092ad97f76c024d6ab799378bf7ec9b8c088316d1598ba27",
    "facts": [
     {
      "id": "LOYAL.raise",
@@ -7224,7 +7224,7 @@
    "mint": "ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta",
    "symbol": "ZKFG",
    "name": "ZKFG",
-   "hash": "3c68ce1931c0d5d77a217856ee331b4423060ae7f5ab0c5bd073169340c2acbf",
+   "hash": "79fd3387be84e9a51c5ad4655bfa364761d3e118402ce5d0fd38268b2cf7d660",
    "facts": [
     {
      "id": "ZKFG.raise",
@@ -7478,7 +7478,7 @@
    "mint": "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta",
    "symbol": "PAYS",
    "name": "Paystream",
-   "hash": "c4f75a0885f2debbc533deff18118786d1dab49ce1e5bd405c492046417fae62",
+   "hash": "b2ccb9b010ad50e801763aad9b45947e28b18cdfe2f18c6341a089eec7c988fe",
    "facts": [
     {
      "id": "PAYS.raise",
@@ -7672,7 +7672,7 @@
    "mint": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
    "symbol": "SOLO",
    "name": "Solomon",
-   "hash": "359b70cfcf15905c753b38b15460b15de48476698068b621383e4e7369f93ac6",
+   "hash": "a235f8486c71e830d1bef6ab30d6e4054f99435b55e06f2d3910003da59f73bd",
    "facts": [
     {
      "id": "SOLO.raise",
@@ -7913,7 +7913,7 @@
    "mint": "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta",
    "symbol": "RNGR",
    "name": "Ranger Finance (RNGR)",
-   "hash": "caad48fc5d6ecb94bab8c8a8b34b2d2a6fad9038a665a1abe6b2831026729233",
+   "hash": "b8553119959005c3e481801c45a9941e77c1d9de0d2de63ce3ef10b9b74cd6bb",
    "facts": [
     {
      "id": "RNGR.raise",
@@ -8121,7 +8121,7 @@
    "mint": "Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta",
    "symbol": "FUTARDIO",
    "name": "Futardio cult",
-   "hash": "75af9fb065284954f1da8504f8f01938e1073e5f218329d9b10455c9cb991e77",
+   "hash": "4d90c5b2a867755052c8b85e13600d5ba990ade6565b59223ec7189d0ad6e615",
    "facts": [
     {
      "id": "FUTARDIO.raise",
@@ -8375,7 +8375,7 @@
    "mint": "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta",
    "symbol": "SUPER",
    "name": "Superclaw",
-   "hash": "e101179cfda8c8bf0f64d5ec4b3d931ad8e4c70eb2f5a07b6a87455b43a3844b",
+   "hash": "44329d220bf7f02784f42624ffbb68106d15bb4f271215c7fddcd9a3323332db",
    "facts": [
     {
      "id": "SUPER.raise",
@@ -8526,7 +8526,7 @@
    "mint": "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta",
    "symbol": "P2P",
    "name": "P2P Protocol",
-   "hash": "6bdc690f6fd26cd9ca52b3bcf8fab24b9c6e6fb26a55d079e9984c11cd2ca890",
+   "hash": "4d49d3e0ff2a006dfebec2cb4ee22a9383a039bc6f8a7a5f5aa6acc1a03e1b9d",
    "facts": [
     {
      "id": "P2P.raise",
@@ -8709,7 +8709,7 @@
    "mint": "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
    "symbol": "RAWR",
    "name": "Jurassic",
-   "hash": "5657d80a72c66faa6fea4c7817b0a8f83ad7ac95d28f28fadcd4f8e11d55acb8",
+   "hash": "388ccb01f73ae4b7bcdc048ef024d96cd2cf7c84f6c1a6e9fac6fddc7a9ddb82",
    "facts": [
     {
      "id": "RAWR.raise",
@@ -8882,7 +8882,7 @@
    "mint": "DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta",
    "symbol": "GSIM",
    "name": "GeSIM",
-   "hash": "4d9ec7100865167fafaa8885f1e43a1dd0f959cd339febafc28c69d2ef03e996",
+   "hash": "3528b2d6655641c1281bb3482b3772ff52f2105be597b1aa8fe6616b1b91c2e8",
    "facts": [
     {
      "id": "GSIM.raise",
@@ -9008,7 +9008,7 @@
    "mint": "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta",
    "symbol": "ARL",
    "name": "Areal Finance",
-   "hash": "6d65a235a857c9e49be54ec8b212f1d61eb24cf118e863819459502afee70d3c",
+   "hash": "32c261834fd7ae3851e5100a03a8ce88f85bf5edea5842a32cf0848b18e778c8",
    "facts": [
     {
      "id": "ARL.raise",
@@ -9198,7 +9198,7 @@
    "mint": "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta",
    "symbol": "LASO",
    "name": "Laso Finance",
-   "hash": "cda8fe93ef7d0cb981bf9bd6362f42b400c0d0929a3fae91b069a26f66019f7d",
+   "hash": "81c68cdfb922a7f4d7e7e47791661b777c9747120bca1c00d52ebbc1e105ba6e",
    "facts": [
     {
      "id": "LASO.raise",
@@ -9362,7 +9362,7 @@
    "mint": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
    "symbol": "CRED",
    "name": "Credible Finance",
-   "hash": "192aa4673ec3211d69998905b0b7bc15cb6b163c0fd3e0cc4edfeef875d6478d",
+   "hash": "2b181f6f8bbce98dd5c41db8b1fe0dd8cfeff36905e846283ed261afd66f023d",
    "facts": [
     {
      "id": "CRED.raise",
@@ -9559,7 +9559,7 @@
    "mint": "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta",
    "symbol": "CARS",
    "name": "Rip Cars",
-   "hash": "e2d765d8a80cfc7631e115bce8e5d4f2db98d6eb7e834dc340fd412fe6d1490a",
+   "hash": "fba931c27206975ceb7142cd6265b316d1c089ecefa560581a20881126383aca",
    "facts": [
     {
      "id": "CARS.raise",
@@ -9759,7 +9759,7 @@
    "mint": "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta",
    "symbol": "ORDR",
    "name": "ORDR",
-   "hash": "3d00c0cc32b42e8c1e8fbfd59994bf841dd097e3aad467c831fc22319c00b086",
+   "hash": "ed0b37c71895895724d44792af4748adac68df8a5544003e31f34256258560e6",
    "facts": [
     {
      "id": "ORDR.raise",
@@ -9893,7 +9893,7 @@
    "mint": "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta",
    "symbol": "BASKET",
    "name": "Basket",
-   "hash": "2464c5e29ab2f966218604e15be83c8d160dcf98758bb26833740b76ca5329ed",
+   "hash": "5c978d44c6b8d36767f244b3389432eaf58f2d688925409d0f42e3b4f2825c50",
    "facts": [
     {
      "id": "BASKET.raise",
@@ -10052,7 +10052,7 @@
    "mint": "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta",
    "symbol": "KIMIA",
    "name": "Kimia",
-   "hash": "a9fe8f0ae6d9b26c73acc115d78b076411d13130c03585ff1237b14926af6aa8",
+   "hash": "4b15a6a66c4d1d2dc1c7091851bf1c5c840a123fcff44cbaef56c3b2deb4bacf",
    "facts": [
     {
      "id": "KIMIA.raise",
@@ -10189,7 +10189,7 @@
    "mint": "5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta",
    "symbol": "LFOWN",
    "name": "LFOWN",
-   "hash": "10321fadac9ed69880460d5f48e79e0099a21856825451836e33947f5e04631a",
+   "hash": "1337e290ac3ddaf73bce7128f89f6ebf3d418bb84826039e03d6abf121cb5c30",
    "facts": [
     {
      "id": "LFOWN.raise",
@@ -10370,7 +10370,7 @@
    "mint": "CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta",
    "symbol": "NECTAR",
    "name": "HiveBits",
-   "hash": "bc95f2d51186f64c3d9131427cf4c9092acea32c36042fd39121f1a20ad4ebd6",
+   "hash": "306c5cd531f9fde809fc9b5f1c17b8b340d533fc35539eb175ab85e1ac11a2de",
    "facts": [
     {
      "id": "NECTAR.raise",
@@ -10527,7 +10527,7 @@
    "mint": "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta",
    "symbol": "ACCRUE",
    "name": "ACCRUE",
-   "hash": "52be3f197ff672e19d1ab5972632f20dd3d50a7401bebd96bda669e3e2d2d9d7",
+   "hash": "67b9515d79f623d1b5cbec22027c1f9758514d1060e2282a8637bb0e02888329",
    "facts": [
     {
      "id": "ACCRUE.raise",
@@ -10631,7 +10631,7 @@
    "mint": "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta",
    "symbol": "TSET",
    "name": "Tset",
-   "hash": "4e85274b645c0cab0248e4164ca1eae76d6c85a1472eacef9747b114d7c05be4",
+   "hash": "0c007dc4701dbc8e957ecbc21af1c2e4ce29a985b4c6d180db8326aaf47d130d",
    "facts": [
     {
      "id": "TSET.raise",
@@ -10730,7 +10730,7 @@
    "mint": "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta",
    "symbol": "PREDICT",
    "name": "PREDICT",
-   "hash": "44e368865150e061ed650e936c26efc61fc3e874e7c66b36425563f24d6cb3c0",
+   "hash": "d76cdaf7fc008c58008713768ec0bd60a11ae57bf93df1b664dec2abc30a4220",
    "facts": [
     {
      "id": "PREDICT.raise",
@@ -10920,7 +10920,7 @@
    "mint": "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta",
    "symbol": "GANG",
    "name": "The Syndicate",
-   "hash": "106148d990670ddb73d3b5dee36978c3394014dad5469c7e135a23681462d958",
+   "hash": "806309db2861ef523768b86f121c5bdaa149f4dec992be1e2978f7f4c18e5eb8",
    "facts": [
     {
      "id": "GANG.raise",
@@ -11061,7 +11061,7 @@
    "mint": "5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta",
    "symbol": "KREW",
    "name": "MimiKrew",
-   "hash": "a11c1263037bf4591e52a25f12ce3a5ed80c627a36aa29d8049ce6306f10eb49",
+   "hash": "be00b56e0bc13765f0371d88e9654a883f55949235176c5953b7614a78a8e0bb",
    "facts": [
     {
      "id": "KREW.raise",
@@ -11205,7 +11205,7 @@
    "mint": "95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta",
    "symbol": "ORENDAL",
    "name": "Orendal",
-   "hash": "72f31b9213322cae320909f472ad1c58fb7cf139b8173f97ee6ab235d6724aa3",
+   "hash": "138953f6e9027b3ada760b840ae18ca275edb571cd8aac186782e5425a257961",
    "facts": [
     {
      "id": "ORENDAL.raise",
@@ -11362,7 +11362,7 @@
    "mint": "2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta",
    "symbol": "DRAWUP",
    "name": "DRAWUP",
-   "hash": "7e8fba98315acfdc41dfcdee4eaa0f1c23ed276d1266bd213d62f7fb4c8e0dbe",
+   "hash": "df295d3cdf61ee81a47b3c4feb464d1e822c4cf7b6ca10234b5794b9ca50a9d8",
    "facts": [
     {
      "id": "DRAWUP.raise",
@@ -11504,7 +11504,7 @@
    "mint": "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta",
    "symbol": "POKER",
    "name": "The Inner Table",
-   "hash": "2024cc8b9ca8930e1b3aa904b04019bff8b631d683ef34e02839917e45bf653a",
+   "hash": "d36e82c13b8f6bc7c362ac5d6349509c2045bd5424bc50cc24a42b5994fafac6",
    "facts": [
     {
      "id": "POKER.raise",
@@ -11631,7 +11631,7 @@
    "mint": "JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta",
    "symbol": "COPE",
    "name": "Cope",
-   "hash": "5fb045ffc872a87da49695980195d051e0f82fe87e1c6e66e54dd718fa8c6789",
+   "hash": "b341e6e422d95b06925802d29c39834d8662e2def8ede634c953e7f619e39de0",
    "facts": [
     {
      "id": "COPE.raise",
@@ -11758,7 +11758,7 @@
    "mint": "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta",
    "symbol": "SAT",
    "name": "SAT",
-   "hash": "1cf26672e30a639517799aae9331e393d9cb47b1a26a1e4f87f738b8dc739a26",
+   "hash": "7bfc8e8a300c1d5a716c015855a48f4635e2188209f4c8c99a452ec3a95dfe36",
    "facts": [
     {
      "id": "SAT.raise",
@@ -11887,7 +11887,7 @@
    "mint": "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta",
    "symbol": "FINAL",
    "name": "Final",
-   "hash": "a8c66f55e857397efa0584074a2a12b5571a8a16670786d821bb642e136c545f",
+   "hash": "423e539f4f2f94a175f5fe9a9066c80cfa85da0d4e304d37769a1d5c24f70dcb",
    "facts": [
     {
      "id": "FINAL.raise",
@@ -12028,7 +12028,7 @@
    "mint": "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta",
    "symbol": "MORI",
    "name": "Mori Finance",
-   "hash": "b1680078398d97d11e458c8dcd157453fa4b6f4ef1e454c6d28c31ca008fb5c5",
+   "hash": "8bd349f484236ba74e8ff5a8ff4678a2e9f31f52d05236d08aa67a35b8d48050",
    "facts": [
     {
      "id": "MORI.raise",
@@ -12155,7 +12155,7 @@
    "mint": "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta",
    "symbol": "DFD",
    "name": "DeFi Drones",
-   "hash": "1fc4ee4b4a3c7e024f28a18ed28d32dc573ac81d874a90c5fc175b8367bb2297",
+   "hash": "2b0df46316d5b81a802c6bf8fc0b13fa164e57fc7d943b126c475b7f54a129bd",
    "facts": [
     {
      "id": "DFD.raise",

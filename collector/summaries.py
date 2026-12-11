@@ -8,15 +8,19 @@ then shows only the facts. There is no second call that "repairs" an answer.
 
 Rules checked here (each has a test that failed before the rule existed):
   (a) every sentence cites at least one fact id, and every id it cites exists for this item;
-  (b) every checkable token in the text (numbers with $, %, k/M/B; base58 addresses; all-caps tickers; number words) lies inside an
+  (b) every checkable token in the text (numbers with $, %, k/M/B; base58 addresses; all-caps tickers; scale words) lies inside an
       occurrence of a display_value of a cited fact, with the edges of extract._stands_alone ("$5.1M" when the fact says "$5.05M"
-      fails; "$105" does not pass inside "$105,000");
+      fails; "$105" does not pass inside "$105,000"); a count written as a word ("Two proposals", "both passed") needs a cited
+      fact whose display_value is its digit ("2") or the word itself; "one" and names without a hyphen are not checked;
   (c) memo_quote, if given, occurs word for word in the memo and is 3 to 200 characters;
   (d) no word from FORBIDDEN (judgements and advice) in any text, the memo quote included;
   (e) a sentence that cites a fact of kind admin_move_in_time_window says "not linked" or "does not link";
   (f) lengths and counts: a proposal line is one sentence of at most 200 characters; a company report has at most 6 sentences, each
       at most 300 characters; 3 to 5 questions, each at most 200 characters and ending with "?";
-  (g) no URL, web address or domain in any text.
+  (g) no URL, web address or domain in any text;
+  (h) a question does not set one fact against another: asking why (also "what is the reason", "how come") together with when /
+      while / despite / even though / although / whereas / only / against / instead of is refused (the ZKFG question that asked
+      why the team drew less than its budget allowed).
 A part that fails is dropped alone, with its reason; the others are kept.
 
 Store: registry/ai-summaries.json. Key = item id; a new request is sent only when sha256(facts + memo + PROMPT_VERSION + MODEL)
@@ -42,7 +46,7 @@ STORE_PATH = os.path.join(ROOT, "registry", "ai-summaries.json")
 BATCH_DIR = os.path.join(ROOT, ".cache", "batches-summaries")   # git-ignored, separate from extract.py's .cache/batches
 MODEL = ex.MODEL                                                 # claude-haiku-5-5
 MODEL_NAME = "Claude Haiku 5.5"
-PROMPT_VERSION = "g5b-2026-12-11"   # g5b: ids and tickers are tokens; no digits read inside names
+PROMPT_VERSION = "g5c-2026-12-11"   # g5c: counts written as words are checked; questions must not set two facts against each other
 MAX_TOKENS = 16000          # adaptive thinking counts toward it; only used tokens are billed (as extract.py)
 EFFORT = "low"
 MAX_LINE = 200
@@ -68,6 +72,15 @@ URL_IN_TEXT_RE = re.compile(r"(?:https?://|www\.)|\b[\w-]+\.(?:com|io|fi|xyz|org
                             re.IGNORECASE)
 ADMIN_KIND = "admin_move_in_time_window"
 ADMIN_WORDS_RE = re.compile(r"\bnot linked\b|\bdoes not link\b", re.IGNORECASE)
+# A question that asks "Why X when/while/despite Y" asserts that Y should have given a different X. Live run of g5b: ZKFG, AVICI,
+# ARL and RAWR all got "Why did the team draw $400,000.00 ... when the launch budget allowed $700,000.00?" -- drawing less than the
+# budget allows is not a discrepancy. The facts never say one amount should match another, so the question is refused and the model
+# is told to ask for the information instead.
+# "why" anywhere, and the two ways of writing it without the word: the eye-check of this run found the same fault in a question
+# that did not begin with Why ("What is the reason the spending limit now allows $5,000.00 per month instead of the launch figure?"
+# -- the launch figure IS $5,000.00) and in one that held the word in the middle ("... explain why the treasury held only $0.09").
+WHY_RE = re.compile(r"\bwhy\b|\bwhat (?:is|was) the reason\b|\bhow come\b", re.IGNORECASE)
+CONTRAST_RE = re.compile(r"\b(?:when|while|despite|even though|although|whereas|only|against|instead of)\b", re.IGNORECASE)
 SENTENCE_BREAK_RE = re.compile(r"(\w*)[.!?]\s+(?=[A-Z])")
 ABBREVIATIONS = {"pte", "ltd", "inc", "co", "corp", "llc", "mr", "ms", "mrs", "dr", "st", "vs", "no", "e.g", "i.e", "approx"}
 
@@ -85,6 +98,7 @@ Rules:
 - "text" is ONE English sentence of at most 200 characters about WHAT the proposal asks for or does (from its instructions and its memo). Do NOT say whether it was paid, executed or carried out.
 - "facts" lists the id of every fact the sentence uses (at least one).
 - Every number, amount, percentage, date, wallet address and ticker in "text" must be copied exactly, character for character, from the "display_values" of a fact you list in "facts". Do not round, convert or recalculate. If you cannot say it with those exact spellings, leave the number out.
+- Write every count as digits, copied from a fact ("4 proposals", not "four proposals").
 - Never write a URL, a web address or a domain name.
 - No opinions, no judgements, no advice (for example: suspicious, risky, good, bad, recommend, should).
 - "memo_quote" is either null or a short passage (3 to 200 characters) copied character for character from the memo that shows what the proposal is about. Null if there is no memo.
@@ -96,9 +110,11 @@ Answer with ONE JSON object: {"report": [{"text": string, "facts": [fact ids]}],
 
 Rules:
 - "report": at most 6 sentences, each one plain English sentence of at most 300 characters, saying what the facts show: the raise, the treasury and team budget, the market, the team, the public code, the proposals and what was done with them.
-- "questions": 3 to 5 questions an investor could ask the team because of these facts, each at most 200 characters and ending with "?". Questions ask for information; they are not opinions.
+- "questions": 3 to 5 questions an investor could ask the team because of these facts, each at most 200 characters and ending with "?". A question asks for information the facts do not give, and it begins with What, Which, How, When, Who, or "Can the team explain". Do not ask a question a fact already answers. Do not take anything for granted that no fact states.
+- Never set two amounts against each other ("Why did the team draw X when the budget allowed Y?"). Drawing less than a budget allows, or paying the recipient a fact already names, is not a discrepancy. Ask about one amount at a time, unless a fact itself says that one figure is above another (a percentage over 100%, for instance). Do not write "only", "instead of", "despite" or "even though" about a figure: the facts give the figure, not what it should have been.
 - Each sentence and each question lists in "facts" the id of every fact it uses (at least one).
 - Every number, amount, percentage, date, wallet address and ticker in a text must be copied exactly, character for character, from the "display_values" of a fact listed in that same item's "facts". Do not round, add up, convert or recalculate. If you cannot say it with those exact spellings, leave the number out.
+- Write every count as digits, copied from a fact ("4 proposals", not "four proposals"; "2 of them", not "both of them").
 - A sentence that uses a fact of kind "admin_move_in_time_window" must say that the chain does not link the movement to a proposal (use the words "not linked" or "does not link").
 - Never write a URL, a web address or a domain name.
 - No opinions, no judgements, no advice (for example: suspicious, risky, good, bad, strong, weak, recommend, should).
@@ -187,16 +203,35 @@ def occurrences(value, text):
     return spans
 
 
-def checkable_tokens(text):
-    """(start, end, token) of every token rule (b) checks."""
-    return [(a, b, tok) for a, b, tok, rx in fx.token_spans(text)
+def _checkable(text):
+    """(start, end, token, regex) of every token rule (b) checks."""
+    return [(a, b, tok, rx) for a, b, tok, rx in fx.token_spans(text)
             if not (rx is fx.TICKER_RE and tok.lstrip("$") in COMMON_CAPS)]
 
 
+def checkable_tokens(text):
+    """(start, end, token) of every token rule (b) checks."""
+    return [(a, b, tok) for a, b, tok, rx in _checkable(text)]
+
+
 def uncovered_tokens(text, cited):
-    """Tokens of `text` not inside an occurrence of a display_value of the cited facts (rule b)."""
+    """Tokens of `text` not covered by the cited facts (rule b).
+
+    A token is covered when it lies inside an occurrence of a display_value of a cited fact. A count written as a word
+    ("Two proposals", "both passed") is covered instead when a cited fact has a display_value equal to its digit ("2") or to
+    the word itself (a memo that spells it out): the count is the same claim as the digit, written differently."""
     spans = [s for f in cited for v in f["display_values"] for s in occurrences(v, text)]
-    return [tok for a, b, tok in checkable_tokens(text) if not any(s <= a and b <= e for s, e in spans)]
+    values = {v.strip().lower() for f in cited for v in f["display_values"]}
+    bad = []
+    for a, b, tok, rx in _checkable(text):
+        if any(s <= a and b <= e for s, e in spans):
+            continue
+        if rx is fx.COUNT_WORD_RE:
+            word = tok.lower()
+            if word in values or str(fx.COUNT_WORDS[word]) in values:
+                continue
+        bad.append(tok)
+    return bad
 
 
 def check_text(text, fact_ids, facts_by_id, max_len, one_sentence=False, question=False):
@@ -214,6 +249,10 @@ def check_text(text, fact_ids, facts_by_id, max_len, one_sentence=False, questio
         return "more than one sentence"
     if question and not text.endswith("?"):
         return "a question must end with ?"
+    if question and WHY_RE.search(text):
+        m = CONTRAST_RE.search(text)
+        if m:
+            return f'a "Why ... {m.group(0).lower()} ..." question sets one fact against another; ask for the information instead'
     if URL_IN_TEXT_RE.search(text):
         return "contains a URL or domain"
     m = FORBIDDEN_RE.search(text)

@@ -187,6 +187,110 @@ def test_every_fact_carries_its_proposal_id_or_ticker():
 
 
 
+# --- rule (b), g5c: counts written as words --------------------------------------------------------------------------------
+
+COUNTS = {**COMPANY, "facts": COMPANY["facts"] + [F("RNGR.proposals", "proposals", ["RNGR", "4", "2"])]}
+
+
+@pytest.mark.parametrize("text,digit,ok", [
+    ("Four proposals of RNGR were launched for trading.", "4", True),
+    ("Four proposals of RNGR were launched for trading.", "3", False),
+    ("Both proposals of RNGR passed.", "2", True),
+    ("Both proposals of RNGR passed.", "3", False),
+    ("Twelve proposals of RNGR were launched for trading.", "12", True),
+    ("Twelve proposals of RNGR were launched for trading.", "11", False),
+])
+def test_a_count_written_as_a_word_needs_the_digit_in_a_fact(text, digit, ok):
+    item = {**COMPANY, "facts": COMPANY["facts"] + [F("RNGR.proposals", "proposals", ["RNGR", digit])]}
+    parsed = {"report": [{"text": text, "facts": ["RNGR.proposals"]}], "questions": GOOD_Q}
+    out, rej = sm.verify(parsed, item)
+    if ok:
+        assert out["report"] and rej == []
+    else:
+        assert out["report"] == [] and "not in the cited facts" in rej[0]["reason"]
+
+
+def test_the_word_itself_in_a_fact_is_enough():
+    """A memo that spells the count out gives the word as a display_value, so the model may copy the word."""
+    item = {**COMPANY, "facts": COMPANY["facts"] + [F("RNGR.memo", "memo", ["RNGR", "two"])]}
+    parsed = {"report": [{"text": "The memo of RNGR names two signers.", "facts": ["RNGR.memo"]}], "questions": GOOD_Q}
+    out, rej = sm.verify(parsed, item)
+    assert out["report"] and rej == []
+
+
+def test_one_is_not_checked_and_the_laso_line_passes():
+    """'one' describes instead of counting: the real LASO-1 line (live run of g5b) must keep passing."""
+    item = next(i for i in fx.all_items() if i["id"] == "LASO-1")
+    text = "LASO-1 asks the LASO multisig to remove one spending limit and add another spending limit."
+    out, rej = sm.verify(line(text, facts=("LASO-1.programs",)), item)
+    assert rej == [] and out["line"]["text"] == text
+    item = next(i for i in fx.all_items() if i["id"] == "FUTARDIO-1")
+    text = ("FUTARDIO-1 authorizes a token burn, a reduction in monthly allowance and a one time payment for a "
+            "Dexscreener/Jupiter update.")
+    out, rej = sm.verify(line(text, facts=("FUTARDIO-1.memo", "FUTARDIO-1.state")), item)
+    assert rej == []
+
+
+@pytest.mark.parametrize("text,tokens", [
+    ("Two proposals and both of them", ["Two", "both"]),
+    ("one payment and twenty-one others", []),            # 'one' is never checked; 'twenty-one' is not matched at all
+    ("half of the twice-paid 5 USDC", ["half", "twice", "5", "USDC"]),
+])
+def test_which_words_are_counted(text, tokens):
+    assert sorted(t for a, b, t in sm.checkable_tokens(text)) == sorted(tokens)
+
+
+# --- rule (h), g5c: a question does not set one fact against another -------------------------------------------------------
+
+def test_a_why_when_question_is_rejected():
+    """The real ZKFG question of the g5b run: drawing less than the budget allows is not a discrepancy."""
+    q = {"text": "Why did the team draw $8M when the launch budget allowed $8M?", "facts": ["RNGR.raise"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
+    assert len(out["questions"]) == 2 and 'sets one fact against another' in rej[0]["reason"]
+
+
+def test_the_umbra_question_passes():
+    """The question the check must NOT touch: it asks for an explanation of one amount, with the fact's own wording."""
+    q = {"text": ("Can the team explain the $5.05M of USDC moved by an admin key after a passed vote, given the chain does not "
+                  "link it to a proposal?"), "facts": ["RNGR.admin_after_vote"]}
+    item = {**COMPANY, "facts": COMPANY["facts"] + [F("RNGR.admin_after_vote", "admin_move_in_time_window", ["$5.05M", "USDC", "RNGR"])]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, item)
+    assert len(out["questions"]) == 3 and rej == []
+
+
+@pytest.mark.parametrize("word", ["when", "while", "despite", "even though", "although", "whereas", "only", "against"])
+def test_every_contrast_word_after_why(word):
+    q = {"text": f"Why did the team draw $8M {word} the raise?", "facts": ["RNGR.raise"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
+    assert len(out["questions"]) == 2 and word in rej[0]["reason"]
+
+
+@pytest.mark.parametrize("text", [
+    # found by reading all 148 questions of the g5c run: the same fault without the word Why at the start
+    "What is the reason the spending limit now allows $8M per month instead of the launch figure?",
+    "Can the team explain why the DAO treasury held only $8M USDC?",
+])
+def test_the_fault_is_caught_without_why_at_the_start(text):
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [{"text": text, "facts": ["RNGR.raise"]}]}, COMPANY)
+    assert len(out["questions"]) == 2 and "sets one fact against another" in rej[0]["reason"]
+
+
+@pytest.mark.parametrize("text", [
+    "Why was no proposal of this DAO launched for trading?",
+    "Can the team explain why no GitHub release was published since the raise?",
+    "What is the reason the $8M was raised?",
+])
+def test_a_why_question_without_a_contrast_passes(text):
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [{"text": text, "facts": ["RNGR.raise"]}]}, COMPANY)
+    assert len(out["questions"]) == 3 and rej == []
+
+
+def test_a_plain_why_question_still_passes():
+    q = {"text": "Why does the team hold $8M in its treasury?", "facts": ["RNGR.raise"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
+    assert len(out["questions"]) == 3 and rej == []
+
+
 # --- rule (c): memo quote --------------------------------------------------------------------------------------------------
 
 def test_memo_quote_must_be_in_the_memo():

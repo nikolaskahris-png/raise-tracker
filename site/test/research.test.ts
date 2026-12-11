@@ -41,7 +41,7 @@ test('the research file shows AI text with its facts\' links and the notice, and
   const html = researchFileSection(ctx, 'M', research('h1', 'h1'));
   assert.match(html, />RNGR<\/a> raised <a class="fig"[^>]*>\$8M<\/a>/);
   assert.match(html, /Questions an investor could ask the team/);
-  assert.match(html, /Written by <a[^>]*>Claude Haiku 5\.5<\/a> on <time[^>]*>11 Dec 2026<\/time> from the facts linked; every number checked by code; no opinion\./);
+  assert.match(html, /Written by <a[^>]*>Claude Haiku 5\.5<\/a> on <time[^>]*>11 Dec 2026<\/time> from the facts linked; its values are checked by code against them \(<a href="\/methodology\/#ai">what is checked<\/a>\); no opinion\./);
   assert.match(html, /raise ↗/); // the links after a sentence, put by code from its fact ids
   assert.deepEqual(unsourcedDigits(main(html)), []);
 });

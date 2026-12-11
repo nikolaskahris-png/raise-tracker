@@ -128,7 +128,16 @@ NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])[$€£]?\d(?:[\d,.]*\d)?(?:\s?(?:%|[k
 ADDRESS_RE = re.compile(r"(?<![A-Za-z0-9])[1-9A-HJ-NP-Za-km-z]{32,44}(?![A-Za-z0-9])")
 TICKER_RE = re.compile(r"(?<![A-Za-z0-9$])\$?[A-Z][A-Z0-9]{1,11}(?![A-Za-z0-9])")
 URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)   # links inside a memo: never opened, and never a source of allowed tokens
-NUMBER_WORD_RE = re.compile(r"\b(?:hundred|thousand|million|billion|trillion|dozen)s?\b", re.IGNORECASE)
+# Scale words and fractions: they pass only when a cited fact spells them out itself ("$1.4 million" in a display_value, a memo).
+NUMBER_WORD_RE = re.compile(r"\b(?:hundred|thousand|million|billion|trillion|dozen|half|twice|thrice)s?\b", re.IGNORECASE)
+# Counts written as words (g5c): "Two proposals", "all four Passed", "both passed". They pass only when a cited fact has a
+# display_value equal to the digit ("4") or to the word itself (a memo). "one" is NOT here: it describes instead of counting
+# ("remove one spending limit", "one time payment"), so checking it would reject true lines. "twenty-one" and anything above
+# twenty is not matched at all, and so not checked.
+COUNT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+               "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17,
+               "eighteen": 18, "nineteen": 19, "twenty": 20, "both": 2}
+COUNT_WORD_RE = re.compile(r"(?<![-\w])(?:" + "|".join(sorted(COUNT_WORDS, key=len, reverse=True)) + r")(?![-\w])", re.IGNORECASE)
 
 
 # A proposal id: letters and digits, a hyphen, a number ('ZKFG-5', '8PHuBBwq-1'). Checked as ONE token, so the digits inside it
@@ -152,12 +161,12 @@ def _name_runs(text):
 
 def token_spans(text):
     """(start, end, token, regex) of every checkable token of `text`: proposal ids, addresses, numbers (not inside an id or a name
-    run), tickers (not inside an id) and number words."""
+    run), tickers (not inside an id), scale words and counts written as words."""
     ids = [(m.start(), m.end()) for m in ID_RE.finditer(text)]
     runs = _name_runs(text)
     inside = lambda a, b, spans: any(s <= a and b <= e for s, e in spans)
     out = [(a, b, text[a:b], ID_RE) for a, b in ids]
-    for rx in (ADDRESS_RE, NUMBER_RE, TICKER_RE, NUMBER_WORD_RE):
+    for rx in (ADDRESS_RE, NUMBER_RE, TICKER_RE, NUMBER_WORD_RE, COUNT_WORD_RE):
         for m in rx.finditer(text):
             a, b = m.start(), m.end()
             if inside(a, b, ids) or (rx is NUMBER_RE and inside(a, b, runs)):
