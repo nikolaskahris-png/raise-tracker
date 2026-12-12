@@ -1,4 +1,5 @@
 import { publicCodeSection } from './code.ts';
+import { teamSection } from './team.ts';
 import { addrUrl, chip, date, duration, esc, fig, label, txUrl } from '../fig.ts';
 import { fmtInt, fmtPrice, fmtUsd, microToDecimal, pct, ratio, sum, type Micro } from '../money.ts';
 import { addr, page, url, type Ctx } from '../layout.ts';
@@ -374,9 +375,8 @@ function terms(ctx: Ctx, c: Company): string {
 </div>
 <div class="card" style="flex:1 1 420px;padding:24px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:18px">Founders and GitHub</div><span class="badge b-d">Not claimed yet</span></div>
-<p class="soft" style="font-size:14px;line-height:1.6">This section is filled in only by the founders themselves. They claim this page and add their GitHub, past projects and who is on the team. Each link is verified before it is shown, and anything not yet verified carries the pending mark.</p>
+<p class="soft" style="font-size:14px;line-height:1.6">The founders can claim this page to add their GitHub and past projects, or to correct the <a href="#team">Team</a> section. Each link is verified before it is shown, and anything not yet verified carries the pending mark.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-<div class="ph">Team members<br><span style="color:#111;font-weight:500">Not claimed</span></div>
 <div class="ph">GitHub, confirmed by the team<br><span style="color:#111;font-weight:500">Not claimed</span></div>
 <div class="ph">Past projects<br><span style="color:#111;font-weight:500">Not claimed</span></div>
 </div>
@@ -419,6 +419,7 @@ export function companyPage(ctx: Ctx, site: Site, c: Company): string {
     header(ctx, c, t ? t.flows.length : null),
     stats(ctx, c),
     market(c),
+    teamSection(ctx, c.team),
     publicCodeSection(ctx, c),
     researchFileSection(ctx, c.raise.mint, research),
     c.name.kind === 'onchain' ? askedDoneSection(ctx, c.name.symbol, research, symbolOfMint) : '',

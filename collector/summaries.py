@@ -92,6 +92,11 @@ URL_IN_TEXT_RE = re.compile(r"(?:https?://|www\.)|\b[\w-]+\.(?:com|io|fi|xyz|org
                             re.IGNORECASE)
 ADMIN_KIND = "admin_move_in_time_window"
 ADMIN_WORDS_RE = re.compile(r"\bnot linked\b|\bdoes not link\b", re.IGNORECASE)
+# What a team says on its metadao.fi company page is its own word, never checked (facts.team_facts, DECISIONS.md 2026-12-12). A text
+# that cites it must say so: "says", "said", "states", "stated", "according to". Without this a sentence could turn "the team says it
+# is backed by X" into "X backs the team".
+TEAM_SAYS_KIND = fx.TEAM_SAYS_KIND
+TEAM_SAYS_WORDS_RE = re.compile(r"\b(?:says?|said|states?|stated|according to)\b", re.IGNORECASE)
 # Rule (i). The fact "The spending limit allows the same monthly amount the launch budget set: $X, and no change to the limit has
 # been recorded since launch" gives two equal amounts and an empty change history (facts.limit_changes reads the limit account's
 # whole history, so "recorded" is complete); what it does NOT give is the word for a movement, in any tense. 26 of the 30 companies
@@ -442,6 +447,8 @@ def check_text(text, fact_ids, facts_by_id, max_len, one_sentence=False, questio
     cited = [facts_by_id[i] for i in fact_ids]
     if any(f["kind"] == ADMIN_KIND for f in cited) and not ADMIN_WORDS_RE.search(text):
         return 'cites an admin-key movement without "not linked" / "does not link"'
+    if any(f["kind"] == TEAM_SAYS_KIND for f in cited) and not TEAM_SAYS_WORDS_RE.search(text):
+        return 'cites what the team says on its metadao.fi page without saying that the team says it ("says", "stated", "according to")'
     if speaks_of_equal_limit(text, cited, facts_by_id):
         same = [f for f in facts_by_id.values() if f["kind"] == LIMIT_SAME_KIND]
         w = limit_change_word(text, other_values=[v for f in cited if f["kind"] != LIMIT_SAME_KIND for v in f["display_values"]],

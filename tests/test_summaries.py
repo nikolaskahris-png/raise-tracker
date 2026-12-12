@@ -80,7 +80,8 @@ def test_real_data_facts():
     items = fx.all_items()
     props = [i for i in items if i["kind"] == "proposal"]
     comps = [i for i in items if i["kind"] == "company"]
-    assert len(props) == 123 and len(comps) == 34
+    # 35 companies since the scan of 2026-12-11T22:23Z: GARDEN (Gardenly) completed its raise on 11 Dec 2026, 19:04 UTC.
+    assert len(props) == 123 and len(comps) == 35
     assert all(f["url"].startswith(("https://", "site:company/")) for i in items for f in i["facts"])
     by = {i["id"]: i for i in props}
     assert "RNGR-1" not in by                                                   # Draft = not_launched
@@ -789,12 +790,13 @@ def test_a_limit_that_is_not_monthly_is_not_merged():
 
 
 def test_the_real_data_counts_equal_different_and_missing_limits():
-    """Measured on the repository's files (the review of PR #50 counted the same): 26 equal, 4 different, 2 with no limit."""
+    """Measured on the repository's files (the review of PR #50 counted the same): 26 equal, 4 different, 2 with no limit.
+    27 equal since GARDEN completed its raise (11 Dec 2026): launch budget $5,000.00, a monthly limit of $5,000.00, no change."""
     comps = [i for i in fx.all_items() if i["kind"] == "company"]
     same = [i for i in comps if any(f["kind"] == fx.LIMIT_SAME_KIND for f in i["facts"])]
     differ = [i for i in comps if any(f["id"].endswith(".limit_now") for f in i["facts"])]
     launch_only = [i for i in comps if any(f["id"].endswith(".budget_at_launch") for f in i["facts"])]
-    assert len(same) == 26
+    assert len(same) == 27
     assert {i["symbol"] for i in differ} == {"UMBRA", "FUTARDIO", "LASO", "LFOWN"}
     assert {"ZKFG", "PAYS"} <= {i["symbol"] for i in launch_only}
     assert not [i for i in comps if len([f for f in i["facts"] if f["id"].endswith((".limit_same", ".limit_now",
@@ -900,10 +902,11 @@ def test_amounts_that_differ_with_no_recorded_change_claim_no_date():
 
 
 def test_the_real_data_gives_every_equal_limit_the_recorded_clause_and_every_other_a_date():
-    """Measured on the repository's files: 26 companies with equal amounts and an empty history, 4 with a recorded change."""
+    """Measured on the repository's files: 27 companies with equal amounts and an empty history (26 before GARDEN completed its
+    raise on 11 Dec 2026), 4 with a recorded change."""
     comps = [i for i in fx.all_items() if i["kind"] == "company"]
     same = [f for i in comps for f in i["facts"] if f["kind"] == fx.LIMIT_SAME_KIND]
-    assert len(same) == 26
+    assert len(same) == 27
     assert all("no change to the limit has been recorded since launch." in f["text"] for f in same)
     differ = {i["symbol"]: f for i in comps for f in i["facts"] if f["id"].endswith(".limit_now")}
     assert set(differ) == {"UMBRA", "FUTARDIO", "LASO", "LFOWN"}
