@@ -155,17 +155,30 @@ test('no AI entry at all says the text has not been written yet', () => {
   assert.match(askedDoneSection(ctx, 'RNGR', none, new Map()), /has not been written yet/);
 });
 
-// g5g: the methodology must say exactly what the code refuses -- no more and no less (item 2 of the session, from the review of
-// PR #51, which found the page claiming more than collector/summaries.py checks).
-test('the methodology names every word the limit rule refuses, its scope, and the five concepts checked in a question', () => {
+// g5g/g5h: the methodology must say exactly what the code refuses -- no more and no less (the reviews of PR #51 and PR #52 found
+// the page claiming more than collector/summaries.py checks, and not naming its exceptions).
+test('the methodology names every word the limit rule refuses, its scope, its exceptions, and that it is a list of words', () => {
   const html = methodologyAi(ctx);
-  for (const w of ['changed', 'increased', 'decreased', 'reduced', 'lowered', 'adjusted', 'revised', 'moved', 'rose', 'higher',
-                   'up from', 'no longer', 'originally', 'used to', 'raised', 'now', 'unchanged', 'stayed', 'never']) {
+  for (const w of ['changed', 'increased', 'decreased', 'reduced', 'lowered', 'adjusted', 'revised', 'doubled', 'cut', 'moved', 'rose',
+                   'grew', 'higher', 'updated', 'modified', 'lifted', 'reset', 'amended', 'up from', 'no longer', 'originally',
+                   'initially', 'used to', 'raised', 'now', 'currently', 'unchanged', 'stayed', 'remained', 'never',
+                   'stepped', 'scaled', 'ramped']) {
     assert.ok(html.includes(w), `the methodology does not name "${w}"`);
   }
   assert.match(html, /no change to the limit has been recorded since launch/);
   assert.match(html, /whole signature history of the limit account/);
-  assert.match(html, /a text that speaks of a limit at all/);
+  // the gate: the fact cited (whatever the limit is called), or another fact and the word "limit"
+  assert.match(html, /every sentence or question that cites it, whatever it calls the limit/);
+  assert.match(html, /cites another fact but has the word "limit" in it/);
+  // the exceptions, each named, and the one that is NOT an exception any more
+  assert.match(html, /the fact's own words "no change to the limit has been recorded" \(no other "no change" or "any\s+change"/);
+  for (const e of ['"what ... changed"', '"the treasury now holds ..."', '"a lower amount than"', '"moved through"',
+                   '"the team raised" and then the amount']) {
+    assert.ok(html.includes(e), `the methodology does not name the exception ${e}`);
+  }
+  assert.match(html, /This is a list of words, not an understanding of the sentence/);
+  assert.match(html, /can miss a way nobody has written yet/);
+  assert.doesNotMatch(html, /within 6 words/);
   assert.match(html, /date and approval path of the last recorded change/);
   for (const c of ['an audit', 'a milestone', 'a roadmap', 'a KPI', 'a partnership']) assert.ok(html.includes(c), c);
   // and it no longer claims that NO code checks what a question may ask about

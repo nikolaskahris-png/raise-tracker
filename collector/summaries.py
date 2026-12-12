@@ -24,11 +24,14 @@ Rules checked here (each has a test that failed before the rule existed):
   (h) a question does not set one fact against another: asking why (also "what is the reason", "how come") together with when /
       while / despite / even though / although / whereas / only / against / instead of is refused (the ZKFG question that asked
       why the team drew less than its budget allowed);
-  (i) a text that cites the fact "the spending limit allows the same monthly amount the launch budget set, and no change to the
-      limit has been recorded since launch" does not speak of that limit having moved -- or of its never having moved
-      (chang*, increas*, decreas*, reduc*, lower*, adjust*, revis*, mov(e|ed|es|ing), rose, higher, "up from", "<set|moved|went>
-      up", "no longer", originally, "used to", unchanged, stayed, never, "now", and rais* with two exceptions), and only where
-      that word stands within 6 words of a "limit" in the same text;
+  (i) a text of an item that has the fact "the spending limit allows the same monthly amount the launch budget set, and no change
+      to the limit has been recorded since launch" -- a text that cites that fact (checked whole, whatever it calls the limit), or
+      cites another fact and has the word "limit" in it -- does not speak of that limit having moved, or of its never having moved:
+      a word of CHANGE_WORDS_RE, or rais*, anywhere in the text is refused unless one of six narrow exceptions covers that one
+      occurrence (the fact's own words "no change to the limit has been recorded"; "what ... changed" in a clause that does not
+      name the limit; "now" of another cited fact's figure; "a lower amount than"; "moved through"; the money of the raise). It is
+      a LIST OF WORDS and can miss a phrasing nobody has written yet; the comment above CHANGE_WORDS_RE gives the list and the
+      exceptions word for word;
   (j) a question does not ask about an audit, a milestone, a roadmap, a KPI or a partnership unless a fact it cites mentions it.
 A part that fails is dropped alone, with its reason; the others are kept.
 
@@ -89,60 +92,136 @@ URL_IN_TEXT_RE = re.compile(r"(?:https?://|www\.)|\b[\w-]+\.(?:com|io|fi|xyz|org
                             re.IGNORECASE)
 ADMIN_KIND = "admin_move_in_time_window"
 ADMIN_WORDS_RE = re.compile(r"\bnot linked\b|\bdoes not link\b", re.IGNORECASE)
-# A text that cites the fact "The spending limit allows the same monthly amount the launch budget set: $X, and no change to the
-# limit has been recorded since launch" may not speak of that limit having moved -- in either direction. The fact gives two equal
-# amounts and an empty change history (facts.limit_changes reads the limit account's whole history, so "recorded" is complete);
-# what it does NOT give is the word for a movement, in any tense. 26 of the 30 companies with a treasury are in this case. The
-# live run of g5e wrote four questions that claimed a change the data does not show: ARL "how was it changed to $1,650.00 per
-# month", COPE "Why was the spending limit changed to $5,000.00 per month after the launch budget was set", SOLO "Who approved the
-# spending limit change to $100,000.00 per month", AVICI "the spending limit that now allows $100,000.00 per month".
+# Rule (i). The fact "The spending limit allows the same monthly amount the launch budget set: $X, and no change to the limit has
+# been recorded since launch" gives two equal amounts and an empty change history (facts.limit_changes reads the limit account's
+# whole history, so "recorded" is complete); what it does NOT give is the word for a movement, in any tense. 26 of the 30 companies
+# with a treasury are in this case. The live run of g5e wrote four questions that claimed a change the data does not show: ARL "how
+# was it changed to $1,650.00 per month", COPE "Why was the spending limit changed to $5,000.00 per month after the launch budget
+# was set", SOLO "Who approved the spending limit change to $100,000.00 per month", AVICI "the spending limit that now allows
+# $100,000.00 per month".
 #
-# The word list is wide on purpose (the review of PR #51 found the first list easy to walk around: "moved up", "rose", "adjusted",
-# "revised", "no longer", "originally", "used to"). It holds both the words that claim a movement and the words that claim there
-# was none ("unchanged", "stayed", "never"): the fact says no change has been RECORDED, and the code will not let a text drop that
-# word and promise a reader the limit never moved. The cost is a true sentence refused now and then ("The team has never drawn
-# from its spending limit"); a refused sentence is simply not shown, while a published claim nothing supports cannot be taken back.
+# WHICH TEXTS (one gate, g5h; reviews of PR #51 M2 and of PR #52 point 1). The rule checks a text of an item that HAS such a fact
+# (proposal items never do; 26 company items do) when the text either cites that fact, or has the word "limit" / "limits" /
+# "limit's" in it. The first arm checks every word of the text, also when it calls the limit something else ("How was the monthly
+# allowance changed to $1,650.00?" -- PR #52 let that through because it looked for the word "limit" first). The second arm stops
+# a text that cites another fact of the same company and says the same thing ("Why was the spending limit changed after the launch
+# budget was set?" citing the balance). A company whose amounts differ has no such fact, so its texts are not checked here: its
+# own fact says "now", both amounts and the last recorded change.
 #
-# "now" stays in the list for the same reason as before: with equal amounts it sets the present figure against an earlier one that
-# no fact gives. Where the two amounts DO differ, the fact itself says "now", both figures and the date of the last recorded
-# change -- and it is not this fact, so the rule does not touch a text that cites it.
+# WHAT IS REFUSED: a word of CHANGE_WORDS_RE anywhere in the text, or rais* (below), unless one of the exceptions below covers
+# that one occurrence. The list holds the words that claim a movement and the words that claim there was none ("unchanged",
+# "stayed", "remained", "never"): the fact says no change has been RECORDED, and a text may not drop that word and promise a reader
+# the limit never moved. "now" and "currently" set the present figure against an earlier one no fact gives; "originally" and
+# "initially" the reverse. The cost is a true sentence refused now and then; a refused sentence is simply not shown, while a
+# published claim nothing supports cannot be taken back.
 #
-# The rule only fires when the text speaks of a limit at all: a word "limit" / "limits" / "limit's" in it. That is the fix the
-# review of PR #51 asked for (M3): "Can the team explain what changed after the 4 proposals failed?" was refused for the word
-# "changed", which said nothing about any limit. The review proposed a window of 6 words between the two words instead; measured,
-# that window lets the real ARL question of the g5e run through -- "What is the spending limit's monthly amount after the launch
-# budget, and how was it changed to $1,650.00 per month?" has 11 words between "limit's" and "changed" -- so the scope is the whole
-# text. Every text this rule sees is one sentence (rule f), so "in the text" and "in the same sentence" are the same thing here.
+# THIS IS A LIST OF WORDS. It refuses the ways of saying "the limit moved" that the live runs and the reviews of PR #51 and PR #52
+# found, and it can miss a phrasing nobody has written yet. Nothing here understands the sentence. The methodology page and
+# DECISIONS.md say so in public. (Decision of 12/12/2026: the list is closed with the words of the review of PR #52, and no further
+# word is added to it before the application.)
 LIMIT_SAME_KIND = fx.LIMIT_SAME_KIND
 CHANGE_WORDS_RE = re.compile(
-    r"\b(?:chang|increas|decreas|reduc|lower|adjust|revis)\w*"       # changed, increase, adjusted, revised, ...
-    r"|\bmov(?:e|es|ed|ing)\b"                                       # moved, moves (not "movement of USDC", which is a flow)
-    r"|\b(?:rose|higher|originally|unchanged|stayed|never|now)\b"
+    r"\b(?:chang|increas|decreas|reduc|lower|adjust|revis|doubl|cut)\w*"     # changed, increase, adjusted, doubling, cutting, ...
+    r"|\bmov(?:e|es|ed|ing)\b"                                               # moved, moves ("movement" is not in the list)
+    r"|\b(?:rose|grew|higher|updated|modified|lifted|reset|amended)\b"
+    r"|\b(?:originally|initially|unchanged|stayed|remained|never|now|currently)\b"
     r"|\bno longer\b|\bused to\b"
-    r"|\bup from\b|\b(?:mov\w+|adjust\w+|revis\w+|set|went|bumped|pushed) up\b",
+    r"|\bup from\b|\b(?:mov\w+|adjust\w+|revis\w+|set|went|bumped|pushed|stepped|scaled|ramped) up\b",
     re.IGNORECASE)
 # A bare "up" is NOT in the list: "The spending limit allows up to $5,000.00 a month" is true and says nothing about a movement.
-# Only "up from" and "<moved|set|went|...> up" are, which is how the live LFOWN sentence read ("up from $1.00 at launch").
+LIMIT_WORD_RE = re.compile(r"\blimit(?:'s|s)?\b", re.IGNORECASE)   # the second arm of the gate
+# The words the reviews used for the same limit. They only ever NARROW an exception below (an exception does not hold where one of
+# them stands in the clause); they never make a text pass.
+LIMIT_NOUN_RE = re.compile(r"\b(?:limit|allowance|cap|budget)(?:'s|s)?\b", re.IGNORECASE)
+# A clause, for the exceptions only: the text between , ; : and the words and / but / while / whereas.
+CLAUSE_BREAK_RE = re.compile(r"[,;:]|\b(?:and|but|while|whereas)\b", re.IGNORECASE)
 #
-# "rais*" is the same kind of claim ("Who raised the limit?"), but the word is also the noun of this whole site ("since the raise",
-# "the team raised $8,000,000.00"), so those two uses are left alone: a determiner before it, or an amount after it. The review of
-# PR #51 asked that the exceptions not hold while "limit" is in the same sentence, because "Was the raise of the spending limit
-# approved?" walked through the determiner exception. Applied to the determiner exception only, and to a "limit" that FOLLOWS the
-# word: "The spending limit has allowed $1,650.00 a month since the raise" is true and has "limit" in it, but before the word, not
-# after. The amount exception stays unconditional: "raised $8,000,000.00" is always the money. The cost is one true word order
-# refused -- "Since the raise the spending limit has allowed $1,650.00 a month" -- which the other order still says.
+# THE EXCEPTIONS. Each one covers one occurrence of a word, never the rest of the text; each is the narrowest form that lets
+# through a true text the reviews found refused, and each has a test on both sides.
+# (1) The fact's own words, exactly: "no change to the limit has been recorded" (case and spacing aside). The first live run of g5g
+#     refused 25 sentences that repeated the fact word for word. Nothing else with "no change" or "any change" is exempt: "The
+#     spending limit has seen no change since launch" drops "recorded", and "Any change to the spending limit was approved by an
+#     admin key" claims a change (review of PR #52, section 3). The price: a true question such as "Who decides on any future
+#     change to the $1,650.00 monthly spending limit?" is refused too.
+FACT_OWN_WORDS_RE = re.compile(r"\bno\s+change\s+to\s+the\s+limit\s+has\s+been\s+recorded\b", re.IGNORECASE)
+# (2) "what ... chang*", with at most three words between, in a clause with none of the words of LIMIT_NOUN_RE: "Can the team
+#     explain what changed after the 4 proposals failed?", "What would the team change about how it spends the $1,650.00 a
+#     month?" (review of PR #51 M3/B3). "What changed about the spending limit after launch?" is still refused.
+WHAT_BEFORE_RE = re.compile(r"\bwhat\s+(?:[A-Za-z']+\s+){0,3}$", re.IGNORECASE)
+# (3) "now" / "currently" in a clause with none of the words of LIMIT_NOUN_RE that holds a number of ANOTHER fact the text cites
+#     (not one of the equal-limit fact's): "The treasury now holds $0.05 USDC and the spending limit allows ..." -- the "now" is
+#     the balance's (review of PR #51 B1). "... and now allows $1,650.00" has no number of another fact and is refused.
+# (4) "lower" / "higher", then at most one word, then "than", with none of the words of LIMIT_NOUN_RE before it in its clause: "The
+#     team drew a lower amount than the spending limit allows" compares a draw with the limit (review of PR #51 B2). "The spending
+#     limit is higher than the launch budget" is still refused.
+COMPARE_RE = re.compile(r"(?:lower|higher)\s+(?:[A-Za-z]+\s+)?than\b", re.IGNORECASE)
+# (5) mov(e|es|ed|ing), then at most two words, then "through", with none of the words of LIMIT_NOUN_RE before it in its clause:
+#     "How much USDC has the team moved through its spending limit since launch?" is a flow (review of PR #52, section 4c).
+MOVED_THROUGH_RE = re.compile(r"\s+(?:\S+\s+){0,2}?through\b", re.IGNORECASE)
+# (6) rais*. The word is also the noun of this whole site ("since the raise", "the team raised $8,000,000.00"), so two uses pass:
+#     (a) an amount right after it, with none of the words of LIMIT_NOUN_RE before it in its clause: "The team raised $100,000.00
+#         and its spending limit allows ..." passes; "The spending limit was raised $5,000.00 per month" and "Was the spending limit
+#         raised $650.00 above the launch budget?" are refused (review of PR #51 A1, of PR #52 section 4b);
+#     (b) a determiner before it (amounts between are skipped: "the $8,000,000.00 raised"), unless the limit is its complement --
+#         "of" / "in" / "to", then at most three words, then a word of LIMIT_NOUN_RE: "Was the raise of the spending limit
+#         approved?" is refused, "Since the raise, how much has the team drawn through its spending limit?" passes.
 RAISE_RE = re.compile(r"\brais\w*", re.IGNORECASE)
 RAISE_NOUN_BEFORE = {"the", "its", "their", "this", "that", "a", "each", "every", "per", "of"}
 WORD_BEFORE_RE = re.compile(r"([A-Za-z']+)[^A-Za-z]*$")
 AMOUNT_AFTER_RE = re.compile(r"[$€£]?\d")
-LIMIT_WORD_RE = re.compile(r"\blimit(?:'s|s)?\b", re.IGNORECASE)   # "the spending limit's monthly amount" is the same word
-# "no change" and "any change" are the fact's OWN claim, so they are not a claim that the limit moved: the first live run of g5g
-# refused 25 sentences that repeated the fact word for word ("...and no change to the limit has been recorded since launch") and
-# one true question ("When will the team publish a record of any change to the $2,000.00 monthly spending limit?"). Only this noun
-# phrase is exempt, with one adjective allowed inside it ("any future change to the $15,000.00 monthly spending limit"). "has not
-# been changed" is NOT exempt: that drops the word "recorded" and promises a reader more than the fact says. Nor is any other word
-# of the list after "no" or "any" ("any future increase"), which is refused like the rest -- the model can ask it with "change".
-NO_CHANGE_RE = re.compile(r"\b(?:no|any)\s+(?:[a-z]+\s+)?changes?\b", re.IGNORECASE)
+RAISE_COMPLEMENT_RE = re.compile(r"\s+(?:of|in|to)\s+(?:\S+\s+){0,3}?(?:limit|allowance|cap|budget)(?:'s|s)?\b", re.IGNORECASE)
+
+
+def _clause(text, i):
+    """(start, end) of the clause of `text` that holds offset i (CLAUSE_BREAK_RE)."""
+    start, end = 0, len(text)
+    for m in CLAUSE_BREAK_RE.finditer(text):
+        if m.end() <= i:
+            start = m.end()
+        elif m.start() >= i:
+            end = m.start()
+            break
+    return start, end
+
+
+def _has_number_of(clause, values):
+    return any(_numeric(v) and occurrences(v, clause) for v in values)
+
+
+def limit_change_word(text, other_values=(), limit_values=()):
+    """The word in `text` that speaks of the equal spending limit having moved (or never having moved), or None -- rule (i), the
+    comment above. `other_values`: the display_values of the other facts the text cites; `limit_values`: those of the equal-limit
+    fact (exception 3). The gate (which texts are checked at all) is in check_text."""
+    text = FACT_OWN_WORDS_RE.sub(lambda m: " " * len(m.group(0)), text)   # exception 1; blanked, same length, offsets still fit
+    others = [v for v in other_values if v not in set(limit_values)]
+    for m in CHANGE_WORDS_RE.finditer(text):
+        w, (cs, ce) = m.group(0).lower(), _clause(text, m.start())
+        noun_in_clause, noun_before = LIMIT_NOUN_RE.search(text[cs:ce]), LIMIT_NOUN_RE.search(text[cs:m.start()])
+        if w.startswith("chang") and not noun_in_clause and WHAT_BEFORE_RE.search(text[cs:m.start()]):
+            continue                                                        # exception 2
+        if w in ("now", "currently") and not noun_in_clause and _has_number_of(text[cs:ce], others):
+            continue                                                        # exception 3
+        if w in ("lower", "higher") and not noun_before and COMPARE_RE.match(text, m.start()):
+            continue                                                        # exception 4
+        if re.fullmatch(r"mov(?:e|es|ed|ing)", w) and not noun_before and MOVED_THROUGH_RE.match(text, m.end()):
+            continue                                                        # exception 5
+        return m.group(0)
+    for m in RAISE_RE.finditer(text):
+        cs, _ = _clause(text, m.start())
+        if AMOUNT_AFTER_RE.match(text[m.end():].lstrip()) and not LIMIT_NOUN_RE.search(text[cs:m.start()]):
+            continue                                                        # exception 6a: "raised $8,000,000.00"
+        before = WORD_BEFORE_RE.search(text[:m.start()])
+        if before and before.group(1).lower() in RAISE_NOUN_BEFORE and not RAISE_COMPLEMENT_RE.match(text, m.end()):
+            continue                                                        # exception 6b: "since the raise"
+        return m.group(0)
+    return None
+
+
+def speaks_of_equal_limit(text, cited, facts_by_id):
+    """The gate of rule (i): the item has an equal-limit fact, and the text cites it or has the word "limit" in it."""
+    if not any(f["kind"] == LIMIT_SAME_KIND for f in facts_by_id.values()):
+        return False
+    return any(f["kind"] == LIMIT_SAME_KIND for f in cited) or bool(LIMIT_WORD_RE.search(text))
 
 
 # A question may ask only about things a fact it cites mentions. That is asked of the model in words, and checking every noun of a
@@ -162,23 +241,6 @@ def invented_word(text, cited):
             return m.group(0)
     return None
 
-
-def limit_change_word(text):
-    """The word in `text` that speaks of a spending limit having moved (or never having moved), or None (the rule above)."""
-    if not LIMIT_WORD_RE.search(text):
-        return None
-    text = NO_CHANGE_RE.sub(lambda m: " " * len(m.group(0)), text)     # blanked, same length, so every other offset still fits
-    m = CHANGE_WORDS_RE.search(text)
-    if m:
-        return m.group(0)
-    for m in RAISE_RE.finditer(text):
-        if AMOUNT_AFTER_RE.match(text[m.end():].lstrip()):
-            continue                                   # "raised $8,000,000.00": always the money
-        before = WORD_BEFORE_RE.search(text[:m.start()])
-        if before and before.group(1).lower() in RAISE_NOUN_BEFORE and not LIMIT_WORD_RE.search(text[m.end():]):
-            continue                                   # "since the raise": the money raised, and no "limit" after it
-        return m.group(0)
-    return None
 # A question that asks "Why X when/while/despite Y" asserts that Y should have given a different X. Live run of g5b: ZKFG, AVICI,
 # ARL and RAWR all got "Why did the team draw $400,000.00 ... when the launch budget allowed $700,000.00?" -- drawing less than the
 # budget allows is not a discrepancy. The facts never say one amount should match another, so the question is refused and the model
@@ -380,8 +442,10 @@ def check_text(text, fact_ids, facts_by_id, max_len, one_sentence=False, questio
     cited = [facts_by_id[i] for i in fact_ids]
     if any(f["kind"] == ADMIN_KIND for f in cited) and not ADMIN_WORDS_RE.search(text):
         return 'cites an admin-key movement without "not linked" / "does not link"'
-    if any(f["kind"] == LIMIT_SAME_KIND for f in cited):
-        w = limit_change_word(text)
+    if speaks_of_equal_limit(text, cited, facts_by_id):
+        same = [f for f in facts_by_id.values() if f["kind"] == LIMIT_SAME_KIND]
+        w = limit_change_word(text, other_values=[v for f in cited if f["kind"] != LIMIT_SAME_KIND for v in f["display_values"]],
+                              limit_values=[v for f in same for v in f["display_values"]])
         if w:
             return (f'says "{w}" of a spending limit the facts give as the same monthly amount the launch budget set, with no '
                     "change recorded since launch; no fact says that limit moved")

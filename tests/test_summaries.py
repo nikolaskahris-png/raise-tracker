@@ -912,8 +912,8 @@ def test_the_real_data_gives_every_equal_limit_the_recorded_clause_and_every_oth
     assert "8 March 2026 by an admin key" in differ["FUTARDIO"]["text"]
 
 
-# The 20 ways round the first word list. The review of PR #51 wrote them as test_g5f_gaps.py; that file is not in the repository
-# or in erevna/, so they are written again here, one phrase per word or form the review named (up/rose/adjust*/revis*/mov(e|ed)/
+# The 20 ways round the first word list, written by g5g one phrase per word or form the review of PR #51 named. (That review's own
+# test file was found later, erevna/29-tests-pr51-original.py; the 4 of its tests g5g left failing are in test_limit_rule_reviews.py) (up/rose/adjust*/revis*/mov(e|ed)/
 # higher/no longer/originally/used to/unchanged/stayed/never) and one for the "rais*" exception it asked to close.
 G5F_GAPS = [
     ("moved", "The spending limit was moved up from $1,650.00 at launch."),
@@ -948,15 +948,16 @@ def test_the_twenty_ways_round_the_first_word_list_are_refused(word, text):
 
 
 @pytest.mark.parametrize("text", [
-    # M3 of the review: a change word in a text that says nothing about any limit is not this rule's business
+    # M3 of the review of PR #51: "what ... changed" in a clause with no word for the limit (exception 2 of rule i)
     "Can the team explain what changed after the proposals failed?",
     "What changed in the team's plans after it drew $1,650.00?",
+    "What would the team change about how it spends the $1,650.00 a month?",
     # a bare "up" is not a claim about a movement
     "The spending limit allows up to $5,000.00 a month.",
     # the two "rais*" exceptions still hold
     "The spending limit has allowed $1,650.00 a month since the raise.",
     "The team raised $100,000.00 and its spending limit allows $5,000.00 a month.",
-    "The team has not moved since the raise.",
+    "The team has drawn $1,650.00 since the raise.",
 ])
 def test_a_true_text_near_the_wider_word_list_still_passes(text):
     assert sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION if text.endswith("?") else
@@ -1013,9 +1014,10 @@ def test_the_limit_rule_is_in_the_models_own_instructions():
 
 
 def test_the_scope_is_the_text_and_not_a_window_of_six_words():
-    """The review asked for a window of 6 words between the change word and "limit" (M3). Measured against the real questions of
-    the g5e run, that window lets the ARL one through: 11 words stand between "limit's" and "changed". So the scope is the text,
-    which is one sentence anyway (rule f), and the M3 fault is cured by asking for a "limit" in it at all."""
+    """The review of PR #51 asked for a window of 6 words between the change word and "limit" (M3). Measured against the real
+    questions of the g5e run, that window lets the ARL one through: 11 words stand between "limit's" and "changed". So the scope
+    is the text, which is one sentence anyway (rule f); the M3 fault is cured by a narrow exception ("what ... changed" in a clause
+    with no word for the limit), not by asking for the word "limit" first (the review of PR #52, section 4a)."""
     arl = LIVE_LIMIT_QUESTIONS[0]
     words = re.findall(r"[A-Za-z']+", arl)
     assert words.index("changed") - words.index("limit's") == 11
@@ -1033,13 +1035,12 @@ def test_the_code_says_why_a_limit_that_is_not_monthly_is_never_compared(tmp_pat
 
 # The first live run of g5g refused 26 texts for the word "change" -- 25 of them the fact's own wording, repeated word for word,
 # and one a true question. They are here as they were written, with the symbol put to $1,650.00 so the fixture's values cover it.
+# g5h keeps only the fact's own wording exempt; the questions with "any change" are refused now (the test below).
 LIVE_NO_CHANGE = [
     "The spending limit allows the same monthly amount the launch budget set: $1,650.00, and no change to the limit has been "
     "recorded since launch.",
     "The spending limit allows $1,650.00 per month, the same monthly amount the launch budget set, and no change to the limit "
     "has been recorded since launch.",
-    "When will the team publish a record of any change to the $1,650.00 monthly spending limit?",
-    "Who decides on any future change to the $1,650.00 monthly spending limit?",
 ]
 
 
@@ -1055,6 +1056,13 @@ def test_the_facts_own_words_about_no_change_are_not_a_claim_that_the_limit_move
     ("changed", "The spending limit has not been changed since launch."),
     ("stayed", "The spending limit has stayed the same, with no change recorded."),
     ("increase", "Who decides on any future increase to the spending limit?"),
+    # g5h: only the fact's own words are exempt (review of PR #52, section 3). These two true questions of the first g5g run are
+    # the price: "any change" also wrote "Any change to the spending limit was approved by an admin key", a claim of a change.
+    ("change", "When will the team publish a record of any change to the $1,650.00 monthly spending limit?"),
+    ("change", "Who decides on any future change to the $1,650.00 monthly spending limit?"),
+    # g5h: a text that cites the equal-limit fact is checked whole, whatever it calls the limit (review of PR #52, section 4a), so
+    # a movement word about something else is refused too unless an exception covers it. g5g had this one as a true text.
+    ("moved", "The team has not moved since the raise."),
 ])
 def test_the_exemption_does_not_cover_a_claim_about_the_limit_itself(word, text):
     q = text.endswith("?")
