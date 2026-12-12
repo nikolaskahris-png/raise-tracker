@@ -1,6 +1,7 @@
 """AI summaries (collector/summaries.py) and the facts they rest on (collector/facts.py). No network: a fake Batches API only."""
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -407,9 +408,9 @@ def test_the_prompt_asks_for_less_length_than_the_code_allows():
     assert rej == [] and out["line"]["text"] == text
 
 
-def test_a_new_prompt_version_for_g5f():
+def test_a_new_prompt_version_for_g5g():
     """The facts and the checks changed, so the version changed: without it the stored text of an unchanged item would stay."""
-    assert sm.PROMPT_VERSION == "g5f-2026-12-11"
+    assert sm.PROMPT_VERSION == "g5g-2026-12-11"
 
 
 # --- rule (g): no URL -----------------------------------------------------------------------------------------------------
@@ -675,12 +676,17 @@ def test_a_sentence_that_cites_a_fact_the_model_never_saw_is_refused():
     assert rej[0]["reason"] == "cites a fact id that does not exist: RNGR.market"
 
 
-def test_the_question_scope_rule_is_in_the_prompt_only():
-    """Decision of Nikolas 11/12: the prompt forbids a question about a thing no fact mentions; code does NOT check it, and the
-    methodology says so. The P2P question of the g5c run still passes the code checks."""
+def test_the_question_scope_rule_is_in_the_prompt_and_five_words_of_it_in_code():
+    """Decision of Nikolas 11/12 was that the prompt alone forbids a question about a thing no fact mentions. The review of PR #51
+    asked for a narrow code rule as well (M8), so the five concepts the live runs invented are checked -- and nothing else. The
+    P2P question of the g5c run is now refused; a question about a noun outside the five still passes."""
     assert "must appear in a fact listed in that question's \"facts\"" in sm.SYSTEM_COMPANY
     q = {"text": "When will the next audit of the code and treasury be published?", "facts": ["RNGR.team"]}
     out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [q]}, COMPANY)
+    assert len(out["questions"]) == 2
+    assert [x["reason"] for x in rej] == ['asks about "audit", which no fact it cites mentions']
+    other = {"text": "What governance process does the team follow for its proposals?", "facts": ["RNGR.team"]}
+    out, rej = sm.verify({"report": [], "questions": GOOD_Q[:2] + [other]}, COMPANY)
     assert len(out["questions"]) == 3 and rej == []
 
 
@@ -727,12 +733,17 @@ def _facts_of(item):
     return {f["id"]: f for f in item["facts"]}
 
 
-def _with_limit(budget, limit, period="Month"):
-    """One real site company whose launch budget and spending limit are set to these amounts."""
+ADMIN_SET = "2026-03-08T19:32:52.000Z|" + ("s" * 64) + "|admin|set|1650.000000|Month"
+VOTE_SET = "2026-10-27T16:48:26.000Z|" + ("v" * 64) + "|proposal|set|150000.000000|Month"
+
+
+def _with_limit(budget, limit, period="Month", changes=""):
+    """One real site company whose launch budget, spending limit and recorded limit changes are set to these."""
     def mutate(inp, r):
         r["monthly_budget_usd"] = budget
         t = _treasury_row(inp, r)
         t["spending_limit_now_usd"], t["spending_limit_period"] = limit, period
+        t["spending_limit_changes"] = changes
     item, _ = _scan_company(mutate)
     return item, item["symbol"], _facts_of(item)
 
@@ -744,19 +755,22 @@ def test_equal_amounts_make_one_fact_that_does_not_claim_the_limit_stayed():
     assert f"{sym}.budget_at_launch" not in f and f"{sym}.limit_now" not in f
     g = f[f"{sym}.limit_same"]
     assert g["kind"] == fx.LIMIT_SAME_KIND
-    assert g["text"] == "The spending limit allows the same monthly amount the launch budget set: $1,650.00."
-    assert "has not changed" not in g["text"] and "since launch" not in g["text"] and "unchanged" not in g["text"]
+    assert g["text"] == ("The spending limit allows the same monthly amount the launch budget set: $1,650.00, and no change to "
+                         "the limit has been recorded since launch.")
+    assert "has not changed" not in g["text"] and "unchanged" not in g["text"] and "never" not in g["text"]
     assert "$1,650.00" in g["display_values"] and g["for_model"] is True
     assert g["id"] in {x["id"] for x in sm.model_facts(item)}          # the model is given it
 
 
 def test_amounts_that_differ_make_one_fact_that_gives_both():
-    item, sym, f = _with_limit("34091", "150000.00")
+    item, sym, f = _with_limit("34091", "150000.00", changes=VOTE_SET)
     assert f"{sym}.limit_same" not in f and f"{sym}.budget_at_launch" not in f
     g = f[f"{sym}.limit_now"]
     assert g["kind"] == "budget"
-    assert g["text"] == ("The spending limit now allows $150,000.00 per month; at launch the budget was set to $34,091.00.")
+    assert g["text"] == ("The spending limit now allows $150,000.00 per month; at launch the budget was set to $34,091.00; "
+                         "the limit was last set on 27 October 2026 by a proposal that passed a market vote.")
     assert "$150,000.00" in g["display_values"] and "$34,091.00" in g["display_values"]
+    assert "27 October 2026" in g["display_values"]
 
 
 def test_without_a_limit_the_launch_budget_stays_a_fact_of_its_own():
@@ -805,7 +819,7 @@ LIVE_LIMIT_QUESTIONS = [
 @pytest.mark.parametrize("text", LIVE_LIMIT_QUESTIONS)
 def test_the_four_live_questions_that_claimed_a_change_are_rejected(text):
     reason = sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION, question=True)
-    assert reason and "no fact says that limit changed" in reason
+    assert reason and "no fact says that limit moved" in reason
 
 
 @pytest.mark.parametrize("text", [
@@ -853,4 +867,205 @@ def test_the_rule_only_touches_a_text_that_cites_the_equal_limit_fact():
 
 
 def test_the_new_rule_is_in_the_methodology_of_the_code():
-    assert "(i)" in sm.__doc__ and "limit changing" in sm.__doc__
+    assert "(i)" in sm.__doc__ and "no change to the" in sm.__doc__ and "(j)" in sm.__doc__
+
+
+# --- g5g: what the equal-amounts fact may say, and the gaps the review of PR #51 found -----------------------------------------
+
+def test_equal_amounts_say_that_no_change_is_recorded_only_when_the_history_is_empty():
+    """The claim rests on the history, not on the two amounts: treasury.mjs reads the limit account's whole signature history
+    (measured on the chain 11/12/2026: ARL 7 transactions, AVICI 37, SOLO 17, one page each, the only AddSpendingLimit in each
+    being the launch transaction), so an empty list means nothing moved the limit."""
+    _, sym, f = _with_limit("1650", "1650.00")
+    assert "no change to the limit has been recorded since launch" in f[f"{sym}.limit_same"]["text"]
+
+
+def test_equal_amounts_with_a_recorded_change_are_not_the_same_fact():
+    """The limit was moved and set back: the amounts are equal, but a change IS recorded, so the fact must give it and must not be
+    the kind the rule silences -- a text may then speak of that change, because a fact states it."""
+    item, sym, f = _with_limit("1650", "1650.00", changes=ADMIN_SET)
+    assert f"{sym}.limit_same" not in f
+    g = f[f"{sym}.limit_now"]
+    assert g["kind"] == "budget"
+    assert g["text"] == ("The spending limit now allows $1,650.00 per month, the same monthly amount the launch budget set; "
+                         "the limit was last set on 8 March 2026 by an admin key.")
+    assert "8 March 2026" in g["display_values"]
+    assert sm.check_text("How was the spending limit changed on 8 March 2026?", [g["id"]], {g["id"]: g},
+                         sm.MAX_QUESTION, question=True) is None
+
+
+def test_amounts_that_differ_with_no_recorded_change_claim_no_date():
+    _, sym, f = _with_limit("34091", "150000.00")
+    assert f[f"{sym}.limit_now"]["text"].endswith("no transaction that set this limit is recorded in the limit account's history.")
+
+
+def test_the_real_data_gives_every_equal_limit_the_recorded_clause_and_every_other_a_date():
+    """Measured on the repository's files: 26 companies with equal amounts and an empty history, 4 with a recorded change."""
+    comps = [i for i in fx.all_items() if i["kind"] == "company"]
+    same = [f for i in comps for f in i["facts"] if f["kind"] == fx.LIMIT_SAME_KIND]
+    assert len(same) == 26
+    assert all("no change to the limit has been recorded since launch." in f["text"] for f in same)
+    differ = {i["symbol"]: f for i in comps for f in i["facts"] if f["id"].endswith(".limit_now")}
+    assert set(differ) == {"UMBRA", "FUTARDIO", "LASO", "LFOWN"}
+    assert all("the limit was last set on " in f["text"] for f in differ.values())
+    assert "27 October 2026 by a proposal that passed a market vote" in differ["UMBRA"]["text"]
+    assert "8 March 2026 by an admin key" in differ["FUTARDIO"]["text"]
+
+
+# The 20 ways round the first word list, written by g5g one phrase per word or form the review of PR #51 named. (That review's own
+# test file was found later, erevna/29-tests-pr51-original.py; the 4 of its tests g5g left failing are in test_limit_rule_reviews.py) (up/rose/adjust*/revis*/mov(e|ed)/
+# higher/no longer/originally/used to/unchanged/stayed/never) and one for the "rais*" exception it asked to close.
+G5F_GAPS = [
+    ("moved", "The spending limit was moved up from $1,650.00 at launch."),
+    ("rose", "The spending limit rose to $5,000.00 per month."),
+    ("adjusted", "Who adjusted the spending limit to $100,000.00 per month?"),
+    ("revised", "The team revised the spending limit to $1,650.00 per month."),
+    ("moves", "Who moves the spending limit when the team needs more?"),
+    ("higher", "The spending limit is higher than the launch budget at $100,000.00."),
+    ("no longer", "The spending limit no longer allows $1,650.00 per month."),
+    ("originally", "The spending limit originally allowed $5,000.00 per month."),
+    ("used to", "The spending limit used to allow $1,650.00 per month."),
+    ("stayed", "The spending limit has stayed at $1,650.00 per month."),
+    ("unchanged", "The spending limit has been unchanged at $5,000.00 per month."),
+    ("never", "The spending limit has never allowed more than $1,650.00 per month."),
+    ("pushed up", "The spending limit was pushed up to $100,000.00 per month."),
+    ("raise", "Was the raise of the spending limit approved?"),
+    ("increase", "The spending limit increase to $5,000.00 was approved."),
+    ("lowered", "How was the spending limit's monthly amount lowered to $1,650.00?"),
+    ("changed", "What changed about the spending limit after launch?"),
+    ("now", "Why does the spending limit now allow $100,000.00 per month?"),
+    ("reduced", "The spending limit was reduced to $1,650.00 per month."),
+    ("adjust", "Can the team explain how it would adjust the spending limit?"),
+]
+
+
+@pytest.mark.parametrize("word,text", G5F_GAPS)
+def test_the_twenty_ways_round_the_first_word_list_are_refused(word, text):
+    reason = sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION if text.endswith("?") else
+                           sm.MAX_REPORT_SENTENCE, one_sentence=not text.endswith("?"), question=text.endswith("?"))
+    assert reason and reason.startswith(f'says "{word}" of a spending limit')
+    assert "no fact says that limit moved" in reason
+
+
+@pytest.mark.parametrize("text", [
+    # M3 of the review of PR #51: "what ... changed" in a clause with no word for the limit (exception 2 of rule i)
+    "Can the team explain what changed after the proposals failed?",
+    "What changed in the team's plans after it drew $1,650.00?",
+    "What would the team change about how it spends the $1,650.00 a month?",
+    # a bare "up" is not a claim about a movement
+    "The spending limit allows up to $5,000.00 a month.",
+    # the two "rais*" exceptions still hold
+    "The spending limit has allowed $1,650.00 a month since the raise.",
+    "The team raised $100,000.00 and its spending limit allows $5,000.00 a month.",
+    "The team has drawn $1,650.00 since the raise.",
+])
+def test_a_true_text_near_the_wider_word_list_still_passes(text):
+    assert sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION if text.endswith("?") else
+                         sm.MAX_REPORT_SENTENCE, one_sentence=not text.endswith("?"),
+                         question=text.endswith("?")) is None
+
+
+# --- g5g: the five concepts the model has invented (M8 of the review) ----------------------------------------------------------
+
+AUDIT_Q = "What audit of the public code has been done?"
+
+
+def test_a_question_about_a_concept_no_cited_fact_mentions_is_refused():
+    reason = sm.check_text(AUDIT_Q, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION, question=True)
+    assert reason == 'asks about "audit", which no fact it cites mentions'
+
+
+@pytest.mark.parametrize("text,word", [
+    ("What milestones has the team set for the next months?", "milestones"),
+    ("Which roadmap does the team follow for the public code?", "roadmap"),
+    ("What KPIs does the team report to its investors?", "KPIs"),
+    ("Which partnerships has the team signed?", "partnerships"),
+])
+def test_the_other_four_concepts_are_refused_the_same_way(text, word):
+    reason = sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION, question=True)
+    assert reason == f'asks about "{word}", which no fact it cites mentions'
+
+
+def test_the_same_question_passes_when_a_cited_fact_mentions_it():
+    audited = F("X.shipped", "shipped", [], text="The team published an audit of its program.")
+    by = dict(BY_LIMIT, **{audited["id"]: audited})
+    assert sm.check_text(AUDIT_Q, ["X.shipped"], by, sm.MAX_QUESTION, question=True) is None
+
+
+def test_only_the_five_concepts_are_checked_in_code():
+    """Every other noun stays a matter for the eye: checking them all would refuse true questions."""
+    assert sm.check_text("What governance process does the team follow?", ["X.team"], BY_LIMIT,
+                         sm.MAX_QUESTION, question=True) is None
+
+
+def test_a_report_sentence_is_not_checked_for_those_concepts():
+    """The rule is about questions: a report sentence says what the facts show, so an invented noun has nothing to hang on."""
+    assert sm.check_text("The team published an audit.", ["X.team"], BY_LIMIT, sm.MAX_REPORT_SENTENCE,
+                         one_sentence=True) is None
+
+
+# --- g5g: the model is told the limit rule (M4 of the review) ------------------------------------------------------------------
+
+def test_the_limit_rule_is_in_the_models_own_instructions():
+    line = next(x for x in sm.SYSTEM_COMPANY.splitlines() if x.startswith('- A fact of kind "limit_same"'))
+    assert "no change to the limit has been recorded" in line
+    for w in ("moved", "increased", "reduced", "raised", "lowered", "adjusted", "revised", '"now"', "never changed"):
+        assert w in line
+
+
+def test_the_scope_is_the_text_and_not_a_window_of_six_words():
+    """The review of PR #51 asked for a window of 6 words between the change word and "limit" (M3). Measured against the real
+    questions of the g5e run, that window lets the ARL one through: 11 words stand between "limit's" and "changed". So the scope
+    is the text, which is one sentence anyway (rule f); the M3 fault is cured by a narrow exception ("what ... changed" in a clause
+    with no word for the limit), not by asking for the word "limit" first (the review of PR #52, section 4a)."""
+    arl = LIVE_LIMIT_QUESTIONS[0]
+    words = re.findall(r"[A-Za-z']+", arl)
+    assert words.index("changed") - words.index("limit's") == 11
+    assert sm.limit_change_word(arl) == "changed"
+    assert sm.limit_change_word("Can the team explain what changed after the 4 proposals failed?") is None
+
+
+def test_the_code_says_why_a_limit_that_is_not_monthly_is_never_compared(tmp_path):
+    """M7 of the review: the branch for a Day / Week / OneTime limit carries the reason in the code, not only in a test."""
+    src = open(os.path.join(os.path.dirname(fx.__file__), "facts.py"), encoding="utf-8").read()
+    i = src.index('per {t[\'spending_limit_period\'].lower()}')
+    comment = src[src.rindex("# A limit whose period is not Month", 0, i):i]
+    assert "not the same allowance" in comment and "no rate to convert" in comment
+
+
+# The first live run of g5g refused 26 texts for the word "change" -- 25 of them the fact's own wording, repeated word for word,
+# and one a true question. They are here as they were written, with the symbol put to $1,650.00 so the fixture's values cover it.
+# g5h keeps only the fact's own wording exempt; the questions with "any change" are refused now (the test below).
+LIVE_NO_CHANGE = [
+    "The spending limit allows the same monthly amount the launch budget set: $1,650.00, and no change to the limit has been "
+    "recorded since launch.",
+    "The spending limit allows $1,650.00 per month, the same monthly amount the launch budget set, and no change to the limit "
+    "has been recorded since launch.",
+]
+
+
+@pytest.mark.parametrize("text", LIVE_NO_CHANGE)
+def test_the_facts_own_words_about_no_change_are_not_a_claim_that_the_limit_moved(text):
+    q = text.endswith("?")
+    assert sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION if q else sm.MAX_REPORT_SENTENCE,
+                         one_sentence=not q, question=q) is None
+
+
+@pytest.mark.parametrize("word,text", [
+    # the exemption is the noun phrase only: these still claim what no fact says
+    ("changed", "The spending limit has not been changed since launch."),
+    ("stayed", "The spending limit has stayed the same, with no change recorded."),
+    ("increase", "Who decides on any future increase to the spending limit?"),
+    # g5h: only the fact's own words are exempt (review of PR #52, section 3). These two true questions of the first g5g run are
+    # the price: "any change" also wrote "Any change to the spending limit was approved by an admin key", a claim of a change.
+    ("change", "When will the team publish a record of any change to the $1,650.00 monthly spending limit?"),
+    ("change", "Who decides on any future change to the $1,650.00 monthly spending limit?"),
+    # g5h: a text that cites the equal-limit fact is checked whole, whatever it calls the limit (review of PR #52, section 4a), so
+    # a movement word about something else is refused too unless an exception covers it. g5g had this one as a true text.
+    ("moved", "The team has not moved since the raise."),
+])
+def test_the_exemption_does_not_cover_a_claim_about_the_limit_itself(word, text):
+    q = text.endswith("?")
+    reason = sm.check_text(text, ["X.limit_same"], BY_LIMIT, sm.MAX_QUESTION if q else sm.MAX_REPORT_SENTENCE,
+                           one_sentence=not q, question=q)
+    assert reason and reason.startswith(f'says "{word}" of a spending limit')

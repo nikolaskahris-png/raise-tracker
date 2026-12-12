@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { unsourcedDigits } from '../src/check-html.ts';
 import type { Ctx } from '../src/layout.ts';
-import { askedDoneSection, renderAiText, researchFileSection, type Fact, type Research } from '../src/research.ts';
+import { askedDoneSection, methodologyAi, renderAiText, researchFileSection, type Fact, type Research } from '../src/research.ts';
 
 const ctx: Ctx = { base: '/', scanAt: new Date('2026-12-10T21:45:00Z'), scanSlot: 1, builtAt: new Date('2026-12-10T22:00:00Z'), siteTrigger: null, scanTrigger: null, lastScan: null, commit: null, repo: 'x/y' };
 const fact = (id: string, kind: string, values: string[], url = 'https://explorer.solana.com/address/A', text = 't'): Fact => ({ id, kind, text, display_values: values, url });
@@ -153,4 +153,34 @@ test('no AI entry at all says the text has not been written yet', () => {
   const none: Research = { ...research('h1', 'h1'), ai: { proposals: {}, companies: {} } };
   assert.match(researchFileSection(ctx, 'M', none), /has not been written yet/);
   assert.match(askedDoneSection(ctx, 'RNGR', none, new Map()), /has not been written yet/);
+});
+
+// g5g/g5h: the methodology must say exactly what the code refuses -- no more and no less (the reviews of PR #51 and PR #52 found
+// the page claiming more than collector/summaries.py checks, and not naming its exceptions).
+test('the methodology names every word the limit rule refuses, its scope, its exceptions, and that it is a list of words', () => {
+  const html = methodologyAi(ctx);
+  for (const w of ['changed', 'increased', 'decreased', 'reduced', 'lowered', 'adjusted', 'revised', 'doubled', 'cut', 'moved', 'rose',
+                   'grew', 'higher', 'updated', 'modified', 'lifted', 'reset', 'amended', 'up from', 'no longer', 'originally',
+                   'initially', 'used to', 'raised', 'now', 'currently', 'unchanged', 'stayed', 'remained', 'never',
+                   'stepped', 'scaled', 'ramped']) {
+    assert.ok(html.includes(w), `the methodology does not name "${w}"`);
+  }
+  assert.match(html, /no change to the limit has been recorded since launch/);
+  assert.match(html, /whole signature history of the limit account/);
+  // the gate: the fact cited (whatever the limit is called), or another fact and the word "limit"
+  assert.match(html, /every sentence or question that cites it, whatever it calls the limit/);
+  assert.match(html, /cites another fact but has the word "limit" in it/);
+  // the exceptions, each named, and the one that is NOT an exception any more
+  assert.match(html, /the fact's own words "no change to the limit has been recorded" \(no other "no change" or "any\s+change"/);
+  for (const e of ['"what ... changed"', '"the treasury now holds ..."', '"a lower amount than"', '"moved through"',
+                   '"the team raised" and then the amount']) {
+    assert.ok(html.includes(e), `the methodology does not name the exception ${e}`);
+  }
+  assert.match(html, /This is a list of words, not an understanding of the sentence/);
+  assert.match(html, /can miss a way nobody has written yet/);
+  assert.doesNotMatch(html, /within 6 words/);
+  assert.match(html, /date and approval path of the last recorded change/);
+  for (const c of ['an audit', 'a milestone', 'a roadmap', 'a KPI', 'a partnership']) assert.ok(html.includes(c), c);
+  // and it no longer claims that NO code checks what a question may ask about
+  assert.doesNotMatch(html, /code does not check them/);
 });
