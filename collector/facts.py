@@ -50,6 +50,9 @@ DONE_TEXT = {
 # collector/summaries.py refuses a sentence or question that cites it and speaks of the limit changing (the review of PR #50 found
 # four questions that claimed a change the data does not show: ARL, COPE, SOLO, AVICI).
 LIMIT_SAME_KIND = "limit_same"
+# The kind of the fact "what the team says on its metadao.fi company page it has done" (team_facts below). Its own kind, because
+# collector/summaries.py refuses a sentence that cites it without saying that the team says so: it is the team's word, not a fact.
+TEAM_SAYS_KIND = "team_says"
 # How a recorded spending-limit change was approved (treasury.csv `spending_limit_changes`, field `path`), in words.
 LIMIT_PATH_TEXT = {"admin": "by an admin key",
                    "proposal": "by a proposal that passed a market vote",
@@ -468,18 +471,7 @@ def company_facts(r, inp):
                               f"At the scan of {date_forms(when)[0]} the DAO's spot pool was empty, so there is no price.",
                               date_forms(when), addr_url(m["dao"]), for_model=False))
 
-    team = inp["team"].get(mint)
-    if team and team.get("status") == "named":
-        people = [p for p in team["people"] if p.get("table") != "DAO / Onchain Governance"] or team["people"]
-        names = "; ".join(f"{p['name']} ({p['title']})" for p in people)
-        facts.append(fact(f"{sym}.team", "team", f"The team's own Blockworks filing names: {names}.",
-                          [p["name"] for p in people] + [p["title"] for p in people], team["filing"]))
-    elif team and team.get("status") == "none_named":
-        facts.append(fact(f"{sym}.team", "team", "The team's Blockworks filing names no people.", [], team["filing"]))
-    elif team:
-        facts.append(fact(f"{sym}.team", "team", "No team disclosure by the issuer was found; no people are named.", [], page))
-    else:
-        facts.append(fact(f"{sym}.team", "team", "The site has not recorded this project's team yet; no people are named.", [], page))
+    facts += team_facts(sym, inp["team"].get(mint), page)
 
     proj = next((p for p in inp["projects"] if p.get("base_mint") == mint), None)
     if proj and proj.get("status") == "found" and proj.get("github"):
@@ -535,6 +527,57 @@ def company_facts(r, inp):
     for f in facts:   # the ticker is part of every fact the model sees, so a sentence may name the company it is about
         f["display_values"] = list(dict.fromkeys(f["display_values"] + [sym]))
     return facts
+
+
+def team_facts(sym, team, page):
+    """The team facts of one company, from registry/team.json. Two sources, never merged (DECISIONS.md 2026-12-07, 2026-12-12):
+
+    - `{sym}.team`: the team's own Blockworks filing (top-level fields). Not made when no filing has been looked for yet
+      (`not_checked`): that says nothing about the team.
+    - `{sym}.team_page`: the team's own company page on metadao.fi, read by hand on a given date: the names and roles it gives, or
+      that it names no one, or that no page was found.
+    - `{sym}.team_says` (kind TEAM_SAYS_KIND): what the team says on that page it has done. The text opens with "The team says" and
+      that this site has not checked it, so the model gets it as a statement of the team, never as a fact. It has NO display value
+      of its own (only the ticker, added by company_facts): code refuses any number, date or ticker from it in AI text, and
+      summaries.py refuses a sentence that cites it without saying that the team says so.
+    When the two sources name different people or spell a name differently, both facts stand as each source gives them.
+    """
+    if not team:
+        return [fact(f"{sym}.team", "team", "The site has not recorded this project's team yet; no people are named.", [], page)]
+    out = []
+    status = team.get("status")
+    if status == "named":
+        people = [p for p in team["people"] if p.get("table") != "DAO / Onchain Governance"] or team["people"]
+        names = "; ".join(f"{p['name']} ({p['title']})" for p in people)
+        out.append(fact(f"{sym}.team", "team", f"The team's own Blockworks filing names: {names}.",
+                        [p["name"] for p in people] + [p["title"] for p in people], team["filing"]))
+    elif status == "none_named":
+        out.append(fact(f"{sym}.team", "team", "The team's Blockworks filing names no people.", [], team["filing"]))
+    elif status == "no_filing_found":
+        out.append(fact(f"{sym}.team", "team", "No Blockworks filing by the issuer was found.", [], page))
+    m = team.get("metadao")
+    if m:
+        when = date_forms(m["read"])
+        if m["status"] == "named":
+            names = "; ".join(f"{p['name']} ({p['role']})" if p.get("role") else p["name"] for p in m["people"])
+            out.append(fact(f"{sym}.team_page", "team",
+                            f"The team's own company page on metadao.fi, read on {when[1]}, names: {names}."
+                            + (f" Note: {m['note']}." if m.get("note") else ""),
+                            [p["name"] for p in m["people"]] + [p["role"] for p in m["people"] if p.get("role")] + when, m["page"]))
+        elif m["status"] == "none_named":
+            out.append(fact(f"{sym}.team_page", "team",
+                            f"The team's own company page on metadao.fi, read on {when[1]}, names no people."
+                            + (f" Note: {m['note']}." if m.get("note") else ""), when, m["page"]))
+        else:
+            out.append(fact(f"{sym}.team_page", "team", f"No company page for this project was found on metadao.fi on {when[1]}.",
+                            when, page))
+        if m.get("says"):
+            said = " | ".join(f"{s['who']}: {s['text'].rstrip('.')}" if s.get("who") else s["text"].rstrip(".") for s in m["says"])
+            out.append(fact(f"{sym}.team_says", TEAM_SAYS_KIND,
+                            f"The team says on its metadao.fi company page, and this site has not checked it: {said}.", [], m["page"]))
+    if not out:   # not_checked and no metadao block
+        out.append(fact(f"{sym}.team", "team", "The site has not recorded this project's team yet; no people are named.", [], page))
+    return out
 
 
 def company_items(inp):

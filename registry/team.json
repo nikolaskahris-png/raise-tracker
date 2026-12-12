@@ -1,5 +1,5 @@
 {
-  "_rules": "Names and titles exactly as each team wrote them in Section 02 'Known Project Team' of its own Blockworks Token Transparency filing, read by hand. Prior experience is not copied: follow the filing link. Pseudonyms as published. 'status': named (people listed) | none_named (filing read, no people) | no_filing_found (no issuer-filed disclosure found; nothing guessed). See DECISIONS.md 2026-12-07.",
+  "_rules": "Two sources, kept apart and never merged. (1) Top-level fields: names and titles exactly as each team wrote them in Section 02 'Known Project Team' of its own Blockworks Token Transparency filing, read by hand; prior experience is not copied, follow the filing link. 'status': named | none_named | no_filing_found (no issuer-filed disclosure found; nothing guessed) | not_checked (no filing looked for yet). See DECISIONS.md 2026-12-07. (2) 'metadao': the team's own company page on metadao.fi (About), read by hand on the date given, under MetaDAO's permission; names and roles as the page gives them (null role: the page gives none), the team's own personal links, and 'says': what the team says it has done, summarised in English, as stated by the team and never checked by this site. 'status': named | none_named | page_not_found (the addresses tried are in 'tried'). See DECISIONS.md 2026-12-12. Pseudonyms as published. When the two sources name different people or spell a name differently, both are kept as each source gives them.",
   "teams": {
     "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": {
       "company": "Avici",
@@ -31,7 +31,32 @@
       ],
       "note": null,
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/avici",
+        "page_name": "Avici",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://avici.money/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/Avici"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/Avici-Labs"
+          }
+        ],
+        "note": null
+      }
     },
     "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta": {
       "company": "Solomon",
@@ -68,7 +93,33 @@
       ],
       "note": null,
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/solomon",
+        "page_name": "Solomon",
+        "tried": [],
+        "people": [],
+        "says": [
+          {
+            "who": null,
+            "text": "One year in closed beta with real users and \"seven figures in TVL\", with no incidents during the October 10th Binance dislocation; custody with Ceffu; Solana programs audited; admin through a Squads multisig."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://solomonlabs.org/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/solomon_labs"
+          }
+        ],
+        "note": null
+      }
     },
     "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": {
       "company": "P2P Protocol",
@@ -100,7 +151,112 @@
       ],
       "note": "pseudonyms, as published; DAO row: no appointed DAO leadership",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/p2p-protocol",
+        "page_name": "P2P Protocol",
+        "tried": [],
+        "people": [
+          {
+            "name": "Sheldon",
+            "role": "CEO and Co-founder",
+            "links": []
+          },
+          {
+            "name": "Bytes",
+            "role": "CTO and Co-founder",
+            "links": []
+          },
+          {
+            "name": "Donkey",
+            "role": "COO",
+            "links": []
+          },
+          {
+            "name": "Gitchad",
+            "role": "CDO, Decentralisation Officer",
+            "links": []
+          },
+          {
+            "name": "Notyourattorney",
+            "role": "CCO",
+            "links": []
+          },
+          {
+            "name": "ThatWeb3lawyer",
+            "role": "CFO",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Sheldon",
+            "text": "Scaled a food delivery business to $2M annual revenue and exited to a leading Indian platform."
+          },
+          {
+            "who": "Bytes",
+            "text": "Formerly an engineer at an Indian crypto exchange and at a ZK-proof protocol."
+          },
+          {
+            "who": "Donkey",
+            "text": "Formerly COO of Brazil's largest food & beverage franchise."
+          },
+          {
+            "who": "Gitchad",
+            "text": "Formerly co-founder of two Cosmos protocols."
+          },
+          {
+            "who": "Notyourattorney",
+            "text": "Formerly a partner at a Web3 law firm."
+          },
+          {
+            "who": "ThatWeb3lawyer",
+            "text": "Formerly a partner at a Web3 law firm."
+          },
+          {
+            "who": null,
+            "text": "Product live for 2 years: $4M monthly volume in February 2026, a $578K annual revenue run rate, 27% month on month over the last 16 months; live in India, Brazil, Argentina and Indonesia."
+          },
+          {
+            "who": null,
+            "text": "Backed by Multicoin Capital, Coinbase Ventures, Alliance DAO and Reclaim Protocol (past investors, with amounts on the page)."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://p2p.foundation"
+          },
+          {
+            "label": "docs",
+            "url": "https://docs.p2p.foundation"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/P2Pdotme"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/p2pdotfound"
+          },
+          {
+            "label": "Discord",
+            "url": "https://discord.gg/p2pfoundation"
+          },
+          {
+            "label": "app",
+            "url": "https://p2p.me"
+          },
+          {
+            "label": "app",
+            "url": "https://coins.me"
+          }
+        ],
+        "note": null
+      }
     },
     "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta": {
       "company": "Credible Finance",
@@ -132,7 +288,60 @@
       ],
       "note": "the filing spells the surname 'Bhalereao' in one table and 'Bhalerao' in two; both kept as written",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/credible",
+        "page_name": "Credible",
+        "tried": [],
+        "people": [
+          {
+            "name": "Shrikant (Shri) Bhalerao",
+            "role": "CEO",
+            "links": []
+          },
+          {
+            "name": "Akshay Soam",
+            "role": "CTO",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": null,
+            "text": "\"Backed by\" Colosseum, Outlier Ventures, Stellar Community Fund, Circle, Polygon and 0G Labs."
+          },
+          {
+            "who": null,
+            "text": "The team previously built Kiwimoney (healthcare fintech), which exited to Anq."
+          },
+          {
+            "who": "Shrikant (Shri) Bhalerao",
+            "text": "14+ years in payments (Gemalto, CellPoint Digital, Anatwine, Oracle, Nexo)."
+          },
+          {
+            "who": "Akshay Soam",
+            "text": "10+ years in fintech, gaming and payments (YooZoo Games, HSBC); a master's in AI/ML from Liverpool John Moores."
+          },
+          {
+            "who": null,
+            "text": "$784M+ in payments in all, $146M in June 2026, a $3.5M run rate, +29% month on month, 40+ markets, a live pilot with Owlting (NASDAQ: OWLS)."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://credible.finance/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/crediblefin"
+          }
+        ],
+        "note": null
+      }
     },
     "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
       "company": "Umbra",
@@ -194,7 +403,32 @@
       ],
       "note": null,
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/umbra",
+        "page_name": "Umbra",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://www.umbraprivacy.com/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/UmbraPrivacy"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/umbra-defi"
+          }
+        ],
+        "note": null
+      }
     },
     "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
       "company": "Loyal",
@@ -226,7 +460,36 @@
       ],
       "note": "an older B1 v1.0 filing (15 Apr 2026) lists different titles and the name 'Vasiliy Tiselko'; the current filing is used",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/loyal",
+        "page_name": "Loyal",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://askloyal.com/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/loyal_hq"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/loyal-labs"
+          },
+          {
+            "label": "docs",
+            "url": "https://docs.askloyal.com"
+          }
+        ],
+        "note": null
+      }
     },
     "ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta": {
       "company": "ZKFG (Turbine Cash)",
@@ -263,7 +526,25 @@
       ],
       "note": "DAO: no designated governance leadership",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/zkfg",
+          "https://metadao.fi/companies/zinc",
+          "https://metadao.fi/companies/turbine",
+          "https://metadao.fi/companies/turbine-cash",
+          "https://metadao.fi/companies/turbinecash"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
     },
     "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta": {
       "company": "The Syndicate",
@@ -295,7 +576,71 @@
       ],
       "note": "no separate foundation; no appointed DAO leaders",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/the-syndicate",
+        "page_name": "The Syndicate",
+        "tried": [],
+        "people": [
+          {
+            "name": "Timothy Williams",
+            "role": "Founder, Full-time",
+            "links": [
+              "https://x.com/nftimm"
+            ]
+          },
+          {
+            "name": "Jon Williams",
+            "role": "Co-Founder, Full-time",
+            "links": [
+              "https://x.com/theshendon"
+            ]
+          },
+          {
+            "name": "Joseph Williams",
+            "role": "Co-Founder, Full-time",
+            "links": [
+              "https://x.com/ThePompey_SOL"
+            ]
+          }
+        ],
+        "says": [
+          {
+            "who": "Timothy Williams",
+            "text": "Previously at Tensor, Backpack and Vector (acquired by Coinbase)."
+          },
+          {
+            "who": "Jon Williams",
+            "text": "Years inside professional TCG and gaming economies."
+          },
+          {
+            "who": "Joseph Williams",
+            "text": "A design creator who specialises in community growth."
+          },
+          {
+            "who": null,
+            "text": "\"Backed by Colosseum\"."
+          },
+          {
+            "who": null,
+            "text": "Company-reported: the game has been live since 1 June 2026; $295K revenue, 696 paying players, 6,532 sign-ups."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://thesyndicate.games/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/syndicategameHQ"
+          }
+        ],
+        "note": null
+      }
     },
     "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
       "company": "Laso Finance",
@@ -322,7 +667,28 @@
       ],
       "note": "Foundation: N/A",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/laso-finance",
+        "page_name": "Laso Finance",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://laso.finance/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/LasoFinance"
+          }
+        ],
+        "note": null
+      }
     },
     "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta": {
       "company": "Ranger",
@@ -331,7 +697,41 @@
       "filing": null,
       "people": [],
       "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
-      "read": "2026-12-07"
+      "read": "2026-12-07",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/ranger",
+        "page_name": "Ranger",
+        "tried": [],
+        "people": [],
+        "says": [
+          {
+            "who": null,
+            "text": "A trading terminal with a perps aggregator on Solana (Smart Order Router); added Hyperliquid, and spot through Titan Exchange."
+          },
+          {
+            "who": null,
+            "text": "\"Backed by RockawayX\"."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://ranger.finance/"
+          },
+          {
+            "label": "app",
+            "url": "https://www.app.ranger.finance/perps"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/ranger_finance"
+          }
+        ],
+        "note": "the page shows the status \"Liquidating\""
+      }
     },
     "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta": {
       "company": "Paystream",
@@ -340,7 +740,32 @@
       "filing": null,
       "people": [],
       "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
-      "read": "2026-12-07"
+      "read": "2026-12-07",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/paystream",
+        "page_name": "Paystream",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://paystream.finance/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/paystreamlabs"
+          },
+          {
+            "label": "docs",
+            "url": "https://docs.paystream.finance"
+          }
+        ],
+        "note": "the page shows the status \"Migrated\""
+      }
     },
     "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta": {
       "company": "Rip Cars",
@@ -349,7 +774,52 @@
       "filing": null,
       "people": [],
       "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
-      "read": "2026-12-07"
+      "read": "2026-12-07",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/ripcars",
+        "page_name": "Rip Cars",
+        "tried": [],
+        "people": [
+          {
+            "name": "David Khosroshvili",
+            "role": null,
+            "links": []
+          },
+          {
+            "name": "Ioseb Khutsishvili",
+            "role": null,
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": null,
+            "text": "The team is the same as the team of Ownership Ventures (formerly Ownership Capital), which is being legally set up."
+          },
+          {
+            "who": null,
+            "text": "The two have worked together for 8+ years, at a crypto prop trading firm and at several tech companies in Georgia."
+          },
+          {
+            "who": null,
+            "text": "Companies named: Olmait ($2.8M ARR), MaxinAI ($4.7M revenue 2022–2024), WiFisher (~70% market share in Georgia; clients Carrefour Georgia, JTI Caucasus, Georgian Water & Power)."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://ripcars.io/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/ripcarsio"
+          }
+        ],
+        "note": "the page calls them \"two entrepreneurs\" and gives no roles"
+      }
     },
     "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta": {
       "company": "Mori Finance",
@@ -358,7 +828,43 @@
       "filing": null,
       "people": [],
       "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
-      "read": "2026-12-07"
+      "read": "2026-12-07",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/mori-finance",
+        "page_name": "Mori Finance",
+        "tried": [],
+        "people": [
+          {
+            "name": "Pavan Katepalli",
+            "role": "Founder",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Pavan Katepalli",
+            "text": "Early CTO and CLO at Trilogy Education Services (the page says: scaling to a $750M acquisition in under four years); Technical Architect at Consensys; mathematics at Rutgers; trading BTC options since 2020; angel investor (pavan.vc)."
+          },
+          {
+            "who": null,
+            "text": "Company-reported: $1.7M options volume in October 2026; covered calls live on SOL, cbBTC, PENGU and jitoSOL."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://mori.finance/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/morifinance_"
+          }
+        ],
+        "note": null
+      }
     },
     "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta": {
       "company": "SAT (1609SAT)",
@@ -367,7 +873,54 @@
       "filing": null,
       "people": [],
       "note": "not in Blockworks' list of issuer-filed disclosures (app.blockworks.com/disclosures, 7 Dec 2026; the page showed 102 rows of the 129 issuer-filed it counts, so not fully certain); team page not found on its own site",
-      "read": "2026-12-07"
+      "read": "2026-12-07",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/1609sat",
+        "page_name": "1609SAT",
+        "tried": [],
+        "people": [
+          {
+            "name": "Alikhan Altayev",
+            "role": "Founder/CEO, Full-time",
+            "links": [
+              "https://x.com/altalikh"
+            ]
+          },
+          {
+            "name": "Ramazan Shalgynbay",
+            "role": "CTO, Full-time",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Alikhan Altayev",
+            "text": "Built QDeb, a tournament registration system (600+ users, 10+ tournaments)."
+          },
+          {
+            "who": "Ramazan Shalgynbay",
+            "text": "Software engineering roles at KazDream Special Systems and Samruk-Kazyna (MEKS)."
+          },
+          {
+            "who": null,
+            "text": "Company-reported (2026-11-03): 400+ paying users in 3 months, ~$5K monthly revenue, $3.5K profit, 15,000 users, users in 40+ countries."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://1609sat.com/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/1609SAT"
+          }
+        ],
+        "note": null
+      }
     },
     "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta": {
       "company": "Jurassic",
@@ -389,7 +942,52 @@
       ],
       "note": "Foundation: does not exist; DAO: does not exist",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/jurassic-finance",
+        "page_name": "Jurassic Finance",
+        "tried": [],
+        "people": [
+          {
+            "name": "Sora",
+            "role": "CEO",
+            "links": []
+          },
+          {
+            "name": "Vukan",
+            "role": "COO",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Sora",
+            "text": "COO at Blockformer; 3 years of marketing at LandX (tokenizing farmland commodities on Ethereum); \"top 1% Solana content creator on X\"; finishing a Project Manager degree at PMC University, Belgrade."
+          },
+          {
+            "who": "Vukan",
+            "text": "Founder of Blockformer (a Solana creative studio), with clients MetaDAO (Ownership), Streamflow, Jupiter Exchange and Solflare; 100M+ impressions across 1,000+ content pieces for 30+ clients; formerly Marketing Manager at a multi-chain NFT marketplace; a Communications degree from Bar-Ilan University."
+          },
+          {
+            "who": null,
+            "text": "Demand as the page states it: 3,300+ waitlist sign-ups, 1,400+ followers, 100+ inbound inquiries."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://app.jurassic.finance/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/JurassicFi"
+          }
+        ],
+        "note": null
+      }
     },
     "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta": {
       "company": "ORDR",
@@ -421,7 +1019,748 @@
       ],
       "note": "filing: four-person founding team without a formal corporate entity; no foundation entity",
       "read": "2026-12-07",
-      "checked": "2026-12-08"
+      "checked": "2026-12-08",
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/ordr",
+        "page_name": "ordr.trade",
+        "tried": [],
+        "people": [
+          {
+            "name": "Vinaya",
+            "role": "CEO & Co-Founder",
+            "links": []
+          },
+          {
+            "name": "Avhi",
+            "role": "CTO & Co-Founder",
+            "links": []
+          },
+          {
+            "name": "Manu",
+            "role": "CIO & Co-Founder",
+            "links": []
+          },
+          {
+            "name": "Arjun",
+            "role": "COO & Co-Founder",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": null,
+            "text": "Four Solana engineers who have worked together for 2+ years, with contributions to Agave, Blueshift, Anchor, MagicBlock, Pinocchio, TapeDrive and Surfpool."
+          },
+          {
+            "who": "Vinaya",
+            "text": "Arcium fellow; top of the class in the Solana Foundation x Rektoff Rust Security program; Superteam member."
+          },
+          {
+            "who": "Avhi",
+            "text": "Won the Solana Privacy Hack; Superteam member."
+          },
+          {
+            "who": "Manu",
+            "text": "A Solana client extension merged into Surfpool; wins at the Chainlink Block Magic and Push BRB hackathons."
+          },
+          {
+            "who": "Arjun",
+            "text": "Built lotry.fun ($50K+ volume); 11+ hackathon wins; Solana Summer Fellowship 2024; Arcium Fellowship 2025."
+          },
+          {
+            "who": null,
+            "text": "Private mainnet alpha live; Colosseum honorable mention; accepted into the Helius Startup Launchpad; ACE live through Jito BAM."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://www.ordrtrade.com/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/ordrtrade"
+          }
+        ],
+        "note": null
+      }
+    },
+    "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta": {
+      "company": "ACCRUE",
+      "ticker": "ACCRUE",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/accrue",
+        "page_name": "ACCRUE",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://justspark.fun/ideas/accrue"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/justsparkideas"
+          }
+        ],
+        "note": "the page says \"There is no team yet\"; it presents a Spark idea that is looking for a team, and shows the status \"Migrated\""
+      }
+    },
+    "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta": {
+      "company": "Areal Finance",
+      "ticker": "ARL",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/areal-finance",
+        "page_name": "Areal Finance",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://areal.finance/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/areal_finance"
+          }
+        ],
+        "note": null
+      }
+    },
+    "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta": {
+      "company": "Basket",
+      "ticker": "BASKET",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/basket",
+        "page_name": "Basket",
+        "tried": [],
+        "people": [],
+        "says": [
+          {
+            "who": null,
+            "text": "Basket won the JustSparkIdeas hackathon and received a $3,000 investment through a decision market."
+          },
+          {
+            "who": null,
+            "text": "Built two curation models, fixed-weight and dynamic-weight, for thematic index tokens on Solana."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://basketsolana.xyz/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/Basket_on_sol"
+          }
+        ],
+        "note": "the page is written in the first person, without a name"
+      }
+    },
+    "JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta": {
+      "company": "COPE",
+      "ticker": "COPE",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/cope"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
+    },
+    "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta": {
+      "company": "DFD",
+      "ticker": "DFD",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/dfd",
+          "https://metadao.fi/companies/defi-drones",
+          "https://metadao.fi/companies/defidrones"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
+    },
+    "2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta": {
+      "company": "DRAWUP",
+      "ticker": "DRAWUP",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/drawup",
+        "page_name": "DRAWUP",
+        "tried": [],
+        "people": [
+          {
+            "name": "Xris",
+            "role": "Founder/CEO, Part-time",
+            "links": [
+              "https://x.com/xrisborg"
+            ]
+          },
+          {
+            "name": "Spark",
+            "role": "Advisor, Part-time",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Xris",
+            "text": "\"Founding Partner and Chief Wealth Officer at SwissBorg\"."
+          },
+          {
+            "who": "Spark",
+            "text": "10+ years in crypto; go-to-market and product launch strategies."
+          },
+          {
+            "who": null,
+            "text": "Landing page and waitlist live, 0 users (2026-10-15); a partner prop firm in negotiation."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://drawup.xyz/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/DRAWUPxyz"
+          }
+        ],
+        "note": "in its Disclosures the same page writes the name \"Chris\""
+      }
+    },
+    "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta": {
+      "company": "FINAL",
+      "ticker": "FINAL",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/final"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
+    },
+    "Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta": {
+      "company": "Futardio cult",
+      "ticker": "FUTARDIO",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/futardio-cult",
+        "page_name": "Futardio cult",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "X",
+            "url": "https://x.com/thefutardiocult"
+          }
+        ],
+        "note": null
+      }
+    },
+    "Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta": {
+      "company": "Gardenly",
+      "ticker": "GARDEN",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/gardenly",
+        "page_name": "Gardenly",
+        "tried": [],
+        "people": [
+          {
+            "name": "Mateo Lorenzo",
+            "role": "Founder, Full-time",
+            "links": [
+              "https://x.com/MateoLorenzoDev"
+            ]
+          }
+        ],
+        "says": [
+          {
+            "who": "Mateo Lorenzo",
+            "text": "A software engineer from Buenos Aires with 5+ years on apps used by millions; built a consumer longevity app for a large client in Argentina; builds Gardenly alone."
+          },
+          {
+            "who": null,
+            "text": "Company-reported: 2M organic views, 650+ users, 17 subscriptions, $54 MRR (30 Nov), $0 on ads."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://gardenly-app.com/"
+          }
+        ],
+        "note": "the About section also holds a \"Thesis from Charlie Dalton\", an investor's text, not the team's"
+      }
+    },
+    "DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta": {
+      "company": "GeSIM",
+      "ticker": "GSIM",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/gesim",
+        "page_name": "GeSIM",
+        "tried": [],
+        "people": [
+          {
+            "name": "Charchit",
+            "role": "CEO & Co-Founder",
+            "links": []
+          },
+          {
+            "name": "Hrishique",
+            "role": "CTO & Co-Founder",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Charchit",
+            "text": "ETH Denver and ETH Dubai official speaker."
+          },
+          {
+            "who": "Hrishique",
+            "text": "Formerly DevRel at DRPC; Dev Advocate at Starknet."
+          },
+          {
+            "who": null,
+            "text": "Won Ownership Roadshow #2 (May 2026); \"Backed by Superteam India\"; \"Powered by Umbra\"."
+          },
+          {
+            "who": null,
+            "text": "Product live on the Play Store (eSIM, VPN, US virtual number); 658 wallets, 240+ paying users, 301+ on-chain purchases, 133 Seeker reviews, 45–55% margin, $0 paid acquisition."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://www.gesim.xyz/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/GeSIMxyz"
+          },
+          {
+            "label": "Telegram",
+            "url": "https://t.me/gesimxyz"
+          }
+        ],
+        "note": null
+      }
+    },
+    "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta": {
+      "company": "Kimia",
+      "ticker": "KIMIA",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/kimia",
+        "page_name": "Kimia",
+        "tried": [],
+        "people": [
+          {
+            "name": "Tanmay (@tanmayy4l)",
+            "role": "Engineering",
+            "links": []
+          },
+          {
+            "name": "Debanjan (@DebanjannnYaps)",
+            "role": "Product",
+            "links": []
+          },
+          {
+            "name": "Abhirup (@AbhirupTweetOn)",
+            "role": "Ops",
+            "links": []
+          }
+        ],
+        "says": [
+          {
+            "who": "Tanmay (@tanmayy4l)",
+            "text": "4+ years of Solana development; core contributor to Anza, Agave, Wincode, Firedancer and Quantum Falcon SIMD; earlier work at Cleopatra, Pocket Wallet, Ideasdotfun and Moredotfun."
+          },
+          {
+            "who": "Debanjan (@DebanjannnYaps)",
+            "text": "3+ years on Solana; contributions to Solana Foundation, Anchor, Blueshift, Quasar, Anza Labs and Pinocchio."
+          },
+          {
+            "who": "Abhirup (@AbhirupTweetOn)",
+            "text": "3+ years in research, BD and ecosystem; Turbin3 Research Graduate."
+          },
+          {
+            "who": null,
+            "text": "Company-reported: Superteam India Grant, audit completed, public devnet live, an appearance on the ownership.fm podcast."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://kimia.live/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/KimiaProtocol"
+          }
+        ],
+        "note": null
+      }
+    },
+    "5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta": {
+      "company": "MimiKrew",
+      "ticker": "KREW",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "named",
+        "page": "https://metadao.fi/companies/mimikrew",
+        "page_name": "MimiKrew",
+        "tried": [],
+        "people": [
+          {
+            "name": "Theo",
+            "role": "Founder/CEO, Full-time",
+            "links": [
+              "https://x.com/cryp_theo"
+            ]
+          },
+          {
+            "name": "Spark",
+            "role": "Advisor, Part-time",
+            "links": [
+              "https://x.com/JustSparkIdeas"
+            ]
+          }
+        ],
+        "says": [
+          {
+            "who": "Theo",
+            "text": "A Pokémon collector since 2006; five years of crypto marketing and community growth."
+          },
+          {
+            "who": "Spark",
+            "text": "10+ years in crypto; go-to-market and product launch strategies."
+          },
+          {
+            "who": null,
+            "text": "The product is not live: a demo in development, $0 revenue (2026-10-03)."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://mimikrew.xyz/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/MimiKrew"
+          }
+        ],
+        "note": null
+      }
+    },
+    "5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta": {
+      "company": "LFOWN",
+      "ticker": "LFOWN",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/lfown",
+        "page_name": "LFOWN",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://justspark.fun/ideas/memecoins-paired-with-ownership-coins"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/JustSparkIdeas"
+          }
+        ],
+        "note": "the page says \"There is no team yet\"; it names Vibhu only as the author of the idea, and says \"Powered by Spark\"; it is looking for a team to build it"
+      }
+    },
+    "CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta": {
+      "company": "NECTAR",
+      "ticker": "NECTAR",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/nectar"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
+    },
+    "95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta": {
+      "company": "ORENDAL",
+      "ticker": "ORENDAL",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/orendal"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
+    },
+    "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta": {
+      "company": "POKER",
+      "ticker": "POKER",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/poker"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
+    },
+    "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta": {
+      "company": "PREDICT",
+      "ticker": "PREDICT",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/predict",
+        "page_name": "PREDICT",
+        "tried": [],
+        "people": [],
+        "says": [
+          {
+            "who": null,
+            "text": "Live on mainnet: an open-source Solana implementation of Paradigm's pm-AMM (1 Solana program, 26 instructions, a TypeScript SDK, 266 tests, MIT license)."
+          }
+        ],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://predict-pm-amm.dev/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/Predict_PM_AMM"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/JustSparkIdeas"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/sparkfun-labs/pm-amm"
+          }
+        ],
+        "note": "the page says \"There is no team yet\"; it presents a Spark idea that is looking for builders to make apps on top"
+      }
+    },
+    "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta": {
+      "company": "Superclaw",
+      "ticker": "SUPER",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "none_named",
+        "page": "https://metadao.fi/companies/superclaw",
+        "page_name": "Superclaw",
+        "tried": [],
+        "people": [],
+        "says": [],
+        "links": [
+          {
+            "label": "website",
+            "url": "https://superclaw.org/"
+          },
+          {
+            "label": "X",
+            "url": "https://x.com/superclaworg"
+          }
+        ],
+        "note": "it mentions a \"core engineering team (AI, backend, blockchain)\" without names"
+      }
+    },
+    "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta": {
+      "company": "TSET",
+      "ticker": "TSET",
+      "status": "not_checked",
+      "filing": null,
+      "people": [],
+      "note": "no Blockworks filing has been looked for yet",
+      "read": null,
+      "metadao": {
+        "source": "metadao.fi company page (About), read by hand 2026-12-12",
+        "read": "2026-12-12",
+        "status": "page_not_found",
+        "page": null,
+        "page_name": null,
+        "tried": [
+          "https://metadao.fi/companies/tset",
+          "https://metadao.fi/companies/tset-1"
+        ],
+        "people": [],
+        "says": [],
+        "links": [],
+        "note": "no such page (HTTP 404), and the company is not in the site's list or search"
+      }
     }
   }
 }

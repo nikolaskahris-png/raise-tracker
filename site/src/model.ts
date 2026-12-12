@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { sum, type Micro } from './money.ts';
 import {
-  FLOW_CLASSES, parseCommits, parseFlows, parseProjects, parseShipped, parseNames, parseReadings, parseMarket, parseRaises, parseScanReport, parseTreasury, parseTreasuryReport,
-  type CommitRow, type MarketRow, type Project, type ShippedRow, type PressName, type Reading, type Flow, type FlowClass, type Raise, type ScanReport, type TreasuryReport, type TreasuryRow, type UndecodedLaunch,
+  FLOW_CLASSES, parseCommits, parseFlows, parseProjects, parseShipped, parseNames, parseReadings, parseMarket, parseRaises, parseScanReport, parseTeams, parseTreasury, parseTreasuryReport,
+  type CommitRow, type MarketRow, type Project, type ShippedRow, type Team, type PressName, type Reading, type Flow, type FlowClass, type Raise, type ScanReport, type TreasuryReport, type TreasuryRow, type UndecodedLaunch,
 } from './schema.ts';
 
 export { MIN_REAL_RAISE } from './constants.ts';
@@ -25,6 +25,8 @@ export type Inputs = {
   /** Token price and pool liquidity per company (market.csv); empty when the scan has not written the file yet. */
   readonly market: readonly MarketRow[];
   readonly projects: readonly Project[];
+  /** registry/team.json: each team as its Blockworks filing and its metadao.fi company page give it; empty when the file is not there. */
+  readonly teams?: ReadonlyMap<string, Team>;
   /** data/facts.json + registry/ai-summaries.json (Asked -> Done, research files); empty when the files are not there. */
   readonly research?: Research;
   /** sha256 of raises.csv exactly as the site read it (line endings normalised to LF, as the scan wrote it). */
@@ -46,6 +48,7 @@ export function readInputs(dataDir: string, registryDir: string): Inputs {
     shipped: parseShipped(f('shipped.csv')),
     market: existsSync(join(dataDir, 'market.csv')) ? parseMarket(f('market.csv')) : [],
     projects: parseProjects(readFileSync(join(registryDir, 'projects.json'), 'utf8')),
+    teams: existsSync(join(registryDir, 'team.json')) ? parseTeams(readFileSync(join(registryDir, 'team.json'), 'utf8')) : new Map(),
     research: readResearch(dataDir, registryDir),
   };
 }
@@ -130,6 +133,7 @@ export type Company = {
   readonly code: CodeInfo;
   readonly shipped: Shipped | null;
   readonly market: MarketRow | null; // null: no market.csv row for this company
+  readonly team: Team | null; // null: team.json has no entry for this company
 };
 
 export type Site = {
@@ -196,7 +200,7 @@ export function buildSite(inputs: Inputs): Site {
         const totalOut = -sum(flows.filter((f) => f.usdc < 0n).map((f) => f.usdc));
         treasury = { row, flows, byClass, totalIn, totalOut, net: totalIn - totalOut };
       }
-      return { raise: r, name, displayName, treasury, reading: inputs.readings.get(r.mint) ?? null, code: codeOf(r.mint, inputs.projects, inputs.commits), shipped: shippedOf(r.mint, inputs.shipped), market: inputs.market.find((m) => m.mint === r.mint) ?? null, problem: row ? null : problemFor(r.metadataSymbol ?? r.mint.slice(0, 8)) ?? problemFor(r.mint.slice(0, 8)) };
+      return { raise: r, name, displayName, treasury, reading: inputs.readings.get(r.mint) ?? null, code: codeOf(r.mint, inputs.projects, inputs.commits), shipped: shippedOf(r.mint, inputs.shipped), market: inputs.market.find((m) => m.mint === r.mint) ?? null, team: inputs.teams?.get(r.mint) ?? null, problem: row ? null : problemFor(r.metadataSymbol ?? r.mint.slice(0, 8)) ?? problemFor(r.mint.slice(0, 8)) };
     })
     .sort((a, b) => Number((b.raise.raised ?? 0n) - (a.raise.raised ?? 0n)) || a.raise.mint.localeCompare(b.raise.mint));
 

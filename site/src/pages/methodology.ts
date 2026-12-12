@@ -81,9 +81,10 @@ ${checksSection(site)}
 <li><b>MetaDAO's open-source programs</b> (<a href="https://github.com/metaDAOproject/programs" rel="noopener">github.com/metaDAOproject/programs</a>). We decode accounts with the field layouts in that code, one layout per program version.</li>
 <li><b>Each token's onchain metadata</b> (its Metaplex metadata account), for the company's name and symbol. It is onchain and anyone can read it, but whoever controls the token's metadata chose it, so names are marked as declared.</li>
 <li><b>GitHub</b> (<code>api.github.com</code>): the public repositories of the organisations in the registry, and their commits, within the API's rate limits. Teams' own sites and Blockworks Token Transparency filings are read by hand, one page per team, for the link to a repository or the declaration that the code is private or open; only that link and the page are kept.</li>
+<li><b>What each team wrote about itself</b>, read by hand: the "Known Project Team" section of its Blockworks Token Transparency filing (names and titles), and its company page on metadao.fi (names, roles, the team's own links and what it says it has done). See <a href="#team">Team</a>.</li>
 <li><b>Published articles</b>, only to add a project name that the onchain metadata does not give. We quote the sentence word for word, with the article's date and the day we read it, and take nothing else from it.</li>
 </ul>
-<p>We do not collect from websites whose terms forbid automated collection, and we never compile information about a person. Founder information appears only when founders add it themselves.</p>
+<p>We do not collect from websites whose terms forbid automated collection, and we never compile information about a person from other people's pages. What a page says about a team comes from what that team published about itself, with the source and the day it was read.</p>
 
 <h2 id="raise">How a raise is read</h2>
 <p>Every raise on the MetaDAO launchpad has a <b>launch account</b>, an address derived from the token's mint. It records the raise's terms and state: the minimum, how much investors committed, how much was raised, when it opened and closed, the team's monthly budget and who can spend it, the insider lock and the performance package. Each figure in a raise card links to that account.</p>
@@ -153,6 +154,15 @@ ${PROGRAMS.map((p) => `<tr><td>${chip(p.id, 'address', p.v)}</td><td>${chip(p.id
 <h2 id="not-in-table">What is not in the companies table</h2>
 <p>The table holds every raise that completed through MetaDAO's launchpad programs and has a DAO we can read. MetaDAO, Omnipair, Sanctum and Flash.Trade use MetaDAO's decision markets, but there is no launch account for them in the launchpad programs we decode: no raise amount, no raise date, and no treasury whose history starts at a raise. We do not show them rather than invent those figures. Their names are in the registry; nothing about them is guessed.</p>
 
+<h2 id="team">Team</h2>
+<p>Each company page has a <b>Team</b> section with two sources, both written by the team itself, kept apart and never merged. Names, titles and roles are copied exactly as each source gives them, and pseudonyms as published. When the two sources name different people, or spell a name differently, both are shown, each with its source; we do not choose. Nothing in this section is checked by this site. Both sources are in <code>registry/team.json</code>.</p>
+<ul>
+<li><b>Blockworks filing</b>: the "Known Project Team" section of the team's own Token Transparency filing, read by hand, with the filing's version and the day it was read. Only names and titles are kept. What the filing says about each person's past work is not copied: Blockworks' terms forbid copying and republishing, so the page links the filing instead. "No filing found" means the issuer is not in Blockworks' list of issuer-filed disclosures; that list was not shown in full when we read it, so this is not certain. "Not checked yet" means nobody has looked for a filing.</li>
+<li><b>metadao.fi company page</b>: the About section of the team's own company page on metadao.fi, read by hand with MetaDAO's written permission, with the day it was read. metadao.fi refuses automated requests, so these pages are not read by a program and the section does not update itself: the date on the page is the day a person read it. The section shows the names and roles the page gives, the personal links the team put on it, and a short English summary of what the team says it has done (past jobs, companies, backers, users and revenue). Every line of that summary is marked <b>as stated by the team</b> and links to the page: it is the team's word, not a fact this site has checked. When no page is found, the addresses tried are listed.</li>
+</ul>
+<p>When neither source names anyone, the section says <b>No public team disclosed</b> in the sources checked, with the day of each check. That says only what those two sources show; a team can still be known elsewhere.</p>
+<p>The research file written by the model gets these as facts of their own: the names each source gives, and what the team says, in a fact that begins "The team says" and that has no figure the model may copy. Code refuses a sentence that cites what the team says without saying that the team says it ("says", "stated", "according to"). See <a href="#ai">AI</a>.</p>
+
 <h2 id="shipped">Releases and people who committed</h2>
 <p>On a company's page, <b>Public code</b> adds two counts for each public repository the registry lists for the team, read from the GitHub API once a day. They count what was published since the raise, and say nothing about work that is not public.</p>
 <ul>
@@ -192,7 +202,7 @@ ${methodologyAi(ctx)}
 <li>Whether each <b>admin-key movement</b> matches the proposal shown before it.</li>
 <li>Raises on launchpad ${programChip('v05')} and ${programChip('v041')}, which are counted but not decoded: their code is not in the current version of MetaDAO's repository.</li>
 <li>Treasuries whose USDC account is not owned by the DAO vault, shown as not read.</li>
-<li>Founder history, and the code of teams whose repository we could not find, until founders claim their pages.</li>
+<li>Whether what a team says about its people and its past work is true: the <a href="#team">Team</a> section shows it as the team states it, and nothing in it is checked. The code of teams whose repository we could not find, until founders claim their pages.</li>
 <li>Whether the transaction logs the RPC returns are complete. Providers can cut long logs short, and the publication gate does not check for it yet.</li>
 </ul>
 

@@ -510,6 +510,108 @@ export function parseProjects(json: string): readonly Project[] {
   });
 }
 
+// ---- registry/team.json ----------------------------------------------------------------------------
+
+/** Two sources, kept apart (DECISIONS.md 2026-12-07 and 2026-12-12). Nothing in them is checked by this site. */
+export const FILING_STATUSES = ['named', 'none_named', 'no_filing_found', 'not_checked'] as const;
+export const PAGE_STATUSES = ['named', 'none_named', 'page_not_found'] as const;
+export type FilingPerson = { readonly name: string; readonly title: string; readonly table: string };
+/** The team's own Blockworks Token Transparency filing, Section 02, read by hand. */
+export type Filing = {
+  readonly status: (typeof FILING_STATUSES)[number];
+  readonly url: string | null;
+  readonly version: string | null;
+  readonly people: readonly FilingPerson[];
+  readonly note: string | null;
+  readonly read: Date | null;
+};
+export type PagePerson = { readonly name: string; readonly role: string | null; readonly links: readonly string[] };
+export type TeamSays = { readonly who: string | null; readonly text: string };
+/** The team's own company page on metadao.fi (About), read by hand under MetaDAO's permission. */
+export type TeamPage = {
+  readonly status: (typeof PAGE_STATUSES)[number];
+  readonly url: string | null;
+  readonly tried: readonly string[];
+  readonly read: Date;
+  readonly people: readonly PagePerson[];
+  readonly says: readonly TeamSays[];
+  readonly links: readonly { readonly label: string; readonly url: string }[];
+  readonly note: string | null;
+};
+export type Team = { readonly mint: string; readonly filing: Filing; readonly page: TeamPage | null };
+
+export const METADAO_COMPANY_PAGE = 'https://metadao.fi/companies/';
+
+export function parseTeams(json: string): ReadonlyMap<string, Team> {
+  const raw = JSON.parse(json) as { teams?: Record<string, Record<string, unknown>> };
+  if (!raw.teams || typeof raw.teams !== 'object') throw new SchemaError('team.json: no teams');
+  const out = new Map<string, Team>();
+  const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() !== '' ? v : null);
+  const day = (where: string, v: unknown): Date => {
+    if (typeof v !== 'string' || !DAY.test(v) || Number.isNaN(Date.parse(v))) throw new SchemaError(`${where}: date must be YYYY-MM-DD`);
+    return new Date(`${v}T00:00:00Z`);
+  };
+  const https = (where: string, v: unknown): string => {
+    if (typeof v !== 'string' || !/^https:\/\/[^\s"<>]+$/.test(v)) throw new SchemaError(`${where}: not an https link: ${String(v)}`);
+    return v;
+  };
+  for (const [mint, t] of Object.entries(raw.teams)) {
+    const where = `team.json ${String(t['ticker'] ?? mint)}`;
+    if (!BASE58.test(mint)) throw new SchemaError(`team.json: key ${mint} is not a mint`);
+    const status = t['status'] as Filing['status'];
+    if (!(FILING_STATUSES as readonly string[]).includes(status)) throw new SchemaError(`${where}: unknown status "${String(t['status'])}"`);
+    const people = (Array.isArray(t['people']) ? t['people'] : []) as Record<string, unknown>[];
+    const fp = people.map((p): FilingPerson => {
+      const name = str(p['name']), title = str(p['title']);
+      if (!name || !title) throw new SchemaError(`${where}: a filing person needs a name and a title`);
+      return { name, title, table: str(p['table']) ?? '' };
+    });
+    const hasFiling = status === 'named' || status === 'none_named';
+    if (status === 'named' && fp.length === 0) throw new SchemaError(`${where}: named but no people`);
+    if (status !== 'named' && fp.length > 0) throw new SchemaError(`${where}: ${status} but lists people`);
+    const filing: Filing = {
+      status, people: fp, note: str(t['note']),
+      url: hasFiling ? https(`${where} filing`, t['filing']) : null,
+      version: hasFiling ? str(t['filing_version']) : null,
+      read: status === 'not_checked' ? null : day(`${where} read`, t['read']),
+    };
+    let page: TeamPage | null = null;
+    const m = t['metadao'] as Record<string, unknown> | undefined;
+    if (m) {
+      const w = `${where} metadao`;
+      const ps = m['status'] as TeamPage['status'];
+      if (!(PAGE_STATUSES as readonly string[]).includes(ps)) throw new SchemaError(`${w}: unknown status "${String(m['status'])}"`);
+      const url = ps === 'page_not_found' ? null : https(`${w} page`, m['page']);
+      if (url && !url.startsWith(METADAO_COMPANY_PAGE)) throw new SchemaError(`${w}: page is not a metadao.fi company page: ${url}`);
+      const tried = (Array.isArray(m['tried']) ? m['tried'] : []).map((u) => https(`${w} tried`, u));
+      if (ps === 'page_not_found' && tried.length === 0) throw new SchemaError(`${w}: page_not_found needs the addresses tried`);
+      const pp = ((Array.isArray(m['people']) ? m['people'] : []) as Record<string, unknown>[]).map((p): PagePerson => {
+        const name = str(p['name']);
+        if (!name) throw new SchemaError(`${w}: a person without a name`);
+        return { name, role: str(p['role']), links: (Array.isArray(p['links']) ? p['links'] : []).map((u) => https(`${w} ${name}`, u)) };
+      });
+      if (ps === 'named' && pp.length === 0) throw new SchemaError(`${w}: named but no people`);
+      if (ps !== 'named' && pp.length > 0) throw new SchemaError(`${w}: ${ps} but lists people`);
+      const names = new Set(pp.map((p) => p.name));
+      const says = ((Array.isArray(m['says']) ? m['says'] : []) as Record<string, unknown>[]).map((s): TeamSays => {
+        const text = str(s['text']), who = str(s['who']);
+        if (!text) throw new SchemaError(`${w}: an empty "says"`);
+        if (who !== null && !names.has(who)) throw new SchemaError(`${w}: "says" about ${who}, who is not among the people of the page`);
+        return { who, text };
+      });
+      if (ps === 'page_not_found' && says.length > 0) throw new SchemaError(`${w}: no page, so nothing the team says on it`);
+      const links = ((Array.isArray(m['links']) ? m['links'] : []) as Record<string, unknown>[]).map((l) => {
+        const label = str(l['label']);
+        if (!label) throw new SchemaError(`${w}: a link without a label`);
+        return { label, url: https(`${w} ${label}`, l['url']) };
+      });
+      page = { status: ps, url, tried, read: day(`${w} read`, m['read']), people: pp, says, links, note: str(m['note']) };
+    }
+    out.set(mint, { mint, filing, page });
+  }
+  return out;
+}
+
 // ---- shipped.csv -----------------------------------------------------------------------------------
 
 export type ShippedRow = {
