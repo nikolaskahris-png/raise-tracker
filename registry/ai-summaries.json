@@ -284,9 +284,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta": {
-   "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
+   "batch_id": "msgbatch_012Z5U8jrJcfhHb9vxSNmavQ",
    "error": null,
-   "hash": "22be2571b5c65789f96988117fcfb811ef713dd5bfda29190986b2cc2b7ac0bf",
+   "hash": "8bb7ae568e1bb18bbd6c4df5aee8c96f5bb1c0d7d5979acec3a5b3739b2ab184",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -295,26 +295,25 @@
       "facts": [
        "RAWR.code"
       ],
-      "text": "Which repository holds the open code the team's filing describes?"
+      "text": "Which repository holds the team's code, given the filing says the code is open but no repository was found?"
      },
      {
       "facts": [
        "RAWR-2.done"
       ],
-      "text": "What does the token:mint_to instruction in RAWR-2 do to money?"
+      "text": "What does RAWR-2 do to the treasury, since its effect on money is not modelled?"
      },
      {
       "facts": [
-       "RAWR-1.done",
-       "RAWR.market_approved"
+       "RAWR-2.done"
       ],
-      "text": "Can the team explain what the 19,000.00 USDC paid out by RAWR-1 was used for?"
+      "text": "Can the team explain what the token:mint_to instruction in RAWR-2 was used for?"
      },
      {
       "facts": [
-       "RAWR.team"
+       "RAWR-1.done"
       ],
-      "text": "Who are the team members beyond the CEO and COO named in the Blockworks filing?"
+      "text": "Who is the recipient of the 19,000.00 USDC paid under RAWR-1?"
      }
     ],
     "report": [
@@ -322,40 +321,40 @@
       "facts": [
        "RAWR.raise"
       ],
-      "text": "Jurassic (RAWR) raised $200,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $15,287,173.30 against a minimum of $200,000.00, completing on 2026-05-15."
+      "text": "Jurassic (RAWR) raised $200,000.00 on the MetaDAO launchpad (permissionless track) and investors committed $15,287,173.30, with the raise completed on 2026-05-15."
      },
      {
       "facts": [
        "RAWR.treasury"
       ],
-      "text": "The DAO treasury held $154,217.99 USDC."
+      "text": "The DAO treasury held $150,217.99 USDC."
      },
      {
       "facts": [
        "RAWR.team_budget"
       ],
-      "text": "The team drew $56,000.00 through its spending limit, which is 87.5% of the $64,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $60,000.00 through its spending limit, which is 93.8% of the $64,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "RAWR.limit_same"
       ],
-      "text": "The spending limit allows $8,000.00 per month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set: $8,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
-       "RAWR.team"
+       "RAWR.team",
+       "RAWR.code"
       ],
-      "text": "The team's own Blockworks filing names Aleksandar Pavlovic (CEO) and Vukan Ljubojevic (COO)."
+      "text": "The team's own Blockworks filing names Aleksandar Pavlovic (CEO) and Vukan Ljubojevic (COO), and says its code is open, but no repository was found."
      },
      {
       "facts": [
-       "RAWR.code",
        "RAWR.proposals",
        "RAWR-1.done",
        "RAWR-2.done"
       ],
-      "text": "The team's filing says its code is open, but no repository was found. 2 proposals were launched for trading, both Passed, and RAWR-1 paid 19,000.00 USDC as asked, while RAWR-2 was not decoded."
+      "text": "2 proposals were launched for trading and both passed; RAWR-1 paid 19,000.00 USDC as asked, and RAWR-2 is not decoded as to its effect on money."
      }
     ]
    },
@@ -370,14 +369,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2877,
-    "output_tokens": 699,
+    "output_tokens": 659,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T12:41:09+00:00"
+   "written_utc": "2026-12-12T21:04:43+00:00"
   },
   "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
@@ -663,9 +662,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta": {
-   "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
+   "batch_id": "msgbatch_012Z5U8jrJcfhHb9vxSNmavQ",
    "error": null,
-   "hash": "ccb9b3c1d2843cbabb1e13b1198f3a0b9ef5631d81a08323806f92cee3581553",
+   "hash": "e4d3baef4c92f0d0af06909b5216da61843a949aeede858e571e0d7630dc0953",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -674,25 +673,25 @@
       "facts": [
        "KREW.team"
       ],
-      "text": "Who are the members of the MimiKrew team?"
+      "text": "Which people make up the MimiKrew team?"
      },
      {
       "facts": [
        "KREW.code"
       ],
-      "text": "Can the team explain where the public code for KREW is located?"
+      "text": "Where is the public code for MimiKrew kept?"
      },
      {
       "facts": [
        "KREW-1.done"
       ],
-      "text": "What token is transferred by the KREW-1 proposal instructions?"
+      "text": "What token does KREW-1 transfer, and how was it used after it passed?"
      },
      {
       "facts": [
-       "KREW.treasury"
+       "KREW.team_budget"
       ],
-      "text": "How does the team plan to use the remaining DAO treasury of $12,229.04 USDC?"
+      "text": "Can the team explain what the $4,000.00 drawn through the spending limit was spent on?"
      }
     ],
     "report": [
@@ -712,13 +711,13 @@
       "facts": [
        "KREW.team_budget"
       ],
-      "text": "The team drew $4,000.00 through its spending limit, which is 100.0% of the $4,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $4,000.00 through its spending limit, which is 66.7% of the $6,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "KREW.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $2,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set, $2,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -732,7 +731,7 @@
        "KREW.proposals",
        "KREW-1.done"
       ],
-      "text": "1 proposal was launched for trading and it Passed: KREW-1 has instructions that transfer 1.00 CBH82LQaVV9JhzHsjxexfH4iWxgWNBDWnGYMp8DNaaMf, asking for a token other than USDC, which USDC movements do not show."
+      "text": "1 proposal was launched for trading and it Passed; KREW-1 transfers 1.00 CBH82LQaVV9JhzHsjxexfH4iWxgWNBDWnGYMp8DNaaMf and asks for a token other than USDC, which USDC movements do not show."
      }
     ]
    },
@@ -746,15 +745,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2646,
-    "output_tokens": 626,
+    "input_tokens": 2671,
+    "output_tokens": 621,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T12:41:09+00:00"
+   "written_utc": "2026-12-12T21:04:43+00:00"
   },
   "5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
@@ -1143,9 +1142,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": {
-   "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
+   "batch_id": "msgbatch_012Z5U8jrJcfhHb9vxSNmavQ",
    "error": null,
-   "hash": "1feb7cf77cde9747f2271645c527bea9052fa100f10b6f3e73d93f1b300fca23",
+   "hash": "9c8f011d39c05883e679167dc312d44dd4fde0955b3eedd1be90a6077ed50d96",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -1154,26 +1153,19 @@
       "facts": [
        "AVICI.team_budget"
       ],
-      "text": "Which spending was made from the $1,300,000.00 the team drew, and what was each payment for?"
+      "text": "Which uses has the team made of the $1,300,000.00 it drew through its spending limit?"
      },
      {
       "facts": [
        "AVICI.releases"
       ],
-      "text": "Can the team explain what the 0 GitHub releases since the raise mean for the next planned release?"
+      "text": "Can the team explain what the 0 GitHub releases since the raise mean for the planned product release schedule?"
      },
      {
       "facts": [
-       "AVICI.treasury"
+       "AVICI-1.done"
       ],
-      "text": "How does the team plan to use the DAO treasury of $1,500,000.59 USDC going forward?"
-     },
-     {
-      "facts": [
-       "AVICI-1.done",
-       "AVICI.proposals"
-      ],
-      "text": "Who approved the AVICI-1 proposal, and what was the outcome of its vote?"
+      "text": "What are the terms of the Passed AVICI-1 proposal, given that its instructions contain no transfer?"
      }
     ],
     "report": [
@@ -1193,19 +1185,19 @@
       "facts": [
        "AVICI.team_budget"
       ],
-      "text": "The team drew $1,300,000.00 through its spending limit, which is 92.9% of the $1,400,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $1,300,000.00 through its spending limit, which is 86.7% of the $1,500,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "AVICI.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set, $100,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set: $100,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
        "AVICI.team"
       ],
-      "text": "The team's own Blockworks filing names Sitaram Kakarlamudi (Co-founder & CEO), Abhishek Tiwari (Co-founder & COO) and Varun Lohade (Co-founder & founding engineer)."
+      "text": "The team's Blockworks filing names Sitaram Kakarlamudi (Co-founder & CEO), Abhishek Tiwari (Co-founder & COO), and Varun Lohade (Co-founder & founding engineer)."
      },
      {
       "facts": [
@@ -1214,7 +1206,7 @@
        "AVICI.proposals",
        "AVICI-1.done"
       ],
-      "text": "The public GitHub code under Avici-Labs shows 3 commits in the last 6 months, the last on 2026-07-08, and 0 GitHub releases published since the raise; 1 proposal was launched for trading and it Passed, with no transfer in its instructions."
+      "text": "Public code on GitHub (Avici-Labs) had 3 commits in the last 6 months read, with the last commit on 2026-07-08, and 0 GitHub releases were published since the raise; 1 proposal was launched for trading and it Passed, with no transfer in its instructions."
      }
     ]
    },
@@ -1229,14 +1221,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2816,
-    "output_tokens": 757,
+    "output_tokens": 676,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T12:41:09+00:00"
+   "written_utc": "2026-12-12T21:04:43+00:00"
   },
   "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
@@ -2379,25 +2371,45 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
+   "batch_id": "msgbatch_012Z5U8jrJcfhHb9vxSNmavQ",
    "error": null,
-   "hash": "9a22fc8620f2346cb061210726846044ac5e6d79304012f895e74a929446a299",
+   "hash": "ba8f02227d1d523a6462fae485ccf3494c602a82887ee1b354d18853f39119bb",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
-    "questions": [],
+    "questions": [
+     {
+      "facts": [
+       "LASO.releases"
+      ],
+      "text": "Can the team explain why no GitHub releases were published since the raise?"
+     },
+     {
+      "facts": [
+       "LASO-1.done",
+       "LASO.proposals"
+      ],
+      "text": "What did LASO-1, which passed, change, given that its record shows no transfer in the instructions?"
+     },
+     {
+      "facts": [
+       "LASO.team"
+      ],
+      "text": "Who are the team members beyond Hunter Monk and Daniel Kelly, and what roles do they hold?"
+     }
+    ],
     "report": [
      {
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, completing on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) against a minimum of $750,000.00, and the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $583,195.20 USDC."
+      "text": "The DAO treasury held $583,195.33 USDC."
      },
      {
       "facts": [
@@ -2409,29 +2421,29 @@
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "The spending limit now allows $68,333.00 per month, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
+      "text": "The spending limit now allows $68,333.00 per month, and at launch the budget was set to $50,000.00; the limit was last set on 30 September 2026 by a proposal that passed a market vote."
      },
      {
       "facts": [
        "LASO.team"
       ],
-      "text": "The team's own Blockworks filing names Hunter Monk as Founder and Daniel Kelly for Marketing and UX."
+      "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX)."
      },
      {
       "facts": [
        "LASO.code",
        "LASO.releases"
       ],
-      "text": "Public code on GitHub (LasoFinance) shows 346 commits in the last 6 months, with the last commit on 2026-12-11, and 0 GitHub releases were published since the raise."
+      "text": "The public GitHub code (LasoFinance) had 346 commits in the last 6 months read, with the last commit on 2026-12-11, and 0 GitHub releases were published since the raise."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "questions",
-     "reason": "0 questions, not 3 to 5",
-     "text": null
+     "part": "questions[0]",
+     "reason": "asks about \"milestones\", which no fact it cites mentions",
+     "text": "Which milestones or deliverables is the team funding with the $354,999.00 it drew through its spending limit?"
     }
    ],
    "usage": {
@@ -2443,14 +2455,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2762,
-    "output_tokens": 441,
+    "output_tokens": 676,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T12:41:09+00:00"
+   "written_utc": "2026-12-12T21:04:43+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
