@@ -6846,7 +6846,7 @@
    "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
    "symbol": "UMBRA",
    "name": "Umbra",
-   "hash": "c4ac61992941f2cdbb39a90341a099d011e4d94401bdbcc6fcc7b7cebd18bfd6",
+   "hash": "1aa9fecf4ab86b7124919f297e90d7a40498e25b04a6c7916b9fc5667dd6b037",
    "facts": [
     {
      "id": "UMBRA.raise",
@@ -6889,9 +6889,9 @@
     {
      "id": "UMBRA.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480743205, 14.07 months after the raise.",
+     "text": "That balance was read at slot 480770275, 14.07 months after the raise.",
      "display_values": [
-      "480743205",
+      "480770275",
       "14.07",
       "UMBRA"
      ],
@@ -6966,13 +6966,13 @@
     {
      "id": "UMBRA.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.2263 and the pool held $521,061.70 USDC.",
+     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.2263 and the pool held $521,071.63 USDC.",
      "display_values": [
       "$0.2263",
       "$0.23",
       "0.2263 USDC",
-      "$521,061.70",
-      "$521,062",
+      "$521,071.63",
+      "$521,072",
       "$521.1K",
       "2026-12-12",
       "12 December 2026",
@@ -7009,6 +7009,19 @@
       "UMBRA"
      ],
      "url": "https://app.blockworks.com/projects/umbra/disclosures",
+     "for_model": true
+    },
+    {
+     "id": "UMBRA.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "UMBRA"
+     ],
+     "url": "https://metadao.fi/companies/umbra",
      "for_model": true
     },
     {
@@ -7193,7 +7206,7 @@
    "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
    "symbol": "AVICI",
    "name": "Avici",
-   "hash": "9c8f011d39c05883e679167dc312d44dd4fde0955b3eedd1be90a6077ed50d96",
+   "hash": "e7df98b1690695b539ff1303c1093cdd6ffc0cbcf933aef83805625f118e8790",
    "facts": [
     {
      "id": "AVICI.raise",
@@ -7236,9 +7249,9 @@
     {
      "id": "AVICI.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480744339, 13.81 months after the raise.",
+     "text": "That balance was read at slot 480771430, 13.81 months after the raise.",
      "display_values": [
-      "480744339",
+      "480771430",
       "13.81",
       "AVICI"
      ],
@@ -7279,14 +7292,14 @@
     {
      "id": "AVICI.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.2127 and the pool held $545,687.86 USDC.",
+     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.2128 and the pool held $545,826.63 USDC.",
      "display_values": [
-      "$0.2127",
+      "$0.2128",
       "$0.21",
-      "0.2127 USDC",
-      "$545,687.86",
-      "$545,688",
-      "$545.7K",
+      "0.2128 USDC",
+      "$545,826.63",
+      "$545,827",
+      "$545.8K",
       "2026-12-12",
       "12 December 2026",
       "December 2026",
@@ -7310,6 +7323,19 @@
       "AVICI"
      ],
      "url": "https://app.blockworks.com/projects/avici-money/disclosures",
+     "for_model": true
+    },
+    {
+     "id": "AVICI.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "AVICI"
+     ],
+     "url": "https://metadao.fi/companies/avici",
      "for_model": true
     },
     {
@@ -7367,7 +7393,7 @@
    "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
    "symbol": "LOYAL",
    "name": "Loyal",
-   "hash": "994ca335cdfe4617fc45684b00d09a1661eeebfde0ee354a84cced8b74a95ce6",
+   "hash": "74b6b798de7ba9d140559843794110b311f324d695585159b962c6c127b88aa7",
    "facts": [
     {
      "id": "LOYAL.raise",
@@ -7409,9 +7435,9 @@
     {
      "id": "LOYAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480744388, 13.67 months after the raise.",
+     "text": "That balance was read at slot 480771477, 13.67 months after the raise.",
      "display_values": [
-      "480744388",
+      "480771477",
       "13.67",
       "LOYAL"
      ],
@@ -7513,6 +7539,19 @@
      "for_model": true
     },
     {
+     "id": "LOYAL.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "LOYAL"
+     ],
+     "url": "https://metadao.fi/companies/loyal",
+     "for_model": true
+    },
+    {
      "id": "LOYAL.code",
      "kind": "code",
      "text": "Public code on GitHub (loyal-labs): 2635 commits in the last 6 months read; the last commit was on 2026-12-10.",
@@ -7608,7 +7647,7 @@
    "mint": "ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta",
    "symbol": "ZKFG",
    "name": "ZKFG",
-   "hash": "4a485c06a240c84e763bcdafa736873230de7c328f1d0bdf38f3c9881fd8f0d6",
+   "hash": "1a985f851c5e9263c13d4fd4bb02b349452e4c69c9bf42c49076c7040ede9200",
    "facts": [
     {
      "id": "ZKFG.raise",
@@ -7662,10 +7701,10 @@
     {
      "id": "ZKFG.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480744491, 13.62 months after the raise.",
+     "text": "That balance was read at slot 480771581, 13.63 months after the raise.",
      "display_values": [
-      "480744491",
-      "13.62",
+      "480771581",
+      "13.63",
       "ZKFG"
      ],
      "url": "https://explorer.solana.com/address/964VGXgMGmmFC4LSmyDZpq9Kfr814jafazXNxcrM9ReW",
@@ -7747,6 +7786,19 @@
       "ZKFG"
      ],
      "url": "https://app.blockworks.com/projects/zklsol/disclosures",
+     "for_model": true
+    },
+    {
+     "id": "ZKFG.team_page",
+     "kind": "team",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "ZKFG"
+     ],
+     "url": "site:company/ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta/",
      "for_model": true
     },
     {
@@ -7890,7 +7942,7 @@
    "mint": "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta",
    "symbol": "PAYS",
    "name": "Paystream",
-   "hash": "b4b0345a9824a437bd9a778fe7f474f0e0602c738d020f7e86997719f63b96f8",
+   "hash": "a19ee67234431e7f172ae935863011585f329ba2a7da4cc090ca98fad0688869",
    "facts": [
     {
      "id": "PAYS.raise",
@@ -7945,9 +7997,9 @@
     {
      "id": "PAYS.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480746694, 13.51 months after the raise.",
+     "text": "That balance was read at slot 480773782, 13.51 months after the raise.",
      "display_values": [
-      "480746694",
+      "480773782",
       "13.51",
       "PAYS"
      ],
@@ -8016,11 +8068,24 @@
     {
      "id": "PAYS.team",
      "kind": "team",
-     "text": "No team disclosure by the issuer was found; no people are named.",
+     "text": "No Blockworks filing by the issuer was found.",
      "display_values": [
       "PAYS"
      ],
      "url": "site:company/PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta/",
+     "for_model": true
+    },
+    {
+     "id": "PAYS.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: the page shows the status \"Migrated\".",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "PAYS"
+     ],
+     "url": "https://metadao.fi/companies/paystream",
      "for_model": true
     },
     {
@@ -8108,7 +8173,7 @@
    "mint": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
    "symbol": "SOLO",
    "name": "Solomon",
-   "hash": "a1c9440d333a61957a06175be2e5d3056fefd02a697f9a3fb43872c40112a7ce",
+   "hash": "db61cd4ae8daa7af42fc9b03e8780e216c1ed99adece6a216d1fe37189f955f1",
    "facts": [
     {
      "id": "SOLO.raise",
@@ -8150,10 +8215,10 @@
     {
      "id": "SOLO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480746781, 12.78 months after the raise.",
+     "text": "That balance was read at slot 480773863, 12.79 months after the raise.",
      "display_values": [
-      "480746781",
-      "12.78",
+      "480773863",
+      "12.79",
       "SOLO"
      ],
      "url": "https://explorer.solana.com/address/5fXTMYU4CDN4giWraBoexRVarZZ9TtMrn3MhRpxCeKeR",
@@ -8237,6 +8302,29 @@
       "SOLO"
      ],
      "url": "https://app.blockworks.com/projects/solomon-labs/disclosures",
+     "for_model": true
+    },
+    {
+     "id": "SOLO.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "SOLO"
+     ],
+     "url": "https://metadao.fi/companies/solomon",
+     "for_model": true
+    },
+    {
+     "id": "SOLO.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: One year in closed beta with real users and \"seven figures in TVL\", with no incidents during the October 10th Binance dislocation; custody with Ceffu; Solana programs audited; admin through a Squads multisig.",
+     "display_values": [
+      "SOLO"
+     ],
+     "url": "https://metadao.fi/companies/solomon",
      "for_model": true
     },
     {
@@ -8362,7 +8450,7 @@
    "mint": "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta",
    "symbol": "RNGR",
    "name": "Ranger Finance (RNGR)",
-   "hash": "316d62f7e6fffe8b435708ec06a290c994b001b57b7c9508cd377c1bab3ac252",
+   "hash": "51f7981fa3e1df88225ff8be274eddfc25d454e99c31546863f85b84d08c63f4",
    "facts": [
     {
      "id": "RNGR.raise",
@@ -8404,9 +8492,9 @@
     {
      "id": "RNGR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480746830, 11.04 months after the raise.",
+     "text": "That balance was read at slot 480773915, 11.04 months after the raise.",
      "display_values": [
-      "480746830",
+      "480773915",
       "11.04",
       "RNGR"
      ],
@@ -8488,11 +8576,34 @@
     {
      "id": "RNGR.team",
      "kind": "team",
-     "text": "No team disclosure by the issuer was found; no people are named.",
+     "text": "No Blockworks filing by the issuer was found.",
      "display_values": [
       "RNGR"
      ],
      "url": "site:company/RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta/",
+     "for_model": true
+    },
+    {
+     "id": "RNGR.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: the page shows the status \"Liquidating\".",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "RNGR"
+     ],
+     "url": "https://metadao.fi/companies/ranger",
+     "for_model": true
+    },
+    {
+     "id": "RNGR.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: A trading terminal with a perps aggregator on Solana (Smart Order Router); added Hyperliquid, and spot through Titan Exchange | \"Backed by RockawayX\".",
+     "display_values": [
+      "RNGR"
+     ],
+     "url": "https://metadao.fi/companies/ranger",
      "for_model": true
     },
     {
@@ -8582,7 +8693,7 @@
    "mint": "Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta",
    "symbol": "FUTARDIO",
    "name": "Futardio cult",
-   "hash": "ae48bbbbbef1fe14f100a032694094fded60e483c0bf145b380af74d654d4a65",
+   "hash": "675ad59ca40b991bdb7fa11aaebdd020c1c4fa3ff07e61c738e828f3d5762827",
    "facts": [
     {
      "id": "FUTARDIO.raise",
@@ -8622,9 +8733,9 @@
     {
      "id": "FUTARDIO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748183, 9.30 months after the raise.",
+     "text": "That balance was read at slot 480775258, 9.30 months after the raise.",
      "display_values": [
-      "480748183",
+      "480775258",
       "9.30",
       "FUTARDIO"
      ],
@@ -8697,13 +8808,13 @@
     {
      "id": "FUTARDIO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.0048 and the pool held $9,848.37 USDC.",
+     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.0048 and the pool held $9,849.11 USDC.",
      "display_values": [
       "$0.0048",
       "$0.00",
       "0.0048 USDC",
-      "$9,848.37",
-      "$9,848",
+      "$9,849.11",
+      "$9,849",
       "$9.8K",
       "2026-12-12",
       "12 December 2026",
@@ -8715,13 +8826,16 @@
      "for_model": false
     },
     {
-     "id": "FUTARDIO.team",
+     "id": "FUTARDIO.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "FUTARDIO"
      ],
-     "url": "site:company/Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta/",
+     "url": "https://metadao.fi/companies/futardio-cult",
      "for_model": true
     },
     {
@@ -8857,7 +8971,7 @@
    "mint": "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta",
    "symbol": "SUPER",
    "name": "Superclaw",
-   "hash": "4138e5e2e6fa90b7443954e140167724e68bf6e58bd15ab6306b655aa6f61e62",
+   "hash": "24c1f8e773554bf807acc5cb05645e6cc5c7deae6853dcbc940412899ae46fb6",
    "facts": [
     {
      "id": "SUPER.raise",
@@ -8896,9 +9010,9 @@
     {
      "id": "SUPER.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748382, 9.27 months after the raise.",
+     "text": "That balance was read at slot 480775463, 9.27 months after the raise.",
      "display_values": [
-      "480748382",
+      "480775463",
       "9.27",
       "SUPER"
      ],
@@ -8957,13 +9071,16 @@
      "for_model": false
     },
     {
-     "id": "SUPER.team",
+     "id": "SUPER.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: it mentions a \"core engineering team (AI, backend, blockchain)\" without names.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "SUPER"
      ],
-     "url": "site:company/5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta/",
+     "url": "https://metadao.fi/companies/superclaw",
      "for_model": true
     },
     {
@@ -9016,7 +9133,7 @@
    "mint": "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta",
    "symbol": "P2P",
    "name": "P2P Protocol",
-   "hash": "5ae46bcb449429909c05c93f0766d21b22e87946c38d757ff4f334ecff78b2b8",
+   "hash": "c3db16087d3218a9327337be0501b4aefd42143a3d102629d8ee95ad1efb5234",
    "facts": [
     {
      "id": "P2P.raise",
@@ -9056,9 +9173,9 @@
     {
      "id": "P2P.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748398, 8.39 months after the raise.",
+     "text": "That balance was read at slot 480775477, 8.39 months after the raise.",
      "display_values": [
-      "480748398",
+      "480775477",
       "8.39",
       "P2P"
      ],
@@ -9146,6 +9263,41 @@
      "for_model": true
     },
     {
+     "id": "P2P.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Sheldon (CEO and Co-founder); Bytes (CTO and Co-founder); Donkey (COO); Gitchad (CDO, Decentralisation Officer); Notyourattorney (CCO); ThatWeb3lawyer (CFO).",
+     "display_values": [
+      "Sheldon",
+      "Bytes",
+      "Donkey",
+      "Gitchad",
+      "Notyourattorney",
+      "ThatWeb3lawyer",
+      "CEO and Co-founder",
+      "CTO and Co-founder",
+      "COO",
+      "CDO, Decentralisation Officer",
+      "CCO",
+      "CFO",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "P2P"
+     ],
+     "url": "https://metadao.fi/companies/p2p-protocol",
+     "for_model": true
+    },
+    {
+     "id": "P2P.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Sheldon: Scaled a food delivery business to $2M annual revenue and exited to a leading Indian platform | Bytes: Formerly an engineer at an Indian crypto exchange and at a ZK-proof protocol | Donkey: Formerly COO of Brazil's largest food & beverage franchise | Gitchad: Formerly co-founder of two Cosmos protocols | Notyourattorney: Formerly a partner at a Web3 law firm | ThatWeb3lawyer: Formerly a partner at a Web3 law firm | Product live for 2 years: $4M monthly volume in February 2026, a $578K annual revenue run rate, 27% month on month over the last 16 months; live in India, Brazil, Argentina and Indonesia | Backed by Multicoin Capital, Coinbase Ventures, Alliance DAO and Reclaim Protocol (past investors, with amounts on the page).",
+     "display_values": [
+      "P2P"
+     ],
+     "url": "https://metadao.fi/companies/p2p-protocol",
+     "for_model": true
+    },
+    {
      "id": "P2P.code",
      "kind": "code",
      "text": "Public code on GitHub (p2pdotme): 721 commits in the last 6 months read; the last commit was on 2026-12-11.",
@@ -9208,7 +9360,7 @@
    "mint": "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
    "symbol": "RAWR",
    "name": "Jurassic",
-   "hash": "8bb7ae568e1bb18bbd6c4df5aee8c96f5bb1c0d7d5979acec3a5b3739b2ab184",
+   "hash": "c7a8ab9535c9f416eb8573de1e9327de33a4d4bf255b85e110b9b2dfaf34867a",
    "facts": [
     {
      "id": "RAWR.raise",
@@ -9248,10 +9400,10 @@
     {
      "id": "RAWR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748431, 6.94 months after the raise.",
+     "text": "That balance was read at slot 480775508, 6.95 months after the raise.",
      "display_values": [
-      "480748431",
-      "6.94",
+      "480775508",
+      "6.95",
       "RAWR"
      ],
      "url": "https://explorer.solana.com/address/3RpZfvt2MDPL7w62RSMPk6t3kPcEXGcFUHTHMRd4oU7d",
@@ -9337,6 +9489,33 @@
      "for_model": true
     },
     {
+     "id": "RAWR.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Sora (CEO); Vukan (COO).",
+     "display_values": [
+      "Sora",
+      "Vukan",
+      "CEO",
+      "COO",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "RAWR"
+     ],
+     "url": "https://metadao.fi/companies/jurassic-finance",
+     "for_model": true
+    },
+    {
+     "id": "RAWR.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Sora: COO at Blockformer; 3 years of marketing at LandX (tokenizing farmland commodities on Ethereum); \"top 1% Solana content creator on X\"; finishing a Project Manager degree at PMC University, Belgrade | Vukan: Founder of Blockformer (a Solana creative studio), with clients MetaDAO (Ownership), Streamflow, Jupiter Exchange and Solflare; 100M+ impressions across 1,000+ content pieces for 30+ clients; formerly Marketing Manager at a multi-chain NFT marketplace; a Communications degree from Bar-Ilan University | Demand as the page states it: 3,300+ waitlist sign-ups, 1,400+ followers, 100+ inbound inquiries.",
+     "display_values": [
+      "RAWR"
+     ],
+     "url": "https://metadao.fi/companies/jurassic-finance",
+     "for_model": true
+    },
+    {
      "id": "RAWR.code",
      "kind": "code",
      "text": "The team's filing says its code is open, but no repository was found.",
@@ -9393,7 +9572,7 @@
    "mint": "DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta",
    "symbol": "GSIM",
    "name": "GeSIM",
-   "hash": "fe01dd63f2146da434b09adfcd6e534ad98cde7564cf02a3530d9a48062a0a82",
+   "hash": "f6ce29a28d5fdd0b1503d4333976288462542aaf12d8106610aa4c893ac1e44c",
    "facts": [
     {
      "id": "GSIM.raise",
@@ -9432,9 +9611,9 @@
     {
      "id": "GSIM.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748459, 6.11 months after the raise.",
+     "text": "That balance was read at slot 480775544, 6.11 months after the raise.",
      "display_values": [
-      "480748459",
+      "480775544",
       "6.11",
       "GSIM"
      ],
@@ -9490,13 +9669,30 @@
      "for_model": false
     },
     {
-     "id": "GSIM.team",
+     "id": "GSIM.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Charchit (CEO & Co-Founder); Hrishique (CTO & Co-Founder).",
+     "display_values": [
+      "Charchit",
+      "Hrishique",
+      "CEO & Co-Founder",
+      "CTO & Co-Founder",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "GSIM"
+     ],
+     "url": "https://metadao.fi/companies/gesim",
+     "for_model": true
+    },
+    {
+     "id": "GSIM.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Charchit: ETH Denver and ETH Dubai official speaker | Hrishique: Formerly DevRel at DRPC; Dev Advocate at Starknet | Won Ownership Roadshow #2 (May 2026); \"Backed by Superteam India\"; \"Powered by Umbra\" | Product live on the Play Store (eSIM, VPN, US virtual number); 658 wallets, 240+ paying users, 301+ on-chain purchases, 133 Seeker reviews, 45–55% margin, $0 paid acquisition.",
      "display_values": [
       "GSIM"
      ],
-     "url": "site:company/DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta/",
+     "url": "https://metadao.fi/companies/gesim",
      "for_model": true
     },
     {
@@ -9525,7 +9721,7 @@
    "mint": "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta",
    "symbol": "ARL",
    "name": "Areal Finance",
-   "hash": "1db06e5e1476c1b6787137bc27dfa0d4a2fd74e812005dfa13c3ad96cdc71113",
+   "hash": "f288e9064dda77007fc0b35fa5cc1c2d119dc4b830d0a1484381ecca8f7cc6a3",
    "facts": [
     {
      "id": "ARL.raise",
@@ -9564,9 +9760,9 @@
     {
      "id": "ARL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748479, 5.62 months after the raise.",
+     "text": "That balance was read at slot 480775560, 5.62 months after the raise.",
      "display_values": [
-      "480748479",
+      "480775560",
       "5.62",
       "ARL"
      ],
@@ -9625,13 +9821,16 @@
      "for_model": false
     },
     {
-     "id": "ARL.team",
+     "id": "ARL.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "ARL"
      ],
-     "url": "site:company/6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta/",
+     "url": "https://metadao.fi/companies/areal-finance",
      "for_model": true
     },
     {
@@ -9726,7 +9925,7 @@
    "mint": "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta",
    "symbol": "LASO",
    "name": "Laso Finance",
-   "hash": "ba8f02227d1d523a6462fae485ccf3494c602a82887ee1b354d18853f39119bb",
+   "hash": "0dbbf6901ff6905bd7f72cc6df23c4b140aeb905064114d9615a09b91aaafb48",
    "facts": [
     {
      "id": "LASO.raise",
@@ -9755,10 +9954,10 @@
     {
      "id": "LASO.treasury",
      "kind": "treasury",
-     "text": "The DAO treasury held $583,195.33 USDC.",
+     "text": "The DAO treasury held $583,198.44 USDC.",
      "display_values": [
-      "$583,195.33",
-      "$583,195",
+      "$583,198.44",
+      "$583,198",
       "$583.2K",
       "USDC",
       "LASO"
@@ -9769,9 +9968,9 @@
     {
      "id": "LASO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748496, 5.29 months after the raise.",
+     "text": "That balance was read at slot 480775574, 5.29 months after the raise.",
      "display_values": [
-      "480748496",
+      "480775574",
       "5.29",
       "LASO"
      ],
@@ -9850,6 +10049,19 @@
      "for_model": true
     },
     {
+     "id": "LASO.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "LASO"
+     ],
+     "url": "https://metadao.fi/companies/laso-finance",
+     "for_model": true
+    },
+    {
      "id": "LASO.code",
      "kind": "code",
      "text": "Public code on GitHub (LasoFinance): 346 commits in the last 6 months read; the last commit was on 2026-12-11.",
@@ -9904,7 +10116,7 @@
    "mint": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
    "symbol": "CRED",
    "name": "Credible Finance",
-   "hash": "e63ec7c657bca0284c5937917c66a4ea68b5bcdd0728df9ac0630f86a62d167d",
+   "hash": "473eeef6fd6d2f4722df2232c63fce8c2b780f75a0e45021e54d69728eaa559e",
    "facts": [
     {
      "id": "CRED.raise",
@@ -9947,10 +10159,10 @@
     {
      "id": "CRED.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748820, 4.86 months after the raise.",
+     "text": "That balance was read at slot 480775916, 4.87 months after the raise.",
      "display_values": [
-      "480748820",
-      "4.86",
+      "480775916",
+      "4.87",
       "CRED"
      ],
      "url": "https://explorer.solana.com/address/461tLQmVQurKgdCHmVt8nY9CELXtzJq3EFgxgeRD4hXJ",
@@ -10038,6 +10250,33 @@
      "for_model": true
     },
     {
+     "id": "CRED.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Shrikant (Shri) Bhalerao (CEO); Akshay Soam (CTO).",
+     "display_values": [
+      "Shrikant (Shri) Bhalerao",
+      "Akshay Soam",
+      "CEO",
+      "CTO",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "CRED"
+     ],
+     "url": "https://metadao.fi/companies/credible",
+     "for_model": true
+    },
+    {
+     "id": "CRED.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: \"Backed by\" Colosseum, Outlier Ventures, Stellar Community Fund, Circle, Polygon and 0G Labs | The team previously built Kiwimoney (healthcare fintech), which exited to Anq | Shrikant (Shri) Bhalerao: 14+ years in payments (Gemalto, CellPoint Digital, Anatwine, Oracle, Nexo) | Akshay Soam: 10+ years in fintech, gaming and payments (YooZoo Games, HSBC); a master's in AI/ML from Liverpool John Moores | $784M+ in payments in all, $146M in June 2026, a $3.5M run rate, +29% month on month, 40+ markets, a live pilot with Owlting (NASDAQ: OWLS).",
+     "display_values": [
+      "CRED"
+     ],
+     "url": "https://metadao.fi/companies/credible",
+     "for_model": true
+    },
+    {
      "id": "CRED.code",
      "kind": "code",
      "text": "Public code on GitHub (crediblefinance): 0 commits in the last 6 months read.",
@@ -10111,7 +10350,7 @@
    "mint": "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta",
    "symbol": "CARS",
    "name": "Rip Cars",
-   "hash": "39bf052ba3546d1953427e194e19661efda2d31240e787b8e6f63e3389c92a5d",
+   "hash": "fc0a84117df05a2394fccd52ccf2502461ba361214af80e2387fcc4418234f19",
    "facts": [
     {
      "id": "CARS.raise",
@@ -10151,10 +10390,10 @@
     {
      "id": "CARS.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748846, 4.60 months after the raise.",
+     "text": "That balance was read at slot 480775942, 4.61 months after the raise.",
      "display_values": [
-      "480748846",
-      "4.60",
+      "480775942",
+      "4.61",
       "CARS"
      ],
      "url": "https://explorer.solana.com/address/Dw8o34ELfUSMLaVSVB6XLhoz21Frqva79viToMMVZ66P",
@@ -10228,11 +10467,36 @@
     {
      "id": "CARS.team",
      "kind": "team",
-     "text": "No team disclosure by the issuer was found; no people are named.",
+     "text": "No Blockworks filing by the issuer was found.",
      "display_values": [
       "CARS"
      ],
      "url": "site:company/CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta/",
+     "for_model": true
+    },
+    {
+     "id": "CARS.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: David Khosroshvili; Ioseb Khutsishvili. Note: the page calls them \"two entrepreneurs\" and gives no roles.",
+     "display_values": [
+      "David Khosroshvili",
+      "Ioseb Khutsishvili",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "CARS"
+     ],
+     "url": "https://metadao.fi/companies/ripcars",
+     "for_model": true
+    },
+    {
+     "id": "CARS.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: The team is the same as the team of Ownership Ventures (formerly Ownership Capital), which is being legally set up | The two have worked together for 8+ years, at a crypto prop trading firm and at several tech companies in Georgia | Companies named: Olmait ($2.8M ARR), MaxinAI ($4.7M revenue 2022–2024), WiFisher (~70% market share in Georgia; clients Carrefour Georgia, JTI Caucasus, Georgian Water & Power).",
+     "display_values": [
+      "CARS"
+     ],
+     "url": "https://metadao.fi/companies/ripcars",
      "for_model": true
     },
     {
@@ -10322,7 +10586,7 @@
    "mint": "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta",
    "symbol": "ORDR",
    "name": "ORDR",
-   "hash": "3bce1f32c28a05121a64526fca56fa55f9bce05a7d9a82c649acb40f32e97dba",
+   "hash": "d98c192cb001eab08e367d6ae4dfb83a3596b80b967aabbe0be0a055d2c47bd6",
    "facts": [
     {
      "id": "ORDR.raise",
@@ -10361,9 +10625,9 @@
     {
      "id": "ORDR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748876, 4.41 months after the raise.",
+     "text": "That balance was read at slot 480775973, 4.41 months after the raise.",
      "display_values": [
-      "480748876",
+      "480775973",
       "4.41",
       "ORDR"
      ],
@@ -10437,6 +10701,37 @@
      "for_model": true
     },
     {
+     "id": "ORDR.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Vinaya (CEO & Co-Founder); Avhi (CTO & Co-Founder); Manu (CIO & Co-Founder); Arjun (COO & Co-Founder).",
+     "display_values": [
+      "Vinaya",
+      "Avhi",
+      "Manu",
+      "Arjun",
+      "CEO & Co-Founder",
+      "CTO & Co-Founder",
+      "CIO & Co-Founder",
+      "COO & Co-Founder",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "ORDR"
+     ],
+     "url": "https://metadao.fi/companies/ordr",
+     "for_model": true
+    },
+    {
+     "id": "ORDR.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Four Solana engineers who have worked together for 2+ years, with contributions to Agave, Blueshift, Anchor, MagicBlock, Pinocchio, TapeDrive and Surfpool | Vinaya: Arcium fellow; top of the class in the Solana Foundation x Rektoff Rust Security program; Superteam member | Avhi: Won the Solana Privacy Hack; Superteam member | Manu: A Solana client extension merged into Surfpool; wins at the Chainlink Block Magic and Push BRB hackathons | Arjun: Built lotry.fun ($50K+ volume); 11+ hackathon wins; Solana Summer Fellowship 2024; Arcium Fellowship 2025 | Private mainnet alpha live; Colosseum honorable mention; accepted into the Helius Startup Launchpad; ACE live through Jito BAM.",
+     "display_values": [
+      "ORDR"
+     ],
+     "url": "https://metadao.fi/companies/ordr",
+     "for_model": true
+    },
+    {
      "id": "ORDR.code",
      "kind": "code",
      "text": "The team's filing says its code is private.",
@@ -10462,7 +10757,7 @@
    "mint": "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta",
    "symbol": "BASKET",
    "name": "Basket",
-   "hash": "dadb2e46bd919fcd9dbd960ee51013e374811fb86f24b5731657f714d485d577",
+   "hash": "c54c6509e4bd6e6daa8cb8f6f72f922711902e8425cbe992497824dd6628a425",
    "facts": [
     {
      "id": "BASKET.raise",
@@ -10502,10 +10797,10 @@
     {
      "id": "BASKET.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748886, 4.24 months after the raise.",
+     "text": "That balance was read at slot 480775985, 4.25 months after the raise.",
      "display_values": [
-      "480748886",
-      "4.24",
+      "480775985",
+      "4.25",
       "BASKET"
      ],
      "url": "https://explorer.solana.com/address/CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje",
@@ -10559,13 +10854,26 @@
      "for_model": false
     },
     {
-     "id": "BASKET.team",
+     "id": "BASKET.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: the page is written in the first person, without a name.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "BASKET"
+     ],
+     "url": "https://metadao.fi/companies/basket",
+     "for_model": true
+    },
+    {
+     "id": "BASKET.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Basket won the JustSparkIdeas hackathon and received a $3,000 investment through a decision market | Built two curation models, fixed-weight and dynamic-weight, for thematic index tokens on Solana.",
      "display_values": [
       "BASKET"
      ],
-     "url": "site:company/2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta/",
+     "url": "https://metadao.fi/companies/basket",
      "for_model": true
     },
     {
@@ -10628,7 +10936,7 @@
    "mint": "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta",
    "symbol": "KIMIA",
    "name": "Kimia",
-   "hash": "602038bd63d0885aa5ef9eeae9e2d171664d7fce80f2982fdc0b0cb9efebbc5c",
+   "hash": "c916f65e684a22e81cdc5db40bb0ba097db20e690c68e11ed5116e7a7d65705c",
    "facts": [
     {
      "id": "KIMIA.raise",
@@ -10667,10 +10975,10 @@
     {
      "id": "KIMIA.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480748989, 4.24 months after the raise.",
+     "text": "That balance was read at slot 480776088, 4.25 months after the raise.",
      "display_values": [
-      "480748989",
-      "4.24",
+      "480776088",
+      "4.25",
       "KIMIA"
      ],
      "url": "https://explorer.solana.com/address/6PkkonfbPccDaxDhJbbYE6FiiBVi6VvKoUcQUqeZQf2X",
@@ -10725,13 +11033,32 @@
      "for_model": false
     },
     {
-     "id": "KIMIA.team",
+     "id": "KIMIA.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Tanmay (@tanmayy4l) (Engineering); Debanjan (@DebanjannnYaps) (Product); Abhirup (@AbhirupTweetOn) (Ops).",
+     "display_values": [
+      "Tanmay (@tanmayy4l)",
+      "Debanjan (@DebanjannnYaps)",
+      "Abhirup (@AbhirupTweetOn)",
+      "Engineering",
+      "Product",
+      "Ops",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "KIMIA"
+     ],
+     "url": "https://metadao.fi/companies/kimia",
+     "for_model": true
+    },
+    {
+     "id": "KIMIA.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Tanmay (@tanmayy4l): 4+ years of Solana development; core contributor to Anza, Agave, Wincode, Firedancer and Quantum Falcon SIMD; earlier work at Cleopatra, Pocket Wallet, Ideasdotfun and Moredotfun | Debanjan (@DebanjannnYaps): 3+ years on Solana; contributions to Solana Foundation, Anchor, Blueshift, Quasar, Anza Labs and Pinocchio | Abhirup (@AbhirupTweetOn): 3+ years in research, BD and ecosystem; Turbin3 Research Graduate | Company-reported: Superteam India Grant, audit completed, public devnet live, an appearance on the ownership.fm podcast.",
      "display_values": [
       "KIMIA"
      ],
-     "url": "site:company/BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta/",
+     "url": "https://metadao.fi/companies/kimia",
      "for_model": true
     },
     {
@@ -10772,7 +11099,7 @@
    "mint": "5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta",
    "symbol": "LFOWN",
    "name": "LFOWN",
-   "hash": "9638833450a0800b50f077a26f87d063c9bd8b9a2ce3fe49526922131e188759",
+   "hash": "035fead0c2e97b82e324dd5490ac695b8d057d1d52f7336fc550ba2a095e90ac",
    "facts": [
     {
      "id": "LFOWN.raise",
@@ -10811,9 +11138,9 @@
     {
      "id": "LFOWN.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749003, 3.14 months after the raise.",
+     "text": "That balance was read at slot 480776103, 3.14 months after the raise.",
      "display_values": [
-      "480749003",
+      "480776103",
       "3.14",
       "LFOWN"
      ],
@@ -10887,13 +11214,16 @@
      "for_model": false
     },
     {
-     "id": "LFOWN.team",
+     "id": "LFOWN.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: the page says \"There is no team yet\"; it names Vibhu only as the author of the idea, and says \"Powered by Spark\"; it is looking for a team to build it.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "LFOWN"
      ],
-     "url": "site:company/5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta/",
+     "url": "https://metadao.fi/companies/lfown",
      "for_model": true
     },
     {
@@ -10969,7 +11299,7 @@
    "mint": "CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta",
    "symbol": "NECTAR",
    "name": "HiveBits",
-   "hash": "0d8828953c2e8d439d976706328b2dc35df2b21eb19621a413800054829a5c15",
+   "hash": "0ef4c9c75cc01d70dab765cef86d75969b0ef9e9e47758039117ac162efa6e81",
    "facts": [
     {
      "id": "NECTAR.raise",
@@ -11009,9 +11339,9 @@
     {
      "id": "NECTAR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749037, 2.93 months after the raise.",
+     "text": "That balance was read at slot 480776135, 2.93 months after the raise.",
      "display_values": [
-      "480749037",
+      "480776135",
       "2.93",
       "NECTAR"
      ],
@@ -11049,13 +11379,13 @@
     {
      "id": "NECTAR.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.0064 and the pool held $18,998.91 USDC.",
+     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.0064 and the pool held $19,000.51 USDC.",
      "display_values": [
       "$0.0064",
       "$0.01",
       "0.0064 USDC",
-      "$18,998.91",
-      "$18,999",
+      "$19,000.51",
+      "$19,001",
       "$19K",
       "2026-12-12",
       "12 December 2026",
@@ -11067,10 +11397,13 @@
      "for_model": false
     },
     {
-     "id": "NECTAR.team",
+     "id": "NECTAR.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "NECTAR"
      ],
      "url": "site:company/CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta/",
@@ -11134,7 +11467,7 @@
    "mint": "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta",
    "symbol": "ACCRUE",
    "name": "ACCRUE",
-   "hash": "b8d8e9055a7730eee55b9fa6dec84f8c70240761a9c7817646748409bacbc756",
+   "hash": "12ff497d4e1d1bbe3e8c1a4f0cb6f6f947ab5cde9072914ce971396303825631",
    "facts": [
     {
      "id": "ACCRUE.raise",
@@ -11182,13 +11515,16 @@
      "for_model": false
     },
     {
-     "id": "ACCRUE.team",
+     "id": "ACCRUE.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: the page says \"There is no team yet\"; it presents a Spark idea that is looking for a team, and shows the status \"Migrated\".",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "ACCRUE"
      ],
-     "url": "site:company/31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta/",
+     "url": "https://metadao.fi/companies/accrue",
      "for_model": true
     },
     {
@@ -11246,7 +11582,7 @@
    "mint": "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta",
    "symbol": "TSET",
    "name": "Tset",
-   "hash": "49b129512e8c737a11a46de25d430490386de076e64c9e852f973542eef39d45",
+   "hash": "d2b6cbc643312ed45b1ccc3805ecc2ad598bc2cb01bc1e2181f5cbc109e72255",
    "facts": [
     {
      "id": "TSET.raise",
@@ -11295,10 +11631,13 @@
      "for_model": false
     },
     {
-     "id": "TSET.team",
+     "id": "TSET.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "TSET"
      ],
      "url": "site:company/6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta/",
@@ -11353,7 +11692,7 @@
    "mint": "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta",
    "symbol": "PREDICT",
    "name": "PREDICT",
-   "hash": "2b4eaf5ace2804c7533a8e6e689a025f346eae82523f0ae02ae339a35b745d54",
+   "hash": "5d7354c5e63d975e1d47cd5918a08a0dcfb3c7fb299534ff8b9c80314acee3c4",
    "facts": [
     {
      "id": "PREDICT.raise",
@@ -11392,9 +11731,9 @@
     {
      "id": "PREDICT.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749069, 2.67 months after the raise.",
+     "text": "That balance was read at slot 480776164, 2.67 months after the raise.",
      "display_values": [
-      "480749069",
+      "480776164",
       "2.67",
       "PREDICT"
      ],
@@ -11464,13 +11803,26 @@
      "for_model": false
     },
     {
-     "id": "PREDICT.team",
+     "id": "PREDICT.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people. Note: the page says \"There is no team yet\"; it presents a Spark idea that is looking for builders to make apps on top.",
+     "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "PREDICT"
+     ],
+     "url": "https://metadao.fi/companies/predict",
+     "for_model": true
+    },
+    {
+     "id": "PREDICT.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Live on mainnet: an open-source Solana implementation of Paradigm's pm-AMM (1 Solana program, 26 instructions, a TypeScript SDK, 266 tests, MIT license).",
      "display_values": [
       "PREDICT"
      ],
-     "url": "site:company/5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta/",
+     "url": "https://metadao.fi/companies/predict",
      "for_model": true
     },
     {
@@ -11554,7 +11906,7 @@
    "mint": "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta",
    "symbol": "GANG",
    "name": "The Syndicate",
-   "hash": "7635f8a4fbaffe57e8fd9f4eaea0c5b82c028f3e85b8c866a3f3917c4a88420e",
+   "hash": "ae144105e852e72b7228375e349e7736d2acffa067b3eb3b28f6482b5a8b508d",
    "facts": [
     {
      "id": "GANG.raise",
@@ -11597,9 +11949,9 @@
     {
      "id": "GANG.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749109, 2.04 months after the raise.",
+     "text": "That balance was read at slot 480776204, 2.04 months after the raise.",
      "display_values": [
-      "480749109",
+      "480776204",
       "2.04",
       "GANG"
      ],
@@ -11676,6 +12028,34 @@
      "for_model": true
     },
     {
+     "id": "GANG.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Timothy Williams (Founder, Full-time); Jon Williams (Co-Founder, Full-time); Joseph Williams (Co-Founder, Full-time).",
+     "display_values": [
+      "Timothy Williams",
+      "Jon Williams",
+      "Joseph Williams",
+      "Founder, Full-time",
+      "Co-Founder, Full-time",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "GANG"
+     ],
+     "url": "https://metadao.fi/companies/the-syndicate",
+     "for_model": true
+    },
+    {
+     "id": "GANG.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Timothy Williams: Previously at Tensor, Backpack and Vector (acquired by Coinbase) | Jon Williams: Years inside professional TCG and gaming economies | Joseph Williams: A design creator who specialises in community growth | \"Backed by Colosseum\" | Company-reported: the game has been live since 1 June 2026; $295K revenue, 696 paying players, 6,532 sign-ups.",
+     "display_values": [
+      "GANG"
+     ],
+     "url": "https://metadao.fi/companies/the-syndicate",
+     "for_model": true
+    },
+    {
      "id": "GANG.code",
      "kind": "code",
      "text": "No public GitHub repository was found for this project.",
@@ -11701,7 +12081,7 @@
    "mint": "5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta",
    "symbol": "KREW",
    "name": "MimiKrew",
-   "hash": "e4d3baef4c92f0d0af06909b5216da61843a949aeede858e571e0d7630dc0953",
+   "hash": "da4b3a79e81304007ed52d182d81306140f55153a7c338f4bb361e4e9806832c",
    "facts": [
     {
      "id": "KREW.raise",
@@ -11741,9 +12121,9 @@
     {
      "id": "KREW.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749121, 1.98 months after the raise.",
+     "text": "That balance was read at slot 480776214, 1.98 months after the raise.",
      "display_values": [
-      "480749121",
+      "480776214",
       "1.98",
       "KREW"
      ],
@@ -11802,13 +12182,30 @@
      "for_model": false
     },
     {
-     "id": "KREW.team",
+     "id": "KREW.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Theo (Founder/CEO, Full-time); Spark (Advisor, Part-time).",
+     "display_values": [
+      "Theo",
+      "Spark",
+      "Founder/CEO, Full-time",
+      "Advisor, Part-time",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "KREW"
+     ],
+     "url": "https://metadao.fi/companies/mimikrew",
+     "for_model": true
+    },
+    {
+     "id": "KREW.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Theo: A Pokémon collector since 2006; five years of crypto marketing and community growth | Spark: 10+ years in crypto; go-to-market and product launch strategies | The product is not live: a demo in development, $0 revenue (2026-10-03).",
      "display_values": [
       "KREW"
      ],
-     "url": "site:company/5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta/",
+     "url": "https://metadao.fi/companies/mimikrew",
      "for_model": true
     },
     {
@@ -11855,7 +12252,7 @@
    "mint": "95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta",
    "symbol": "ORENDAL",
    "name": "Orendal",
-   "hash": "6b230179cefba91b9ff1e5a1bfe86f3d60628415d8ef328c848ed8ae105e0d7c",
+   "hash": "635933a19d6b7f6692fd4107bb2c454400b4ed4cf5100fccec2be185417b791a",
    "facts": [
     {
      "id": "ORENDAL.raise",
@@ -11893,9 +12290,9 @@
     {
      "id": "ORENDAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749132, 1.61 months after the raise.",
+     "text": "That balance was read at slot 480776227, 1.61 months after the raise.",
      "display_values": [
-      "480749132",
+      "480776227",
       "1.61",
       "ORENDAL"
      ],
@@ -11965,10 +12362,13 @@
      "for_model": false
     },
     {
-     "id": "ORENDAL.team",
+     "id": "ORENDAL.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "ORENDAL"
      ],
      "url": "site:company/95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta/",
@@ -12020,7 +12420,7 @@
    "mint": "2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta",
    "symbol": "DRAWUP",
    "name": "DRAWUP",
-   "hash": "ac4c067e1db453beec115cbc719e9ad65f508092b0fabb82277a9d4ed4a9f841",
+   "hash": "a1d052ac153cfa7b2b5d8f6b6a17bb1bf7f53487b9d6c6a155c8cadec29ecc1b",
    "facts": [
     {
      "id": "DRAWUP.raise",
@@ -12059,9 +12459,9 @@
     {
      "id": "DRAWUP.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749147, 1.75 months after the raise.",
+     "text": "That balance was read at slot 480776239, 1.75 months after the raise.",
      "display_values": [
-      "480749147",
+      "480776239",
       "1.75",
       "DRAWUP"
      ],
@@ -12117,13 +12517,30 @@
      "for_model": false
     },
     {
-     "id": "DRAWUP.team",
+     "id": "DRAWUP.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Xris (Founder/CEO, Part-time); Spark (Advisor, Part-time). Note: in its Disclosures the same page writes the name \"Chris\".",
+     "display_values": [
+      "Xris",
+      "Spark",
+      "Founder/CEO, Part-time",
+      "Advisor, Part-time",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "DRAWUP"
+     ],
+     "url": "https://metadao.fi/companies/drawup",
+     "for_model": true
+    },
+    {
+     "id": "DRAWUP.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Xris: \"Founding Partner and Chief Wealth Officer at SwissBorg\" | Spark: 10+ years in crypto; go-to-market and product launch strategies | Landing page and waitlist live, 0 users (2026-10-15); a partner prop firm in negotiation.",
      "display_values": [
       "DRAWUP"
      ],
-     "url": "site:company/2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta/",
+     "url": "https://metadao.fi/companies/drawup",
      "for_model": true
     },
     {
@@ -12169,7 +12586,7 @@
    "mint": "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta",
    "symbol": "POKER",
    "name": "The Inner Table",
-   "hash": "65e4cb186ebaa8b524689815014f0274856ac2eb0d0fb30a64224bc69dee3120",
+   "hash": "f5da1c56771660c1f3913d834e10597541159bfdf48d556c96daf22e14c2a335",
    "facts": [
     {
      "id": "POKER.raise",
@@ -12209,10 +12626,10 @@
     {
      "id": "POKER.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749151, 1.61 months after the raise.",
+     "text": "That balance was read at slot 480776243, 1.62 months after the raise.",
      "display_values": [
-      "480749151",
-      "1.61",
+      "480776243",
+      "1.62",
       "POKER"
      ],
      "url": "https://explorer.solana.com/address/J7vVwyygychfzueE6WzQsYLrvAMQCqNce5CNdjfNjk3s",
@@ -12267,10 +12684,13 @@
      "for_model": false
     },
     {
-     "id": "POKER.team",
+     "id": "POKER.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "POKER"
      ],
      "url": "site:company/GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta/",
@@ -12302,7 +12722,7 @@
    "mint": "JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta",
    "symbol": "COPE",
    "name": "Cope",
-   "hash": "2dab0bd0aa428a83232d76400874479c6c8533d8bee25edc097a53d8885e5593",
+   "hash": "c01aa0f374d32f4495eb23517fcf3cb965721cc3e4c10bd79c5707dff6d9517b",
    "facts": [
     {
      "id": "COPE.raise",
@@ -12342,10 +12762,10 @@
     {
      "id": "COPE.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749166, 1.28 months after the raise.",
+     "text": "That balance was read at slot 480776260, 1.29 months after the raise.",
      "display_values": [
-      "480749166",
-      "1.28",
+      "480776260",
+      "1.29",
       "COPE"
      ],
      "url": "https://explorer.solana.com/address/Hn9UVjz3cog1ZKT9ZNA9awJZbUKDxHniZz5qfD5QVnnN",
@@ -12400,10 +12820,13 @@
      "for_model": false
     },
     {
-     "id": "COPE.team",
+     "id": "COPE.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "COPE"
      ],
      "url": "site:company/JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta/",
@@ -12435,7 +12858,7 @@
    "mint": "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta",
    "symbol": "SAT",
    "name": "SAT",
-   "hash": "6d65068585e7b288d2d9c770f358014eeecc72e1316a812645a35fad2c11497c",
+   "hash": "4d6e2e7c27017bdaf965205189a726241256c50bb4d20b286f296d4778b3bcda",
    "facts": [
     {
      "id": "SAT.raise",
@@ -12474,9 +12897,9 @@
     {
      "id": "SAT.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749171, 1.09 months after the raise.",
+     "text": "That balance was read at slot 480776264, 1.09 months after the raise.",
      "display_values": [
-      "480749171",
+      "480776264",
       "1.09",
       "SAT"
      ],
@@ -12537,11 +12960,38 @@
     {
      "id": "SAT.team",
      "kind": "team",
-     "text": "No team disclosure by the issuer was found; no people are named.",
+     "text": "No Blockworks filing by the issuer was found.",
      "display_values": [
       "SAT"
      ],
      "url": "site:company/BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta/",
+     "for_model": true
+    },
+    {
+     "id": "SAT.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Alikhan Altayev (Founder/CEO, Full-time); Ramazan Shalgynbay (CTO, Full-time).",
+     "display_values": [
+      "Alikhan Altayev",
+      "Ramazan Shalgynbay",
+      "Founder/CEO, Full-time",
+      "CTO, Full-time",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "SAT"
+     ],
+     "url": "https://metadao.fi/companies/1609sat",
+     "for_model": true
+    },
+    {
+     "id": "SAT.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Alikhan Altayev: Built QDeb, a tournament registration system (600+ users, 10+ tournaments) | Ramazan Shalgynbay: Software engineering roles at KazDream Special Systems and Samruk-Kazyna (MEKS) | Company-reported (2026-11-03): 400+ paying users in 3 months, ~$5K monthly revenue, $3.5K profit, 15,000 users, users in 40+ countries.",
+     "display_values": [
+      "SAT"
+     ],
+     "url": "https://metadao.fi/companies/1609sat",
      "for_model": true
     },
     {
@@ -12570,7 +13020,7 @@
    "mint": "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta",
    "symbol": "FINAL",
    "name": "Final",
-   "hash": "982ddeacd3a48d273f5cf0ada405ccd4e5edee01f41e83f87322c719340ffb43",
+   "hash": "511bc0706d429f637758fc1873a4d50f0ec69a5c36086e23c46def5fcb73c1ba",
    "facts": [
     {
      "id": "FINAL.raise",
@@ -12610,9 +13060,9 @@
     {
      "id": "FINAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749176, 1.08 months after the raise.",
+     "text": "That balance was read at slot 480776267, 1.08 months after the raise.",
      "display_values": [
-      "480749176",
+      "480776267",
       "1.08",
       "FINAL"
      ],
@@ -12671,10 +13121,13 @@
      "for_model": false
     },
     {
-     "id": "FINAL.team",
+     "id": "FINAL.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "FINAL"
      ],
      "url": "site:company/4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta/",
@@ -12718,7 +13171,7 @@
    "mint": "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta",
    "symbol": "MORI",
    "name": "Mori Finance",
-   "hash": "92e4a94e7d50482acb28de2ba99a979a62166296b3f9d011f8265586f9b4ab72",
+   "hash": "2c7dfa326303d2c7891c5e6093c7bd9b54b206d55c6be43ea45ba5952dbf0361",
    "facts": [
     {
      "id": "MORI.raise",
@@ -12758,10 +13211,10 @@
     {
      "id": "MORI.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749181, 0.95 months after the raise.",
+     "text": "That balance was read at slot 480776277, 0.96 months after the raise.",
      "display_values": [
-      "480749181",
-      "0.95",
+      "480776277",
+      "0.96",
       "MORI"
      ],
      "url": "https://explorer.solana.com/address/7zSTByEHDcCHXhYmpB2AbyKdqBRd6UjD5swViR6iNYsm",
@@ -12818,11 +13271,36 @@
     {
      "id": "MORI.team",
      "kind": "team",
-     "text": "No team disclosure by the issuer was found; no people are named.",
+     "text": "No Blockworks filing by the issuer was found.",
      "display_values": [
       "MORI"
      ],
      "url": "site:company/MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta/",
+     "for_model": true
+    },
+    {
+     "id": "MORI.team_page",
+     "kind": "team",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Pavan Katepalli (Founder).",
+     "display_values": [
+      "Pavan Katepalli",
+      "Founder",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "MORI"
+     ],
+     "url": "https://metadao.fi/companies/mori-finance",
+     "for_model": true
+    },
+    {
+     "id": "MORI.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Pavan Katepalli: Early CTO and CLO at Trilogy Education Services (the page says: scaling to a $750M acquisition in under four years); Technical Architect at Consensys; mathematics at Rutgers; trading BTC options since 2020; angel investor (pavan.vc) | Company-reported: $1.7M options volume in October 2026; covered calls live on SOL, cbBTC, PENGU and jitoSOL.",
+     "display_values": [
+      "MORI"
+     ],
+     "url": "https://metadao.fi/companies/mori-finance",
      "for_model": true
     },
     {
@@ -12851,7 +13329,7 @@
    "mint": "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta",
    "symbol": "DFD",
    "name": "DeFi Drones",
-   "hash": "453f4ef6f8bba35543af53ab0a128c44c908c22e82ba02ffa5add88863a552a0",
+   "hash": "59d188abe9d8ed45cf25e4d5086e4a8c460ca8277ab8ee11fed0e091dc851000",
    "facts": [
     {
      "id": "DFD.raise",
@@ -12890,9 +13368,9 @@
     {
      "id": "DFD.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749185, 0.60 months after the raise.",
+     "text": "That balance was read at slot 480776280, 0.60 months after the raise.",
      "display_values": [
-      "480749185",
+      "480776280",
       "0.60",
       "DFD"
      ],
@@ -12961,10 +13439,13 @@
      "for_model": false
     },
     {
-     "id": "DFD.team",
+     "id": "DFD.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "No company page for this project was found on metadao.fi on 12 December 2026.",
      "display_values": [
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
       "DFD"
      ],
      "url": "site:company/GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta/",
@@ -13035,7 +13516,7 @@
    "mint": "Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta",
    "symbol": "GARDEN",
    "name": "Gardenly",
-   "hash": "af2de39a46562ee691ffdfa4c3fe2f31209ad534acd594801a107cbd3a2d2aff",
+   "hash": "2998041ace20c127027d844e5cafccc6df971719c8c2500dead70b749ef66716",
    "facts": [
     {
      "id": "GARDEN.raise",
@@ -13075,9 +13556,9 @@
     {
      "id": "GARDEN.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 480749203, 0.04 months after the raise.",
+     "text": "That balance was read at slot 480776296, 0.04 months after the raise.",
      "display_values": [
-      "480749203",
+      "480776296",
       "0.04",
       "GARDEN"
      ],
@@ -13117,14 +13598,14 @@
     {
      "id": "GARDEN.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.0047 and the pool held $9,701.48 USDC.",
+     "text": "At the scan of 2026-12-12 the token's price in the DAO pool was $0.0046 and the pool held $9,564.12 USDC.",
      "display_values": [
-      "$0.0047",
+      "$0.0046",
       "$0.00",
-      "0.0047 USDC",
-      "$9,701.48",
-      "$9,701",
-      "$9.7K",
+      "0.0046 USDC",
+      "$9,564.12",
+      "$9,564",
+      "$9.6K",
       "2026-12-12",
       "12 December 2026",
       "December 2026",
@@ -13135,13 +13616,28 @@
      "for_model": false
     },
     {
-     "id": "GARDEN.team",
+     "id": "GARDEN.team_page",
      "kind": "team",
-     "text": "The site has not recorded this project's team yet; no people are named.",
+     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names: Mateo Lorenzo (Founder, Full-time). Note: the About section also holds a \"Thesis from Charlie Dalton\", an investor's text, not the team's.",
+     "display_values": [
+      "Mateo Lorenzo",
+      "Founder, Full-time",
+      "2026-12-12",
+      "12 December 2026",
+      "December 2026",
+      "GARDEN"
+     ],
+     "url": "https://metadao.fi/companies/gardenly",
+     "for_model": true
+    },
+    {
+     "id": "GARDEN.team_says",
+     "kind": "team_says",
+     "text": "The team says on its metadao.fi company page, and this site has not checked it: Mateo Lorenzo: A software engineer from Buenos Aires with 5+ years on apps used by millions; built a consumer longevity app for a large client in Argentina; builds Gardenly alone | Company-reported: 2M organic views, 650+ users, 17 subscriptions, $54 MRR (30 Nov), $0 on ads.",
      "display_values": [
       "GARDEN"
      ],
-     "url": "site:company/Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta/",
+     "url": "https://metadao.fi/companies/gardenly",
      "for_model": true
     },
     {
