@@ -69,7 +69,7 @@ export function methodologyPage(ctx: Ctx, site: Site): string {
 <section class="wrap" style="padding-top:64px">
 <div class="eyebrow" style="margin-bottom:16px">Methodology</div>
 <h1 style="font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:600;max-width:880px">How every number is read, checked and published.</h1>
-<p class="soft" style="font-size:18px;line-height:1.6;max-width:720px;margin-top:20px">Every figure on this site comes from the Solana blockchain, from a list of records that are each on the blockchain, or from a formula over those. Nothing onchain is typed in by hand; team and repository links are read by hand, as below. This page says exactly where each kind of number comes from, what we do not know yet, and how to check any number yourself.</p>
+<p class="soft" style="font-size:18px;line-height:1.6;max-width:720px;margin-top:20px">Figures on this site come from the Solana blockchain, from GitHub, or from pages the teams published themselves, or from a formula over those. Nothing onchain is typed in by hand; team and repository links are read by hand, as below. This page says exactly where each kind of number comes from, what we do not know yet, and how to check any number yourself.</p>
 </section>
 ${buildSection(ctx)}
 ${checksSection(site)}
