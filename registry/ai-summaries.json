@@ -2377,39 +2377,30 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01EQiTXGq6YcwckE6apsdk4z",
    "error": null,
-   "hash": "0dbbf6901ff6905bd7f72cc6df23c4b140aeb905064114d9615a09b91aaafb48",
+   "hash": "8bcc00b8d8af679c4d9ef8b094410c8238b1738efd050287e634d914c90bfb30",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "LASO.team_page",
-       "LASO.team"
+       "LASO.team_budget"
       ],
-      "text": "Which team members are responsible for the work listed on the company page, given that it names no people?"
+      "text": "What were the spending limit payments made by the team, and to whom were they paid?"
      },
      {
       "facts": [
-       "LASO.team_budget",
-       "LASO.limit_now"
+       "LASO.releases"
       ],
-      "text": "How did the team's draw of $354,999.00 relate to the monthly limit history recorded after launch?"
+      "text": "What changes are planned for the GitHub releases, given that 0 have been published since the raise?"
      },
      {
       "facts": [
-       "LASO.releases",
-       "LASO.code"
+       "LASO-1.done"
       ],
-      "text": "Can the team explain what the 0 releases since the raise cover, given 346 commits in the last 6 months?"
-     },
-     {
-      "facts": [
-       "LASO.treasury"
-      ],
-      "text": "What does the treasury of $583,198.44 USDC fund in the months ahead?"
+      "text": "Can the team explain what the LASO-1 proposal was for, given that its instructions contain no transfer?"
      }
     ],
     "report": [
@@ -2417,13 +2408,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with a minimum of $750,000.00, and the raise completed on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with the raise completing on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $583,198.44 USDC."
+      "text": "The DAO treasury held $584,059.14 USDC."
      },
      {
       "facts": [
@@ -2433,10 +2424,18 @@
      },
      {
       "facts": [
-       "LASO.limit_now",
-       "LASO.proposals"
+       "LASO.limit_now"
       ],
-      "text": "The spending limit now allows $68,333.00 per month, while the budget at launch was set to $50,000.00, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
+      "text": "The spending limit now allows $68,333.00 per month, and the limit was last set on 2026-09-30 by a proposal that passed a market vote."
+     },
+     {
+      "facts": [
+       "LASO.code",
+       "LASO.releases",
+       "LASO.proposals",
+       "LASO-1.done"
+      ],
+      "text": "Public code on GitHub (LasoFinance) shows 346 commits in the last 6 months, with the last commit on 2026-12-11, and 0 GitHub releases published since the raise; 1 proposal was launched for trading and it Passed with no transfer in its instructions."
      }
     ]
    },
@@ -2445,12 +2444,12 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi, read on 2026-12-12, names no people."
     },
     {
-     "part": "report[5]",
-     "reason": "more than one sentence",
-     "text": "Public code on GitHub (LasoFinance) shows 346 commits in the last 6 months, with the last commit on 2026-12-11, and 0 GitHub releases were published since the raise. One proposal, LASO-1, was launched for trading and passed, and its instructions contain no transfer."
+     "part": "questions[0]",
+     "reason": "contains a URL or domain",
+     "text": "Which team members are responsible for the company page on metadao.fi, given that it names no people?"
     }
    ],
    "usage": {
@@ -2462,14 +2461,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 769,
+    "output_tokens": 697,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-13T07:25:37+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
