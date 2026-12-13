@@ -38,7 +38,7 @@ Figures are from `data/` as committed by the scan of 13 Dec 2026, 07:02 UTC (com
 
 | Part | Status |
 |---|---|
-| Daily snapshot | ⚠️ last snapshot written on 11 Dec 2026 (run `health.json`: 102 DAOs, 0 decode errors, 191 proposals, 232 launch accounts, 102 treasury vaults). The run of 12 Dec stopped at its offline tests: three tests that counted 34 companies failed when a 35th (GARDEN) completed its raise; the tests were fixed on `main` in PR #53. So there is **no snapshot for 12 Dec 2026** |
+| Daily snapshot | ✅ last snapshot written on 13 Dec 2026 (run #39, started by hand; `health.json`: 102 DAOs, 0 decode errors, 191 proposals, 232 launch accounts, 102 treasury vaults). Since the first snapshot on 14 Nov 2026, **two days are missing**: **2 Dec 2026**, because GitHub's scheduler started no run that day (the runs before and after started on 1 Dec at 21:29 UTC and on 3 Dec at 02:37 UTC); and **12 Dec 2026**, because the run (started 18:30 UTC) stopped at its offline tests: three tests that counted 34 companies failed when a 35th (GARDEN) completed its raise. The tests were fixed on `main` the same day in PR #53 |
 | Raise scan | ✅ v0.6 and v0.7 launches decoded (41 + 184), 0 decode errors, 0 rows failing a check. 13 older launches (v0.5: 7, v0.4.1: 6) are counted but not decoded. 35 completed raises of at least $10,000 with a DAO, $40.0M raised in total |
 | Treasury movements | ✅ 1,063 USDC movements classified (in and out) for the treasuries read; each admin-key movement is linked to the vote before it, or marked as having none. 33 of 35 treasuries read, 33/33 reconcile (movements sum exactly to today's balance); $8.9M in those 33. Not checked: whether the logs the RPC returns are complete |
 | Asked → Done | ✅ `data/proposal-asks.csv`: 191 futarchy proposals (99 Passed, 23 Failed, 1 Removed, 68 never launched). Of the 77 launched for trading on the 35 companies' DAOs: 23 paid exactly what was asked, 1 asked and no linked outflow found, 7 with an admin-key movement only in a time window (not a chain link), 11 with no transfer in the instructions, 5 with other assets only, 15 failed with nothing moved, 15 not decoded (each with its reason). The other 46 launched ones are on DAOs the site does not track. No AI in these numbers |
@@ -52,18 +52,18 @@ Figures are from `data/` as committed by the scan of 13 Dec 2026, 07:02 UTC (com
 
 ## Roadmap
 
-Planned in six deliverables, subject to funding (applying to the Solana Foundation). Weeks count from the start of the grant. The numbers of third parties are **cumulative**. A third party is an independent researcher, a newsletter or media outlet, a dashboard, a DAO or a public repository that uses or cites this data with a link to it; accounts of this project's maintainer do not count.
+Planned in six deliverables, subject to funding (applying to the Solana Foundation). Weeks count from the grant start. "Third party" means an independent researcher, newsletter or media outlet, dashboard, DAO or public repository that uses or cites raise-tracker data with a public link; accounts run by the maintainer do not count. Third-party counts are **cumulative**. At each milestone the maintainer publishes `ADOPTION.md` in this repository: for each third party, its URL, the date, what data it uses, and why it is independent of the maintainer. The Foundation may strike any entry; struck entries do not count. A citation counts only if it uses a figure from raise-tracker, not a bare link.
 
 | Week | Line | What |
 |---|---|---|
-| 6 | **P1** | Metaplex Genesis raises, read through its official API. The dataset published with versions as GitHub Releases, with a schema, under CC BY 4.0 |
-| 6 | **A1** | 2 third parties, each with the URL where it uses or cites the data |
-| 14 | **P2** | Star raises, read from the chain. Alerts on a public Telegram channel and an RSS feed, sent by GitHub Actions: a new raise, a large treasury movement, a new proposal. No X. 90 consecutive days of daily archive |
-| 14 | **A2** | 5 third parties in all, and 25 members in the public Telegram channel |
-| 26 | **P3** | For each of the 13 older MetaDAO launches (v0.4.1 and v0.5): decoded, or a written reason why it cannot be, with a link to the transaction. 180 consecutive days of daily archive, a runbook so anyone can run it, and 12 months of infrastructure paid for |
-| 26 | **A3** | 10 third parties in all, and 50 members in the public Telegram channel |
+| 6 | **P1** | Metaplex Genesis raises covered (official API), on the site and in the weekly dataset release, with the schema extended to them |
+| 6 | **A1** | 2 third parties use or cite the data, each with a public URL |
+| 14 | **P2** | Star raises covered (read from the chain); free public alerts for new raises, large treasury movements and new proposals, through a Telegram channel and an RSS feed; daily snapshots on at least 87 of 90 days, each missing day listed in the repository with its cause |
+| 14 | **A2** | 5 third parties in total, and 25 members in the public Telegram alerts channel |
+| 26 | **P3** | For each of MetaDAO's 13 older launches (v0.4.1, v0.5), either the raise decoded or a written reason it cannot be, with the transaction; daily snapshots on at least 174 of 180 days, each missing day listed with its cause; a runbook so anyone can run the pipeline |
+| 26 | **A3** | 10 third parties in total, and 50 members in the public Telegram alerts channel |
 
-Downloads of the releases are reported, but they are not a condition of any line: bots can inflate them.
+Dataset downloads from GitHub Releases are reported at each milestone, but are not a payment condition (automated downloads inflate them).
 
 ## What the snapshot collects, daily
 
