@@ -1,0 +1,52 @@
+name: data-release
+
+# The data as a dated GitHub Release (tag data-YYYY-MM-DD), so that anyone can download a fixed copy and GitHub counts the
+# downloads of each file in public. Weekly, and by hand from the Actions tab (Run workflow).
+# It reads main and writes nothing to any branch: the only thing it creates is the release and its tag. If a release with
+# today's tag already exists, it stops without changing it. Only the GITHUB_TOKEN GitHub gives every run; no other secret.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "37 6 * * 1"   # Mondays 06:37 UTC (GitHub may start it hours late)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish the data release for today, unless it exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          day="$(date -u +%F)"
+          tag="data-${day}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "A release named $tag already exists; it is left as it is."
+            exit 0
+          fi
+          # The files of the release. A missing file stops the run: no release is better than an incomplete one.
+          files=(data/*.csv data/raises.json data/facts.json registry/team.json registry/projects.json registry/names.json data/LICENSE data/SCHEMA.md)
+          for f in "${files[@]}"; do
+            if [ ! -f "$f" ]; then echo "missing $f: no release"; exit 1; fi
+          done
+          commit="$(git rev-parse HEAD)"
+          {
+            echo "The data of raise-tracker as it was on main on ${day} (commit ${commit})."
+            echo
+            echo "What every file and column is: SCHEMA.md. Licence: CC BY 4.0 (LICENSE); credit \"raise-tracker\" and link to https://github.com/${GITHUB_REPOSITORY}."
+            echo
+            echo "Each file is replaced on main as the scans run; this release keeps this day's copy unchanged."
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" "${files[@]}" --target "$commit" --title "Data ${day}" --notes-file "$RUNNER_TEMP/notes.md"
+          echo "Published $tag with ${#files[@]} files."

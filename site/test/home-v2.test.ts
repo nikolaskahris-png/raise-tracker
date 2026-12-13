@@ -33,14 +33,14 @@ const squash = (html: string): string => html.replace(/<svg[\s\S]*?<\/svg>/g, ' 
 
 /** The table row of one company, as text. */
 function rowHtml(html: string, mint: string): string {
-  const tr = new RegExp(`<tr data-track="[^"]*" data-search="[^"]*">(?:(?!</tr>)[\\s\\S])*?company/${mint}/[\\s\\S]*?</tr>`).exec(html)?.[0];
+  const tr = new RegExp(`<tr data-track="[^"]*" data-search="[^"]*"[^>]*>(?:(?!</tr>)[\\s\\S])*?company/${mint}/[\\s\\S]*?</tr>`).exec(html)?.[0];
   assert.ok(tr, `no row for ${mint}`);
   return tr;
 }
 const rowText = (mint: string): string => squash(rowHtml(home, mint));
 /** The phone's <details> of one company. */
 function detailsHtml(mint: string): string {
-  const d = new RegExp(`<details data-track="[^"]*" data-search="[^"]*">(?:(?!</details>)[\\s\\S])*?company/${mint}/[\\s\\S]*?</details>`).exec(home)?.[0];
+  const d = new RegExp(`<details data-track="[^"]*" data-search="[^"]*"[^>]*>(?:(?!</details>)[\\s\\S])*?company/${mint}/[\\s\\S]*?</details>`).exec(home)?.[0];
   assert.ok(d, `no <details> for ${mint}`);
   return d;
 }
@@ -206,12 +206,12 @@ test('B8. On record: money that went to accounts not identified at launch (Range
   assert.ok(cells.some((c) => c === ''), 'a company with nothing to record has an empty cell');
 });
 
-test('B8/A1. the table starts sorted by Raised, largest first; five sortable columns; no other-authority or identification label in any row', () => {
+test('B8/A1. the table starts sorted by Raised, largest first; seven sortable columns (e1 added Budget drawn and Passed proposals); no other-authority or identification label in any row', () => {
   const raised = [...home.matchAll(/<td class="r num" data-v="(\d+)"/g)].map((m) => BigInt(m[1] ?? '0'));
   assert.equal(raised.length, 33);
   assert.deepEqual(raised, [...raised].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0)));
-  assert.equal((home.match(/class="sortbtn"/g) ?? []).length, 5);
-  for (const h of ['Company', 'Raised', 'Left in treasury', 'Team can spend', 'Public code', 'On record']) assert.match(home, new RegExp(`>${h}(</button>)?</th>`));
+  assert.equal((home.match(/class="sortbtn"/g) ?? []).length, 7);
+  for (const h of ['Company', 'Raised', 'Left in treasury', 'Team can spend', 'Budget drawn', 'Passed proposals', 'Public code', 'On record']) assert.match(home, new RegExp(`>${h}(</button>)?</th>`));
   const rows = /<tbody>([\s\S]*?)<\/tbody>/.exec(home)?.[1] ?? '';
   assert.doesNotMatch(squash(rows), /Other authority|our identification/);
 });

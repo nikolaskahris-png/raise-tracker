@@ -61,7 +61,8 @@ export function flatten(html: string): string {
     .replace(/\s*border-radius:[^;"]*;?/g, '')
     .replace(/\s*box-shadow:[^;"]*;?/g, '')
     .replace(/\s*background:#(?:FFFAF3|FFF3E0|FFEBCC|FFF0E0|FBFBFC|F6F7F9|EEF1FF|F4F6FF|E8ECFF|FFFFFF|fff)(?=[;"'])/gi, '')
-    .replace(/;;+/g, ';')
+    // Only inside a style attribute: in text, "&quot;" ends with ";" and a ";" written after a quote must stay.
+    .replace(/style="([^"]*)"/g, (_m, s: string) => `style="${s.replace(/;;+/g, ';')}"`)
     .replace(/'Inter Tight',sans-serif/g, "'IBM Plex Sans',sans-serif")
     .replace(/style="\s*"/g, '');
 }
@@ -207,6 +208,11 @@ p{margin:0}
 .sortbtn{all:unset;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;display:inline-flex;align-items:center;gap:4px;min-height:24px}.sortbtn:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
 th[aria-sort=ascending] .sortbtn::after{content:"↑"}th[aria-sort=descending] .sortbtn::after{content:"↓"}
 .nomatch{display:none!important}
+.fbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;padding:0 0 14px;font-size:13px;color:#55524c}.fbar[hidden],.fnone[hidden]{display:none}
+.fsel{display:flex;flex-direction:column;gap:4px}
+.fsel select{font:14px 'IBM Plex Sans',sans-serif;height:44px;padding:0 8px;border:1px solid #d6d2c9;border-radius:2px;background:#fff;color:#111;max-width:260px}
+.fhow{line-height:44px}
+.fnone{padding:16px 0;font-size:14px;color:#111}
 .notes2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;font-size:13px;line-height:1.55;color:#55524c;padding:20px 0 0}
 .notes2 b{color:#111}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -237,6 +243,7 @@ th[aria-sort=ascending] .sortbtn::after{content:"↑"}th[aria-sort=descending] .
 .colist .open{display:inline-block;line-height:44px;min-height:44px;font-weight:500;font-size:14px}
 .tblbox{overflow-x:auto}
 .filters{padding-top:6px}.srch{width:100%}.srch input{width:100%}
+.fsel{flex:1 1 140px}.fsel select{max-width:none;width:100%}
 .tabbar label{min-height:44px}
 .stat-v{font-size:24px}
 .prose h2{font-size:24px}

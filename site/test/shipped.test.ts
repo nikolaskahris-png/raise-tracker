@@ -79,7 +79,9 @@ test('a team that says its code is private, or open without a repo, shows only t
 
 test('the home page gets no new column and no number from these counts', () => {
   const home = read(dist, 'index.html');
-  assert.equal((home.match(/class="sortbtn"/g) ?? []).length, 5);
+  // e1 (13 Dec 2026) added Budget drawn and Passed proposals; neither comes from these counts. The headers are exactly these:
+  const heads = [...(/<thead>([\s\S]*?)<\/thead>/.exec(home)?.[1] ?? '').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => (m[1] ?? '').replace(/<[^>]+>/g, ''));
+  assert.deepEqual(heads, ['Company', 'Raised', 'Left in treasury', 'Team can spend', 'Budget drawn', 'Passed proposals', 'Public code', 'On record']);
   assert.doesNotMatch(home, /Releases since the raise|People who committed|Pre-releases|Contributors/i);
   assert.match(home, /<th scope="col">On record<\/th>/);
 });

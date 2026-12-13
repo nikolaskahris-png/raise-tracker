@@ -4,11 +4,16 @@ Open-source, free public record of teams that raise money onchain on Solana. The
 
 Site: https://nikolaskahris-png.github.io/raise-tracker
 
-## At a glance (scan of 18 Nov 2026, 23:33 UTC)
+## At a glance (scan of 13 Dec 2026, 07:02 UTC)
 
-- **33** raises through MetaDAO's launchpad, **$40.0M** raised in total.
-- **$9.7M** is still in the 31 treasuries we read. The other 2 (ACCRUE, TSET) are not read because their USDC account changed owner when the DAOs were liquidated on 12 Nov 2026.
-- **10 of the 33** teams have a public code repository we could find, and 6 of them had a commit in the last 90 days. "No public repo found" does not mean no work: some teams keep their code private.
+Figures from `data/` as committed by that scan (commit `db09028`); GitHub figures as read on 11 Dec 2026.
+
+- **35** raises through MetaDAO's launchpad, **$40.0M** raised in total ($40,037,732.06).
+- **$8.9M** ($8,949,882.77) is still in the 33 treasuries we read. The other 2 (ACCRUE, TSET) are not read because their treasury's USDC account changed owner on 12 Nov 2026.
+- **191** governance proposals read from the chain. **23** that passed paid out exactly what their instructions asked, to the same owner: $11,732,167.00 in all. The others are labelled by what the chain shows (Asked → Done on each company page).
+- **10 of the 35** teams have a public code repository we could find, and 6 of them had a commit in the 90 days before it was read. "No public repo found" does not mean no work: some teams keep their code private.
+- **19 of the 35** teams are named by at least one source the team wrote itself (its Blockworks filing or its metadao.fi page); for 16, no public team is disclosed in those sources.
+- **30 of the 35** tokens have a price from their DAO's own pool; the other 5 pools are empty (ZKFG, PAYS, RNGR, ACCRUE, TSET).
 
 Figures on the site link to their source: a Solana account or transaction, a GitHub page, or the formula behind them. These numbers change with each scan; the site shows the current ones.
 
@@ -23,32 +28,42 @@ Figures on the site link to their source: a Solana account or transaction, a Git
 | **Daily snapshot** | `collector/` (Python, standard library only) | `collect.yml` (daily-snapshot), 03:17 | `data/YYYY/MM/YYYY-MM-DD/`, append-only |
 | **Raise and treasury scan** | `scripts/scan.mjs`, `scripts/treasury.mjs` (Node 22, no dependencies) | `scan.yml` (scan-raises), 05:17, 11:41, 17:41 and 23:11 (a scheduled run stops at once when the data is under 5 hours old) | `data/raises.*`, `data/treasury*.csv`, `data/*-report.md`, replaced on every scan; earlier versions stay in the git history |
 | **Public site** | `site/` (see `site/README.md`) | `site.yml`, after every scan on `main` and daily at 09:23 | GitHub Pages. If any check fails, nothing is deployed and the previous version stays online |
+| **Data release** | `.github/workflows/release.yml` | `release.yml` (data-release), Mondays 06:37, and by hand | A GitHub Release tagged `data-YYYY-MM-DD` with the data files and `data/SCHEMA.md`. Writes to no branch; a tag that exists is never made again |
 
 GitHub starts scheduled runs late on this repo, by up to about 8 hours (the 03:17 snapshot started at 11:01 on 15 Nov and 11:31 on 16 Nov 2026). That is why the scan has four times a day. Both data workflows share one concurrency group, so two pushes never race.
 
-## Status (2026-11-19)
+## Status (2026-12-13)
 
-Figures are from `data/` as committed on 18–19 Nov 2026 (scan 18 Nov 23:33 UTC, treasury read 18 Nov 23:54 UTC). They change with each scan.
+Figures are from `data/` as committed by the scan of 13 Dec 2026, 07:02 UTC (commit `db09028`; treasuries and pools read at 07:24 UTC), and by the daily snapshot of 11 Dec 2026 (GitHub). They change with each scan.
 
 | Part | Status |
 |---|---|
-| Daily snapshot | ✅ runs on schedule. Each run writes `health.json` in its dated folder. Run of 19 Nov: 100 DAOs (0 decode errors), 185 proposals, 221 launch accounts, 100 treasury vaults |
-| Raise scan | ✅ v0.6 and v0.7 launches decoded (41 + 173), 0 decode errors, 0 rows failing a check. 13 older launches (v0.5: 7, v0.4.1: 6) are counted but not decoded. 33 completed raises of at least $10,000 with a DAO, $40.0M raised in total |
-| Treasury movements | ✅ 925 USDC movements classified (in and out) for the treasuries read; each admin-key movement is linked to the vote before it, or marked as having none. Last scan: 31 of 33 treasuries read, 31/31 reconcile (movements sum exactly to today's balance); $9.7M in those 31. Not checked: whether the logs the RPC returns are complete |
+| Daily snapshot | ⚠️ last snapshot written on 11 Dec 2026 (run `health.json`: 102 DAOs, 0 decode errors, 191 proposals, 232 launch accounts, 102 treasury vaults). The run of 12 Dec stopped at its offline tests: three tests that counted 34 companies failed when a 35th (GARDEN) completed its raise; the tests were fixed on `main` in PR #53. So there is **no snapshot for 12 Dec 2026** |
+| Raise scan | ✅ v0.6 and v0.7 launches decoded (41 + 184), 0 decode errors, 0 rows failing a check. 13 older launches (v0.5: 7, v0.4.1: 6) are counted but not decoded. 35 completed raises of at least $10,000 with a DAO, $40.0M raised in total |
+| Treasury movements | ✅ 1,063 USDC movements classified (in and out) for the treasuries read; each admin-key movement is linked to the vote before it, or marked as having none. 33 of 35 treasuries read, 33/33 reconcile (movements sum exactly to today's balance); $8.9M in those 33. Not checked: whether the logs the RPC returns are complete |
+| Asked → Done | ✅ `data/proposal-asks.csv`: 191 futarchy proposals (99 Passed, 23 Failed, 1 Removed, 68 never launched). Of the 77 launched for trading on the 35 companies' DAOs: 23 paid exactly what was asked, 1 asked and no linked outflow found, 7 with an admin-key movement only in a time window (not a chain link), 11 with no transfer in the instructions, 5 with other assets only, 15 failed with nothing moved, 15 not decoded (each with its reason). The other 46 launched ones are on DAOs the site does not track. No AI in these numbers |
+| Market | ✅ `data/market.csv`: 30 of 35 tokens priced from the spot pool of their own DAO, with the USDC in the pool; 5 pools empty. A "Trade" link to Jupiter is only a link |
 | Company names | ✅ from each token's onchain metadata. One project name (Ranger Finance) is added by short quotation with source (`registry/names.json`) |
-| GitHub activity | ⚠️ partial. `registry/projects.json` lists 37 teams: a public repo is found for 14 (10 of the 33 raising companies; 6 with commits in the last 90 days, 4 quiet), none found for 21, one says "open source" but no repo was found, one says "private". Each repo found comes from a source DECISIONS.md allows. `data/shipped.csv` (read 19 Nov): 75 repositories of 10 teams, of which 4 repositories (2 teams) have published a release since the raise |
+| GitHub activity | ⚠️ partial. `registry/projects.json` lists 37 teams: a public repo is found for 14 (10 of the 35 raising companies; 6 with a commit in the 90 days before 11 Dec, 4 quiet), none found for 21, one says "open source" but no repo was found, one says "private". Each repo found comes from a source DECISIONS.md allows. `data/shipped.csv` (read 11 Dec): 77 repositories of 10 teams, of which 4 repositories (2 teams) have published a release since the raise |
 | Team (12 Dec 2026) | ✅ in `registry/team.json`, two sources the team wrote itself, read by hand and kept apart: its Blockworks filing (11 name people, 5 none found, 19 not checked yet) and its metadao.fi company page (35 tried: 13 name people, 14 name no one, 8 not found). What a team says it has done is shown as "as stated by the team", never checked. The pages do not update themselves: each shows the day it was read |
-| Public site | ✅ online, built only from `data/` and checked before every deploy. A bar on every page warns when the latest scan failed, or when no scan has finished for more than 48 hours |
+| AI research files | ✅ written in the scan by Claude Haiku 5.5 from facts made by code (`data/facts.json`); every value in the text is checked by code before it is shown. On the site today: a research file on 35 of 35 company pages, and a one-line summary for 75 of the 77 proposals shown (2 did not pass the checks, so only their facts are shown) |
+| Public site | ✅ online, built only from `data/` and `registry/` and checked before every deploy. The companies table can be filtered by public code, team, pool price and passed proposals, and sorted by every column. A bar on every page warns when the latest scan failed, or when no scan has finished for more than 48 hours |
+| Data release | ✅ from this release on: weekly, `data-YYYY-MM-DD` on the Releases page, with `data/SCHEMA.md` |
 
 ## Roadmap
 
-Planned in three milestones, subject to funding (applying to the Solana Foundation). Weeks count from the start of the grant.
+Planned in six deliverables, subject to funding (applying to the Solana Foundation). Weeks count from the start of the grant. The numbers of third parties are **cumulative**. A third party is an independent researcher, a newsletter or media outlet, a dashboard, a DAO or a public repository that uses or cites this data with a link to it; accounts of this project's maintainer do not count.
 
-| Milestone | Week | What |
+| Week | Line | What |
 |---|---|---|
-| **M1. More launchpads** | 6 | Star (read from the chain, not from its site) and Metaplex Genesis (official API). On MetaDAO, whose permissionless platform is now Backable: the 13 older launches (v0.5, v0.4.1) decoded, and the DAOs not yet tied to a company named. Open dataset (CC BY 4.0) with a schema. A daily snapshot with no gap through the milestone |
-| **M2. Founder claims** | 14 | At least 90 consecutive days of daily snapshots in this repo. A founder proves control (a signature from the DAO or launch wallet, or the team's GitHub organization) and adds links. Each claim is stored as "claim → source". Open alerts (RSS, Telegram) for treasury withdrawals and for 60 days without a public commit |
-| **M3. 180 days** | 26 | A 180-day report across the launchpads. The share of teams with public commits 30, 90 and 180 days after the raise is given only if at least 20 teams with a known repo have passed 180 days; otherwise per team, without a percentage. At least 180 consecutive days of snapshots, a runbook so anyone can run it, RPC and hosting paid for 12 months |
+| 6 | **P1** | Metaplex Genesis raises, read through its official API. The dataset published with versions as GitHub Releases, with a schema, under CC BY 4.0 |
+| 6 | **A1** | 2 third parties, each with the URL where it uses or cites the data |
+| 14 | **P2** | Star raises, read from the chain. Alerts on a public Telegram channel and an RSS feed, sent by GitHub Actions: a new raise, a large treasury movement, a new proposal. No X. 90 consecutive days of daily archive |
+| 14 | **A2** | 5 third parties in all, and 25 members in the public Telegram channel |
+| 26 | **P3** | For each of the 13 older MetaDAO launches (v0.4.1 and v0.5): decoded, or a written reason why it cannot be, with a link to the transaction. 180 consecutive days of daily archive, a runbook so anyone can run it, and 12 months of infrastructure paid for |
+| 26 | **A3** | 10 third parties in all, and 50 members in the public Telegram channel |
+
+Downloads of the releases are reported, but they are not a condition of any line: bots can inflate them.
 
 ## What the snapshot collects, daily
 
@@ -84,6 +99,10 @@ Reads the launch account straight from Solana and prints the figures the site sh
 ## Sources and what is missing
 
 The sources the code uses, and what allows each: DECISIONS.md. Open questions: OPEN.md.
+
+## Download the data
+
+Each week (and when a maintainer starts it) the data is published as a dated release on the [Releases page](https://github.com/nikolaskahris-png/raise-tracker/releases), tagged `data-YYYY-MM-DD`: every CSV in `data/`, `raises.json`, `facts.json`, `registry/team.json`, `registry/projects.json`, `registry/names.json`, the licence and [`data/SCHEMA.md`](data/SCHEMA.md), which says what every column is, its unit, where it comes from and when it changes. A release is a fixed copy of that day; the files on `main` keep changing with each scan. Data licence: CC BY 4.0.
 
 ## License
 

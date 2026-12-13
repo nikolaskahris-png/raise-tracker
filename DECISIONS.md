@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-13: the data as weekly GitHub Releases; filters only on fields the site already shows (session e1)
+
+- **Release** (grant line P1): `.github/workflows/release.yml` publishes a GitHub Release tagged `data-YYYY-MM-DD` from `main`, weekly and by hand, with every CSV in `data/`, `data/raises.json`, `data/facts.json`, `registry/team.json`, `registry/projects.json`, `registry/names.json`, `data/LICENSE` and `data/SCHEMA.md` (what every column is, from the code that writes it). It uses only the `GITHUB_TOKEN` of the run (`contents: write`), writes to no branch, and never makes a tag that exists. No new source and no new host: GitHub already hosts the repository. Download counts are what GitHub shows on the release; they are reported, not a condition.
+- **Filters** (RFS #10, "a focused investor experience"): the companies table can be filtered and sorted only by fields the site already shows: launch authority, Public code, whether a source names people in the team, whether the DAO's pool gave a price, passed proposals, the treasury balance and the share of the launch allowance drawn. The site puts no label of its own on a company (no "utility", no "meme") and ranks nothing. The table works without JavaScript; the filters need it.
+
 ## 2026-12-12: new source, each team's own company page on metadao.fi (About), read by hand (`registry/team.json`, the Team section)
 
 Decision of Nikolas, 2026-12-12 (session d1): RFS #10 point 1 asks for the team and the work it has delivered, from traceable sources. Each company page gets a **Team** section with two sources the team wrote itself, kept apart and never merged.
