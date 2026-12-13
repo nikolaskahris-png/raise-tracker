@@ -1,14 +1,14 @@
-# Treasury report — 2026-12-13T07:24:01.518Z
+# Treasury report — 2026-12-13T20:15:44.457Z
 
-Read raises.json sha256: 0b8427e5ff7404207a3b29413c0292cc9b1aab667fb968460b4500038445cd85, from the scan at slot 480916714
+Read raises.json sha256: 20e92fc14456d064e35cc684e82cc2e9332f114d6286f35a9dda0ca5b59be356, from the scan at slot 481132300
 
-Treasuries: 33 of 35. RPC calls: 6730.
+Treasuries: 33 of 35. RPC calls: 6689.
 Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 9407696
+- team_budget: 9427496
 - market_approved (linked proposal Passed): 12282168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -30,12 +30,12 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - 2026-05-26T22:00:25.000Z FUTARDIO -1000.000000 USDC to 3gXzFVWE2J4Pcy5yDy7LY2yomiyB6P1ZfxmwF8QKf3b9 — class admin_after_vote, proposal #4 E5AEP2hCTfYVq4Rnc1TKZjTauSSEYFFBr8g49ktoN3pU finalized 2026-05-14T20:17:00.000Z (5mmQmQnQVKXy1EJ297ckjDsWTFfL7WosVgBeBEFVQrFMiMtLP52ZMDZRju96FYqpGMszcU9rkJLbTqLbup2SoY7q) — admin_approved by A4THR6vJ6LWJ75681gfRrDhgRfxHbxhjdJV9Bz5v97GK CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2 EP3SoC2SvR3d4c2eXVBvhEMWSr2j3YtoCY3UMiQV7BPD proposal=D97syiUw2JZy1j83FZBB4arhWhT33jXvSWH6ZaNymuFS
 
 ## Team budget
-- UMBRA: drew 1343731 over 15 period(s) of 34091/month at launch (allowed 511365); limit now 150000.00 Month; changed: yes (by 2026-01-21T01:07:52.000Z|46p752ga7Gu1sdib1jQsAoZ5YGReUo3menhDWxWHvwoUCFagJeSguGbdHVg3ki1KeMZZdKN3vftNZMoSPWKkTjkd|admin|set|100000.000000|Month 2026-10-27T16:48:26.000Z|4CbDxocathyhoRAm1wFiU2TGTH7fRkvDYrHHVUmYnRrcHCVm3Ygp96msaZC7TNitGQTuKVCviqdVzAE3Pxy6mKjB|proposal|set|150000.000000|Month); largest 30-day draw 200000
+- UMBRA: drew 1363531 over 15 period(s) of 34091/month at launch (allowed 511365); limit now 150000.00 Month; changed: yes (by 2026-01-21T01:07:52.000Z|46p752ga7Gu1sdib1jQsAoZ5YGReUo3menhDWxWHvwoUCFagJeSguGbdHVg3ki1KeMZZdKN3vftNZMoSPWKkTjkd|admin|set|100000.000000|Month 2026-10-27T16:48:26.000Z|4CbDxocathyhoRAm1wFiU2TGTH7fRkvDYrHHVUmYnRrcHCVm3Ygp96msaZC7TNitGQTuKVCviqdVzAE3Pxy6mKjB|proposal|set|150000.000000|Month); largest 30-day draw 200000
 - AVICI: drew 1300000 over 15 period(s) of 100000/month at launch (allowed 1500000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
 - LOYAL: drew 656035 over 14 period(s) of 60000/month at launch (allowed 840000); limit now 60000.00 Month; changed: no; largest 30-day draw 120000
 - ZKFG: drew 400000 over 14 period(s) of 50000/month at launch (allowed 700000); limit now ? ; changed: unknown (by 2026-02-24T20:00:54.000Z|3fBHz3BFjs1Mp3SKPq846XH4wiFr3SC14K7k8FKn3UK1RnwJyQs6K8vEDhSx7yz7vfU8726ARcVxYJ4qy1jYDJoj|admin|set|50000.000000|Month 2026-06-23T00:46:09.000Z|3f9gjjy5DhRPZvhSd35932BTBeKrqtKgdcBsQyzx9wEH3Q3B1LxCF9EjfwKTSTHHkWUmfpKejo1dkCBaGBcvvh52|admin|removed||); largest 30-day draw 100000
 - PAYS: drew 279500 over 14 period(s) of 33500/month at launch (allowed 469000); limit now ? ; changed: unknown (by 2026-06-21T23:44:42.000Z|wwYEQmcqQWmvCszMZABUDYmHdZULo7g5vJuzAC4o6TYcCCoARMpfwH85Xuh4JKJ77WN3FuNT4nDtkhzWWTcx8FQ|admin|removed|| 2026-07-29T22:23:26.000Z|5zmDF9Yp1UPstbgYk7ZrDqWW2F7kBQ9n6qLz8WC2UjHzphCcLPP9ooc3f4MeovsgE4SwjwVxt28mx5s8Qz4SaamS|admin|set|11500.000000|Month 2026-09-01T22:32:29.000Z|65mghNNUj74uP886PHiazrELTv3pmMLiprBe4X8oCwWFFxQ4236PXHkEHQzjkSbvSjqiUHhhbXEdvBAauGkeT8EM|admin|removed||); largest 30-day draw 67000
-- SOLO: drew 1300000 over 13 period(s) of 100000/month at launch (allowed 1300000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
+- SOLO: drew 1300000 over 14 period(s) of 100000/month at launch (allowed 1400000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
 - RNGR: drew 500000 over 12 period(s) of 250000/month at launch (allowed 3000000); limit now 250000.00 Month; changed: no; largest 30-day draw 250000
 - FUTARDIO: drew 450 over 10 period(s) of 2500/month at launch (allowed 25000); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
 - SUPER: drew 39998 over 10 period(s) of 5000/month at launch (allowed 50000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
@@ -50,7 +50,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - BASKET: drew 5000 over 5 period(s) of 1000/month at launch (allowed 5000); limit now 1000.00 Month; changed: no; largest 30-day draw 2000
 - KIMIA: drew 48000 over 5 period(s) of 9600/month at launch (allowed 48000); limit now 9600.00 Month; changed: no; largest 30-day draw 19200
 - LFOWN: drew 118 over 4 period(s) of 1/month at launch (allowed 4); limit now 58.71 Month; changed: yes (by 2026-10-08T14:01:27.000Z|2q2oB5bgfnoKn3iVefcah6scSdCwEfDdD5rEZQGVdPXM81uBnDD45z78dWkMFUZXu3oHNoBi3hSfudYJ4qqBmmDe|proposal|set|58.710000|Month); largest 30-day draw 59
-- NECTAR: drew 30000 over 3 period(s) of 10000/month at launch (allowed 30000); limit now 10000.00 Month; changed: no; largest 30-day draw 20000
+- NECTAR: drew 30000 over 4 period(s) of 10000/month at launch (allowed 40000); limit now 10000.00 Month; changed: no; largest 30-day draw 20000
 - PREDICT: drew 0 over 3 period(s) of 1/month at launch (allowed 3); limit now 1.00 Month; changed: no; largest 30-day draw 0
 - GANG: drew 83332 over 3 period(s) of 41666/month at launch (allowed 124998); limit now 41666.00 Month; changed: no; largest 30-day draw 83332
 - KREW: drew 4000 over 3 period(s) of 2000/month at launch (allowed 6000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
@@ -60,7 +60,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - COPE: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - SAT: drew 16000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 5000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
-- MORI: drew 40000 over 1 period(s) of 40000/month at launch (allowed 40000); limit now 40000.00 Month; changed: no; largest 30-day draw 40000
+- MORI: drew 40000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 40000
 - DFD: drew 1333 over 1 period(s) of 1333/month at launch (allowed 1333); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
 - GARDEN: drew 0 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 0
 
@@ -68,7 +68,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 358
+- squads:SpendingLimitUse: 359
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
