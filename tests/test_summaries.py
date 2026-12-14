@@ -75,6 +75,7 @@ def test_memo_links_give_no_allowed_tokens():
     assert fx.tokens_in(fx.URL_RE.sub(" ", "see https://drive.google.com/file/d/1Zv0G75/view for 25%")) == ["25%"]
 
 
+@pytest.mark.live_counts
 def test_real_data_facts():
     """On the repository's own files: every proposal except not_launched, every site company, and no fact without a url."""
     items = fx.all_items()
@@ -789,6 +790,7 @@ def test_a_limit_that_is_not_monthly_is_not_merged():
     assert f"{sym}.budget_at_launch" in f
 
 
+@pytest.mark.live_counts
 def test_the_real_data_counts_equal_different_and_missing_limits():
     """Measured on the repository's files (the review of PR #50 counted the same): 26 equal, 4 different, 2 with no limit.
     27 equal since GARDEN completed its raise (11 Dec 2026): launch budget $5,000.00, a monthly limit of $5,000.00, no change."""
@@ -901,6 +903,7 @@ def test_amounts_that_differ_with_no_recorded_change_claim_no_date():
     assert f[f"{sym}.limit_now"]["text"].endswith("no transaction that set this limit is recorded in the limit account's history.")
 
 
+@pytest.mark.live_counts
 def test_the_real_data_gives_every_equal_limit_the_recorded_clause_and_every_other_a_date():
     """Measured on the repository's files: 27 companies with equal amounts and an empty history (26 before GARDEN completed its
     raise on 11 Dec 2026), 4 with a recorded change."""
