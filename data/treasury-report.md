@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-14T11:01:18.436Z
+# Treasury report — 2026-12-14T22:49:48.456Z
 
-Read raises.json sha256: 1cb5b44e3a628e66c65a5162babbeca98b391d5360775cf049fe147b0957d3b4, from the scan at slot 481379096
+Read raises.json sha256: dce1420a0bd1dc1f3fc26d12faf92577eb7ea9bfe898257bcf206da793c1b449, from the scan at slot 481575201
 
-Treasuries: 33 of 35. RPC calls: 6623.
+Treasuries: 33 of 35. RPC calls: 6754.
 Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 191 (decode errors: 0)
@@ -44,7 +44,7 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - GSIM: drew 32200 over 7 period(s) of 4600/month at launch (allowed 32200); limit now 4600.00 Month; changed: no; largest 30-day draw 9200
 - ARL: drew 8000 over 6 period(s) of 1650/month at launch (allowed 9900); limit now 1650.00 Month; changed: no; largest 30-day draw 3300
 - LASO: drew 354999 over 6 period(s) of 50000/month at launch (allowed 300000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
-- CRED: drew 1000000 over 5 period(s) of 250000/month at launch (allowed 1250000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
+- CRED: drew 1000000 over 6 period(s) of 250000/month at launch (allowed 1500000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
 - CARS: drew 180000 over 5 period(s) of 40000/month at launch (allowed 200000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - ORDR: drew 75000 over 5 period(s) of 15000/month at launch (allowed 75000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
 - BASKET: drew 5000 over 5 period(s) of 1000/month at launch (allowed 5000); limit now 1000.00 Month; changed: no; largest 30-day draw 2000
