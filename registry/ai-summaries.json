@@ -380,9 +380,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01PrshyDMM7UXzx6EP5Hg89d",
    "error": null,
-   "hash": "511bc0706d429f637758fc1873a4d50f0ec69a5c36086e23c46def5fcb73c1ba",
+   "hash": "979e38f1cb50de55f212b61db169a6e97b068fa26dbde6463f15a944ba0e1e41",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -391,19 +391,13 @@
       "facts": [
        "FINAL-1.done"
       ],
-      "text": "Can the team explain what the metaplex-token-metadata instruction in proposal FINAL-1 does?"
+      "text": "Can the team explain what the instruction of metaplex-token-metadata in proposal FINAL-1 does?"
      },
      {
       "facts": [
        "FINAL.code"
       ],
-      "text": "What code repository hosts the source for Final, given none was found publicly?"
-     },
-     {
-      "facts": [
-       "FINAL.team_budget"
-      ],
-      "text": "How will the team use the $5,000.00 it drew through its spending limit?"
+      "text": "Which public code repository does Final use, given that none was found for this project?"
      }
     ],
     "report": [
@@ -411,19 +405,19 @@
       "facts": [
        "FINAL.raise"
       ],
-      "text": "Final (FINAL) raised $50,857.71 on the MetaDAO launchpad (permissionless track), with the raise completed on 2026-11-10 and a minimum of $50,000.00."
+      "text": "Final (FINAL) raised $50,857.71 on the MetaDAO launchpad (permissionless track), with the minimum at $50,000.00, and the raise completed on 2026-11-10."
      },
      {
       "facts": [
        "FINAL.treasury"
       ],
-      "text": "The DAO treasury held $35,686.17 USDC."
+      "text": "The DAO treasury held $30,686.17 USDC."
      },
      {
       "facts": [
        "FINAL.team_budget"
       ],
-      "text": "The team drew $5,000.00 through its spending limit, which is 50.0% of the $10,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $10,000.00 through its spending limit, which is 100.0% of the $10,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -436,7 +430,7 @@
        "FINAL.proposals",
        "FINAL-1.done"
       ],
-      "text": "1 proposal was launched for trading and it Passed; for FINAL-1 the instruction of metaplex-token-metadata was not identified from the program's source."
+      "text": "1 proposal was launched for trading, and FINAL-1 passed; its instruction of metaplex-token-metadata was not identified from the program's source."
      }
     ]
    },
@@ -450,7 +444,12 @@
     {
      "part": "questions[0]",
      "reason": "contains a URL or domain",
-     "text": "Who are the people behind Final, since no company page was found on metadao.fi?"
+     "text": "Who are the people behind Final, since no company page for the project was found on metadao.fi?"
+    },
+    {
+     "part": "questions[3]",
+     "reason": "not in the cited facts: 10,000.00",
+     "text": "What were the 10,000.00 dollars drawn by the team spent on?"
     }
    ],
    "usage": {
@@ -461,15 +460,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2498,
-    "output_tokens": 638,
+    "input_tokens": 2473,
+    "output_tokens": 609,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -2374,9 +2373,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01U8NVz8SUWH2ToF4ZVgAVd6",
+   "batch_id": "msgbatch_01PrshyDMM7UXzx6EP5Hg89d",
    "error": null,
-   "hash": "46d6587e0c32e957bfecea0ef00914247e81cf3bbf4e3baa8b25691a3f660ef0",
+   "hash": "3026a150bf0289ae6d704f1c65d9564ac197b7f97a03567617124d25820ccee1",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2385,20 +2384,19 @@
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "Which proposal or vote approved the spending limit, and what did the team say about the $68,333.00 monthly amount?"
+      "text": "Which proposal or vote set the team's spending limit at $68,333.00 per month, and what did that proposal say?"
      },
      {
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "What work has the team done with the $354,999.00 it drew through its spending limit?"
+      "text": "What did the team spend the $354,999.00 drawn through its spending limit on?"
      },
      {
       "facts": [
-       "LASO.releases",
-       "LASO.code"
+       "LASO.releases"
       ],
-      "text": "Can the team explain why no GitHub releases were published since the raise, given its 355 commits?"
+      "text": "When will the team publish a GitHub release, given that 0 releases were published since the raise?"
      }
     ],
     "report": [
@@ -2406,13 +2404,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, completing on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, and the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $584,305.39 USDC."
+      "text": "The DAO treasury held $584,828.09 USDC."
      },
      {
       "facts": [
@@ -2433,7 +2431,7 @@
        "LASO.proposals",
        "LASO-1.done"
       ],
-      "text": "Public GitHub code under LasoFinance shows 355 commits in the last 6 months, with the last commit on 2026-12-14 and 0 releases published since the raise; 1 proposal was launched and it passed, with no transfer in its instructions."
+      "text": "Public code on GitHub (LasoFinance) had 355 commits in the last 6 months read, with the last commit on 2026-12-14, and 0 GitHub releases were published since the raise; 1 proposal was launched for trading and it passed, with no transfer in its instructions."
      }
     ]
    },
@@ -2442,12 +2440,12 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi names no people."
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
     },
     {
-     "part": "questions[3]",
+     "part": "questions[1]",
      "reason": "contains a URL or domain",
-     "text": "Who are the team members named on the company page on metadao.fi, given that it names no people?"
+     "text": "Who is the team behind Laso Finance, given that the company's own metadao.fi page names no people?"
     }
    ],
    "usage": {
@@ -2459,14 +2457,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 719,
+    "output_tokens": 714,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-14T22:51:23+00:00"
+   "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_01U8NVz8SUWH2ToF4ZVgAVd6",
@@ -2558,9 +2556,9 @@
    "written_utc": "2026-12-14T22:51:23+00:00"
   },
   "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta": {
-   "batch_id": "msgbatch_01MJ3yQ9QJKfwZaq8s5DDBUz",
+   "batch_id": "msgbatch_01PrshyDMM7UXzx6EP5Hg89d",
    "error": null,
-   "hash": "b98eabb9f222160bcf3f8871af7e716625a5c21ec5a2919dce44fd83691a6f5d",
+   "hash": "60bd507b2a4b705fd569491a435f82f2f7afa6181c820f6012f679093c12083e",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2569,19 +2567,25 @@
       "facts": [
        "MORI.code"
       ],
-      "text": "Which public code repository does the team use for Mori Finance?"
+      "text": "Which public code repositories does the team maintain for MORI, given none was found?"
+     },
+     {
+      "facts": [
+       "MORI.team"
+      ],
+      "text": "Can the team explain the Blockworks filing status for the issuer?"
      },
      {
       "facts": [
        "MORI.proposals"
       ],
-      "text": "Can the team explain why no proposal of this DAO was launched for trading?"
+      "text": "What governance proposals, if any, are planned for the DAO after launch?"
      },
      {
       "facts": [
        "MORI.team_page"
       ],
-      "text": "Who besides Pavan Katepalli is part of the Mori Finance team?"
+      "text": "Who are the team members beyond Pavan Katepalli named on the company page?"
      }
     ],
     "report": [
@@ -2589,19 +2593,19 @@
       "facts": [
        "MORI.raise"
       ],
-      "text": "Mori Finance (MORI) raised $250,000.00 on the MetaDAO launchpad (curated track), with investors committing $7,700,010.17 and the raise completing on 2026-11-13."
+      "text": "Mori Finance (MORI) raised $250,000.00 on the MetaDAO launchpad (curated track) and investors committed $7,700,010.17, with the raise completing on 2026-11-13."
      },
      {
       "facts": [
        "MORI.treasury"
       ],
-      "text": "The DAO treasury held $160,000.00 USDC."
+      "text": "The DAO treasury held $120,000.00 USDC."
      },
      {
       "facts": [
        "MORI.team_budget"
       ],
-      "text": "The team drew $40,000.00 through its spending limit, which is 50.0% of the $80,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $80,000.00 through its spending limit, which is 100.0% of the $80,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -2624,11 +2628,6 @@
      "part": "report[4]",
      "reason": "contains a URL or domain",
      "text": "The team's own company page on metadao.fi, read on 12 December 2026, names Pavan Katepalli as Founder, and no Blockworks filing by the issuer was found."
-    },
-    {
-     "part": "questions[3]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Can the team explain the company-reported $1.7M options volume in October 2026?"
     }
    ],
    "usage": {
@@ -2639,15 +2638,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2705,
-    "output_tokens": 582,
+    "input_tokens": 2680,
+    "output_tokens": 579,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-13T20:17:50+00:00"
+   "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": {
    "batch_id": "msgbatch_01U8NVz8SUWH2ToF4ZVgAVd6",

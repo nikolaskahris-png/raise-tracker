@@ -1,0 +1,18 @@
+{
+ "batch_id": "msgbatch_01PrshyDMM7UXzx6EP5Hg89d",
+ "collected_utc": "2026-12-15T09:19:16+00:00",
+ "created_utc": "2026-12-15T09:16:14+00:00",
+ "hashes": {
+  "c_4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta": "979e38f1cb50de55f212b61db169a6e97b068fa26dbde6463f15a944ba0e1e41",
+  "c_LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": "3026a150bf0289ae6d704f1c65d9564ac197b7f97a03567617124d25820ccee1",
+  "c_MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta": "60bd507b2a4b705fd569491a435f82f2f7afa6181c820f6012f679093c12083e"
+ },
+ "kind": "ai-summaries",
+ "status": "collected",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 8026,
+  "output_tokens": 1902
+ }
+}
