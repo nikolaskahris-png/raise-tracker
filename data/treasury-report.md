@@ -1,14 +1,14 @@
-# Treasury report — 2026-12-15T17:04:06.068Z
+# Treasury report — 2026-12-16T01:27:52.910Z
 
-Read raises.json sha256: 1d7d42bf73d849f1d87828545a636eec4eaaa6f37646983142cd442684d4a526, from the scan at slot 481877583
+Read raises.json sha256: 1361e0ef61fea7dc7fbe3f68d7122646ba7808211faa340966a0b07346b75668, from the scan at slot 482016608
 
-Treasuries: 33 of 35. RPC calls: 6639.
+Treasuries: 33 of 35. RPC calls: 6854.
 Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 191 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 9514162
+- team_budget: 9519162
 - market_approved (linked proposal Passed): 12282168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -62,13 +62,13 @@ Futarchy proposals indexed: 191 (decode errors: 0)
 - FINAL: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - MORI: drew 80000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - DFD: drew 1333 over 1 period(s) of 1333/month at launch (allowed 1333); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
-- GARDEN: drew 0 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 0
+- GARDEN: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 
 ## Unclassified outflows
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 362
+- squads:SpendingLimitUse: 363
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
