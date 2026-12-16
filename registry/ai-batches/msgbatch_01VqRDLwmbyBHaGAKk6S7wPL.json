@@ -1,0 +1,16 @@
+{
+ "batch_id": "msgbatch_01VqRDLwmbyBHaGAKk6S7wPL",
+ "collected_utc": "2026-12-16T16:22:52+00:00",
+ "created_utc": "2026-12-16T16:18:20+00:00",
+ "hashes": {
+  "c_P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": "e3efa4547baa74fe0f2f608e55def87bafe749cf3fe3a0252753bc74e377038d"
+ },
+ "kind": "ai-summaries",
+ "status": "collected",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 3653,
+  "output_tokens": 733
+ }
+}

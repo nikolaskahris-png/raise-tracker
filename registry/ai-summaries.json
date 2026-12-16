@@ -2663,26 +2663,25 @@
    "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": {
-   "batch_id": "msgbatch_01CxaNt5ypurq9yH9aCQmC9s",
+   "batch_id": "msgbatch_01VqRDLwmbyBHaGAKk6S7wPL",
    "error": null,
-   "hash": "3b383e8fd887413fa2dbd186d705379b847587b1431bfd7bacedb264bbfa1984",
+   "hash": "e3efa4547baa74fe0f2f608e55def87bafe749cf3fe3a0252753bc74e377038d",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "P2P.team_budget",
+       "P2P.market_approved",
        "P2P-1.done"
       ],
-      "text": "What spending did the team make from the $1,575,000.00 drawn, beyond the USDC paid out by proposal P2P-1?"
+      "text": "Which treasury movements, beyond P2P-1, make up the $500,000.00 USDC paid out by proposals that passed a market vote?"
      },
      {
       "facts": [
-       "P2P.proposals",
-       "P2P-1.done"
+       "P2P.releases"
       ],
-      "text": "Can the team explain what the 1 proposal launched for trading, P2P-1, was used for?"
+      "text": "What was the 16 GitHub releases published since the raise tied to?"
      }
     ],
     "report": [
@@ -2690,14 +2689,19 @@
       "facts": [
        "P2P.raise"
       ],
-      "text": "P2P Protocol (P2P) raised $6,000,000.00 on the MetaDAO launchpad (curated track) after investors committed $7,155,515.00, and the raise completed on 2026-04-01."
+      "text": "P2P Protocol (P2P) raised $6,000,000.00 on the MetaDAO launchpad (curated track) on 2026-04-01, with investors committing $7,155,515.00."
      },
      {
       "facts": [
-       "P2P.treasury",
+       "P2P.treasury"
+      ],
+      "text": "The DAO treasury held $2,809,947.89 USDC."
+     },
+     {
+      "facts": [
        "P2P.team_budget"
       ],
-      "text": "The DAO treasury held $2,809,947.89 USDC, and the team drew $1,575,000.00 through its spending limit, which is 100.0% of the $1,575,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $1,575,000.00 through its spending limit, which is 100.0% of the $1,575,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -2708,35 +2712,29 @@
      {
       "facts": [
        "P2P.code",
-       "P2P.releases"
-      ],
-      "text": "The public GitHub code (p2pdotme) shows 728 commits in the last 6 months read, with the last commit on 2026-12-15, and 16 GitHub releases published since the raise."
-     },
-     {
-      "facts": [
        "P2P.proposals",
        "P2P-1.done"
       ],
-      "text": "1 proposal was launched for trading and it Passed: P2P-1 transfers 500,000.00 USDC, and the linked treasury movement has the same amount and the same recipient."
+      "text": "The public GitHub code (p2pdotme) shows 730 commits in the last 6 months read, with the last commit on 2026-12-16, and 1 proposal was launched for trading and passed; P2P-1 transferred 500,000.00 USDC and was paid as asked."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[3]",
+     "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names Sheldon, Bytes, Gitchad and Donkey, while the metadao.fi company page read on 12 December 2026 also names Notyourattorney and ThatWeb3lawyer."
-    },
-    {
-     "part": "questions[0]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Which metrics from the company page, such as the $4M monthly volume in February 2026, has the team verified independently?"
+     "text": "The team's Blockworks filing names Sheldon, Bytes, Gitchad and Donkey, while the team's metadao.fi page, read on 12 December 2026, also names Notyourattorney and ThatWeb3lawyer."
     },
     {
      "part": "questions[1]",
      "reason": "contains a URL or domain",
-     "text": "Who are the team members listed on the metadao.fi page that do not appear in the Blockworks filing?"
+     "text": "Can the team explain the figures on its metadao.fi page, such as the $578K annual revenue run rate, with supporting records?"
+    },
+    {
+     "part": "questions[2]",
+     "reason": "contains a URL or domain",
+     "text": "Who are the team members named on the metadao.fi page who are not named in the Blockworks filing?"
     }
    ],
    "usage": {
@@ -2748,14 +2746,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3653,
-    "output_tokens": 822,
+    "output_tokens": 733,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T01:29:58+00:00"
+   "written_utc": "2026-12-16T16:22:52+00:00"
   },
   "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
