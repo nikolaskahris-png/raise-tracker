@@ -2375,36 +2375,37 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01CxaNt5ypurq9yH9aCQmC9s",
+   "batch_id": "msgbatch_0163aCqnPSgXYey7Fb4eqXsN",
    "error": null,
-   "hash": "eb32eb6cc0856a4cfaf5c87bbbb065d3abccd89102e789278297c57b5971106b",
+   "hash": "c37fd5d9f8015a80dcc0d2524ec64a5338fd6a2fb8642d6870a9e915783e479f",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "LASO-1.done"
+       "LASO.limit_now"
       ],
-      "text": "What was the proposal LASO-1 set out to do, given that its instructions contain no transfer?"
+      "text": "Which proposal set the spending limit to $68,333.00 per month, and what did it change?"
      },
      {
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "How did the team use the $354,999.00 it drew through its spending limit?"
+      "text": "What were the 118.3% team drawings of $354,999.00 spent on?"
      },
      {
       "facts": [
-       "LASO.limit_now"
+       "LASO-1.done"
       ],
-      "text": "Can the team explain what changed the spending limit to $68,333.00 per month from the $50,000.00 set at launch?"
+      "text": "Can the team explain why LASO-1 has no transfer in its instructions?"
      },
      {
       "facts": [
-       "LASO.releases"
+       "LASO.releases",
+       "LASO.code"
       ],
-      "text": "When will the team publish a GitHub release, given that none has been published since the raise?"
+      "text": "When will the next GitHub release be published by the LasoFinance repositories?"
      }
     ],
     "report": [
@@ -2412,13 +2413,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with the raise completed on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, completing on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $584,828.22 USDC."
+      "text": "The DAO treasury held $585,545.89 USDC."
      },
      {
       "facts": [
@@ -2428,7 +2429,8 @@
      },
      {
       "facts": [
-       "LASO.limit_now"
+       "LASO.limit_now",
+       "LASO.proposals"
       ],
       "text": "The spending limit now allows $68,333.00 per month, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
      },
@@ -2437,7 +2439,7 @@
        "LASO.code",
        "LASO.releases"
       ],
-      "text": "Public code on GitHub (LasoFinance) showed 361 commits in the last 6 months, with the last commit on 2026-12-15, and 0 GitHub releases were published since the raise."
+      "text": "Public GitHub code under LasoFinance shows 361 commits in the last 6 months, with the last commit on 2026-12-15, and 0 GitHub releases published since the raise."
      }
     ]
    },
@@ -2446,12 +2448,12 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi names no people."
     },
     {
-     "part": "questions[0]",
+     "part": "questions[3]",
      "reason": "contains a URL or domain",
-     "text": "Which people are named on the team's company page on metadao.fi, given that it names no people?"
+     "text": "Who are the team members behind the company page on metadao.fi, which names no people?"
     }
    ],
    "usage": {
@@ -2463,14 +2465,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 706,
+    "output_tokens": 683,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T01:29:58+00:00"
+   "written_utc": "2026-12-16T08:33:16+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_01CxaNt5ypurq9yH9aCQmC9s",
