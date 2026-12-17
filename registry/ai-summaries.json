@@ -2860,30 +2860,36 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
-   "batch_id": "msgbatch_01MJ3yQ9QJKfwZaq8s5DDBUz",
+   "batch_id": "msgbatch_01Mo1K9LDHeNDYs7mwomR4XB",
    "error": null,
-   "hash": "557e67ec5bd2062e54659684e9d0ba3c1d786763ac3c0d1e481af390e605d990",
+   "hash": "839ae4a3e2a568e071ee7fc04df5de376b344f55307871472d175de7eb0fa3f8",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "UMBRA-4.done"
+       "UMBRA-5.done"
       ],
-      "text": "What is the reason the chain does not link the admin-key movement of UMBRA-4 to its proposal?"
+      "text": "What does the team say about the 1,568,349.29 USDC in UMBRA-5, which failed and has no linked treasury movement?"
      },
      {
       "facts": [
-       "UMBRA.code"
+       "UMBRA-9.done"
       ],
-      "text": "What work is planned for the umbra-defi repository after its last commit on 2026-11-20?"
+      "text": "Who received the 300,000.00 USDC that the chain links to program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz under UMBRA-9?"
      },
      {
       "facts": [
        "UMBRA-10.done"
       ],
-      "text": "Can the team explain what the UMBRA-10 damm-v2 instruction does?"
+      "text": "Which instruction of damm-v2 does UMBRA-10 contain, and can the team explain what it does?"
+     },
+     {
+      "facts": [
+       "UMBRA-13.done"
+      ],
+      "text": "When will UMBRA-13, which is pending, be decided?"
      }
     ],
     "report": [
@@ -2895,32 +2901,31 @@
      },
      {
       "facts": [
-       "UMBRA.treasury"
+       "UMBRA.treasury",
+       "UMBRA.team_budget"
       ],
-      "text": "The DAO treasury held $789,408.41 USDC."
+      "text": "The DAO treasury held $789,408.41 USDC, and the team drew $1,363,531.00 through its spending limit, which is 266.6% of the $511,365.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
-       "UMBRA.team_budget"
+       "UMBRA.limit_now"
       ],
-      "text": "The team drew $1,363,531.00 through its spending limit, which is 266.6% of the $511,365.00 the launch budget allowed for the months started so far."
+      "text": "The spending limit now allows $150,000.00 per month, and the limit was last set on 27 October 2026 by a proposal that passed a market vote."
+     },
+     {
+      "facts": [
+       "UMBRA.proposals",
+       "UMBRA.admin_after_vote",
+       "UMBRA-4.done"
+      ],
+      "text": "Of 10 proposals launched for trading, 8 passed, 1 failed and 1 is pending; the chain does not link the $250,000.00 USDC moved by an admin key after a vote to a proposal."
      },
      {
       "facts": [
        "UMBRA.code",
        "UMBRA.releases"
       ],
-      "text": "The GitHub repository umbra-defi shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases since the raise."
-     },
-     {
-      "facts": [
-       "UMBRA.proposals",
-       "UMBRA-1.done",
-       "UMBRA-2.done",
-       "UMBRA-7.done",
-       "UMBRA-4.done"
-      ],
-      "text": "Of 9 proposals launched for trading, 8 Passed and 1 Failed; UMBRA-1, UMBRA-2 and UMBRA-7 were paid as asked, while the chain does not link the UMBRA-4 admin-key movement to its proposal."
+      "text": "The public GitHub code (umbra-defi) shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases since the raise."
      }
     ]
    },
@@ -2929,17 +2934,12 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The Blockworks filing names ten people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's metadao.fi company page names no people."
+     "text": "The team's Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's metadao.fi company page, read on 12 December 2026, names no people."
     },
     {
      "part": "questions[0]",
      "reason": "contains a URL or domain",
-     "text": "Who is the team member named in the Blockworks filing as the CTO, and is that person listed on the metadao.fi company page?"
-    },
-    {
-     "part": "questions[2]",
-     "reason": "not in the cited facts: $300,000.00",
-     "text": "Which program is the chain's $300,000.00 USDC movement linked to for UMBRA-9, and can the team explain what that program is?"
+     "text": "Which people hold the roles listed in the Blockworks filing, and can the team explain why its metadao.fi company page names no people?"
     }
    ],
    "usage": {
@@ -2950,15 +2950,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 5018,
-    "output_tokens": 837,
+    "input_tokens": 5121,
+    "output_tokens": 913,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-13T20:17:50+00:00"
+   "written_utc": "2026-12-17T17:47:41+00:00"
   },
   "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -7351,6 +7351,42 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-12T12:41:09+00:00"
+  },
+  "UMBRA-13": {
+   "batch_id": "msgbatch_01Mo1K9LDHeNDYs7mwomR4XB",
+   "error": null,
+   "hash": "f2dbed1d6c2c5cdddb1959694452ce4e1ad990f6e2d0a7fb36fb06b7064cce8c",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "line": {
+     "facts": [
+      "UMBRA-13.state",
+      "UMBRA-13.programs"
+     ],
+     "text": "UMBRA-13 is a futarchy proposal of UMBRA whose instructions call futarchy:update_dao."
+    },
+    "memo_quote": null
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1103,
+    "output_tokens": 90,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-17T17:47:41+00:00"
   },
   "UMBRA-2": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
