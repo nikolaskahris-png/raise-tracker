@@ -95,24 +95,24 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01LjGGTQM39GpiNgcopTY3p6",
    "error": null,
-   "hash": "c54c6509e4bd6e6daa8cb8f6f72f922711902e8425cbe992497824dd6628a425",
+   "hash": "106ead71522aa618bfec324f35382d54d97dab205ea11c142061f015cea65494",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "BASKET.team_page"
+       "BASKET.code"
       ],
-      "text": "Which people make up the Basket team, given that the company page names no people?"
+      "text": "Where can the public code for Basket be found, since no public GitHub repository was found for this project?"
      },
      {
       "facts": [
        "BASKET-1.done"
       ],
-      "text": "Can the team explain where the 479,000.00 BASKET and 382.00 USDC from BASKET-1 went after it passed?"
+      "text": "Can the team explain where the 479,000.00 BASKET and 382.00 USDC from BASKET-1 went, given that no linked outflow was found?"
      }
     ],
     "report": [
@@ -126,7 +126,7 @@
       "facts": [
        "BASKET.treasury"
       ],
-      "text": "The DAO treasury held $3,078.35 USDC."
+      "text": "The DAO treasury held $3,078.40 USDC."
      },
      {
       "facts": [
@@ -138,7 +138,7 @@
       "facts": [
        "BASKET.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set, $1,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set: $1,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -146,7 +146,7 @@
        "BASKET-1.done",
        "BASKET-2.done"
       ],
-      "text": "2 proposals were launched for trading and both passed; BASKET-1 transfers 479,000.00 BASKET and 382.00 USDC, with no linked outflow found, while BASKET-2 has no transfer in its instructions."
+      "text": "2 proposals were launched for trading and both passed; BASKET-1 has instructions transferring 479,000.00 BASKET and 382.00 USDC, and no linked outflow was found for it, while BASKET-2 has no transfer in its instructions."
      }
     ]
    },
@@ -155,17 +155,17 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi, read on 2026-12-12, names no people, and no public GitHub repository was found for this project."
+     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people, and no public GitHub repository was found for this project."
     },
     {
-     "part": "questions[2]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "What is the public source for the JustSparkIdeas hackathon win and the $3,000 investment the team describes?"
+     "part": "questions[0]",
+     "reason": "contains a URL or domain",
+     "text": "Which people are behind Basket, given that the team's metadao.fi company page names no people?"
     },
     {
      "part": "questions[3]",
      "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Where can the fixed-weight and dynamic-weight curation models be found in public code?"
+     "text": "Which hackathon and decision market investment does the team's company page list, and can the team provide proof for them?"
     }
    ],
    "usage": {
@@ -177,14 +177,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2905,
-    "output_tokens": 682,
+    "output_tokens": 722,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-17T12:02:18+00:00"
   },
   "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -1621,31 +1621,32 @@
    "written_utc": "2026-12-16T23:55:15+00:00"
   },
   "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta": {
-   "batch_id": "msgbatch_01U8NVz8SUWH2ToF4ZVgAVd6",
+   "batch_id": "msgbatch_01LjGGTQM39GpiNgcopTY3p6",
    "error": null,
-   "hash": "24407aa3657a865f14502ebaecb18e4d8a581745d9b85eb0953f6caf64481a45",
+   "hash": "d0288f88dcf6a98004b8da9de714aed706d8a5d4ab9c48157a3d9faef7bae33a",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "CRED-1.done"
+       "CRED.proposals",
+       "CRED-1.done",
+       "CRED-3.done"
       ],
-      "text": "Which program is ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz, and what did CRED-1 do?"
+      "text": "Which proposals were launched for trading, and what is the outcome of CRED-1 and CRED-3 beyond the Passed result?"
      },
      {
       "facts": [
-       "CRED.team",
-       "CRED.team_page"
+       "CRED-1.done"
       ],
-      "text": "Who are the Shrikant Bhalerao (Contributor) named in the Blockworks filing, and is that person the same as the CEO on the company page?"
+      "text": "Who is the program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz, which received the 250,000.00 USDC movement linked to CRED-1?"
      },
      {
       "facts": [
        "CRED.code"
       ],
-      "text": "Can the team explain the 0 commits in the last 6 months on the crediblefinance GitHub account?"
+      "text": "Can the team explain why there have been 0 commits in the last 6 months on its public GitHub code?"
      }
     ],
     "report": [
@@ -1653,32 +1654,33 @@
       "facts": [
        "CRED.raise"
       ],
-      "text": "Credible Finance (CRED) raised $4,000,000.00 on the MetaDAO launchpad (curated track), with investors committing $32,775,016.00 against a $2,000,000.00 minimum, completed on 2026-07-17."
+      "text": "Credible Finance (CRED) raised $4,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $32,775,016.00, and the raise completed on 2026-07-17."
      },
      {
       "facts": [
        "CRED.treasury"
       ],
-      "text": "The DAO treasury held $1,450,000.02 USDC."
+      "text": "The DAO treasury held $1,200,000.02 USDC."
      },
      {
       "facts": [
        "CRED.team_budget"
       ],
-      "text": "The team drew $1,000,000.00 through its spending limit, which is 66.7% of the $1,500,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $1,250,000.00 through its spending limit, which is 83.3% of the $1,500,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
-       "CRED.limit_same"
+       "CRED.limit_same",
+       "CRED.team_budget"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $250,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows $250,000.00 per month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
        "CRED.code",
        "CRED.releases"
       ],
-      "text": "The GitHub account crediblefinance shows 0 commits in the last 6 months, and 0 GitHub releases were published since the raise."
+      "text": "The public GitHub code (crediblefinance) shows 0 commits in the last 6 months, and 0 GitHub releases have been published since the raise."
      }
     ]
    },
@@ -1690,14 +1692,9 @@
      "text": "The team's Blockworks filing names Shrikant Bhalereao (Founder and CEO), Akshay Soam (Founder and CTO) and Shrikant Bhalerao (Contributor), while its metadao.fi page names Shrikant (Shri) Bhalerao (CEO) and Akshay Soam (CTO)."
     },
     {
-     "part": "report[6]",
-     "reason": "more than 6 sentences",
-     "text": "Of the 2 proposals launched for trading, both Passed: CRED-1 has a movement of 250,000.00 USDC that is not decoded, while CRED-3 transferred 500,000.00 USDC and was paid as asked."
-    },
-    {
      "part": "questions[3]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Which backers named on the company page are confirmed, and has any been checked?"
+     "reason": "not in the cited facts: 1,250,000.00",
+     "text": "How is the team's 1,250,000.00 drawn from its spending limit being used, given the limit allows $250,000.00 per month?"
     }
    ],
    "usage": {
@@ -1708,15 +1705,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3707,
-    "output_tokens": 854,
+    "input_tokens": 3709,
+    "output_tokens": 794,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-14T22:51:23+00:00"
+   "written_utc": "2026-12-17T12:02:18+00:00"
   },
   "Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -2382,37 +2379,37 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_0163aCqnPSgXYey7Fb4eqXsN",
+   "batch_id": "msgbatch_01LjGGTQM39GpiNgcopTY3p6",
    "error": null,
-   "hash": "c37fd5d9f8015a80dcc0d2524ec64a5338fd6a2fb8642d6870a9e915783e479f",
+   "hash": "4a39d50bbf483b3ea86e1697aa3288da441753fedc8e94f72e5ff78bd54f56a0",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "LASO.limit_now"
+       "LASO.raise",
+       "LASO.team_page"
       ],
-      "text": "Which proposal set the spending limit to $68,333.00 per month, and what did it change?"
+      "text": "Who are the team members behind the $1,000,000.00 raise, given the company page names no people?"
      },
      {
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "What were the 118.3% team drawings of $354,999.00 spent on?"
+      "text": "Can the team explain the 118.3% figure in its drawn spending against the launch budget?"
      },
      {
       "facts": [
-       "LASO-1.done"
+       "LASO.releases"
       ],
-      "text": "Can the team explain why LASO-1 has no transfer in its instructions?"
+      "text": "What does the team plan to release, since no GitHub releases were published since the raise?"
      },
      {
       "facts": [
-       "LASO.releases",
-       "LASO.code"
+       "LASO.treasury"
       ],
-      "text": "When will the next GitHub release be published by the LasoFinance repositories?"
+      "text": "Which future uses are planned for the DAO treasury balance of $586,336.55 USDC?"
      }
     ],
     "report": [
@@ -2420,13 +2417,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, completing on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, and the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $585,545.89 USDC."
+      "text": "The DAO treasury held $586,336.55 USDC."
      },
      {
       "facts": [
@@ -2444,9 +2441,10 @@
      {
       "facts": [
        "LASO.code",
-       "LASO.releases"
+       "LASO.releases",
+       "LASO-1.done"
       ],
-      "text": "Public GitHub code under LasoFinance shows 361 commits in the last 6 months, with the last commit on 2026-12-15, and 0 GitHub releases published since the raise."
+      "text": "Public code on GitHub (LasoFinance) shows 364 commits in the last 6 months read, with the last commit on 2026-12-17, and 0 GitHub releases published since the raise; the one proposal launched, LASO-1, passed and its instructions contain no transfer."
      }
     ]
    },
@@ -2455,12 +2453,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi names no people."
-    },
-    {
-     "part": "questions[3]",
-     "reason": "contains a URL or domain",
-     "text": "Who are the team members behind the company page on metadao.fi, which names no people?"
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
     }
    ],
    "usage": {
@@ -2472,14 +2465,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 683,
+    "output_tokens": 706,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T08:33:16+00:00"
+   "written_utc": "2026-12-17T12:02:18+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_017AfqErWRG9aoSPMHcPNfKq",
@@ -2670,25 +2663,31 @@
    "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": {
-   "batch_id": "msgbatch_01VqRDLwmbyBHaGAKk6S7wPL",
+   "batch_id": "msgbatch_01LjGGTQM39GpiNgcopTY3p6",
    "error": null,
-   "hash": "e3efa4547baa74fe0f2f608e55def87bafe749cf3fe3a0252753bc74e377038d",
+   "hash": "62a26aee008b6e74559b8cdee5fd8d5836653a49c88aedc69215261da1156418",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "P2P.market_approved",
+       "P2P.proposals",
        "P2P-1.done"
       ],
-      "text": "Which treasury movements, beyond P2P-1, make up the $500,000.00 USDC paid out by proposals that passed a market vote?"
+      "text": "Can the team explain how the 1 proposal that Passed, P2P-1, was chosen to pay 500,000.00 USDC?"
+     },
+     {
+      "facts": [
+       "P2P.treasury"
+      ],
+      "text": "What is the team's current use of the USDC in the DAO treasury of $2,809,947.89?"
      },
      {
       "facts": [
        "P2P.releases"
       ],
-      "text": "What was the 16 GitHub releases published since the raise tied to?"
+      "text": "When will the team publish its next GitHub release after the 16 releases published since the raise?"
      }
     ],
     "report": [
@@ -2696,7 +2695,7 @@
       "facts": [
        "P2P.raise"
       ],
-      "text": "P2P Protocol (P2P) raised $6,000,000.00 on the MetaDAO launchpad (curated track) on 2026-04-01, with investors committing $7,155,515.00."
+      "text": "P2P Protocol (P2P) raised $6,000,000.00 on the MetaDAO launchpad (curated track), with investors committing $7,155,515.00, and the raise completed on 2026-04-01."
      },
      {
       "facts": [
@@ -2714,7 +2713,7 @@
       "facts": [
        "P2P.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $175,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set, $175,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -2722,7 +2721,7 @@
        "P2P.proposals",
        "P2P-1.done"
       ],
-      "text": "The public GitHub code (p2pdotme) shows 730 commits in the last 6 months read, with the last commit on 2026-12-16, and 1 proposal was launched for trading and passed; P2P-1 transferred 500,000.00 USDC and was paid as asked."
+      "text": "Public code on GitHub (p2pdotme) had 732 commits in the last 6 months read, with the last commit on 2026-12-16; 1 proposal was launched for trading and it Passed, paying 500,000.00 USDC as asked."
      }
     ]
    },
@@ -2731,17 +2730,12 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names Sheldon, Bytes, Gitchad and Donkey, while the team's metadao.fi page, read on 12 December 2026, also names Notyourattorney and ThatWeb3lawyer."
+     "text": "The team's Blockworks filing names Sheldon, Bytes, Gitchad and Donkey, while the team's metadao.fi page read on 12 December 2026 also names Notyourattorney and ThatWeb3lawyer."
     },
     {
      "part": "questions[1]",
      "reason": "contains a URL or domain",
-     "text": "Can the team explain the figures on its metadao.fi page, such as the $578K annual revenue run rate, with supporting records?"
-    },
-    {
-     "part": "questions[2]",
-     "reason": "contains a URL or domain",
-     "text": "Who are the team members named on the metadao.fi page who are not named in the Blockworks filing?"
+     "text": "Which of the team members named on the metadao.fi page holds the CFO role, and what is their background?"
     }
    ],
    "usage": {
@@ -2753,14 +2747,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3653,
-    "output_tokens": 733,
+    "output_tokens": 722,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T16:22:52+00:00"
+   "written_utc": "2026-12-17T12:02:18+00:00"
   },
   "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
