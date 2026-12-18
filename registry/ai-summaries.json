@@ -471,9 +471,9 @@
    "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01GVpq3G5Uvv5j6FuBBk7t1z",
    "error": null,
-   "hash": "5d7354c5e63d975e1d47cd5918a08a0dcfb3c7fb299534ff8b9c80314acee3c4",
+   "hash": "93cc9083c44afffc3585cd3294b8d941415b2aab3d832a265ad211762a92567b",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -482,19 +482,19 @@
       "facts": [
        "PREDICT.team_page"
       ],
-      "text": "Who are the people on the team behind PREDICT, given that the company page names no people?"
+      "text": "Who are the people on the team behind PREDICT, given the company page names no people?"
      },
      {
       "facts": [
        "PREDICT-3.done"
       ],
-      "text": "What is the token asked for in PREDICT-3, given that its instructions transfer 1.00 and the proposal asks for a token other than USDC?"
+      "text": "What token does PREDICT-3 ask the DAO to transfer, since USDC movements do not show it?"
      },
      {
       "facts": [
-       "PREDICT.treasury"
+       "PREDICT.team_budget"
       ],
-      "text": "How does the team plan to use the $7,100.34 USDC held in the DAO treasury?"
+      "text": "How will the team use the $3.00 launch budget for the months started so far?"
      }
     ],
     "report": [
@@ -509,7 +509,7 @@
        "PREDICT.treasury",
        "PREDICT.team_budget"
       ],
-      "text": "The DAO treasury held $7,100.34 USDC, and the team drew $0.00 through its spending limit, which is 0.0% of the $3.00 the launch budget allowed for the months started so far."
+      "text": "The DAO treasury held $7,850.35 USDC, and the team drew $0.00 through its spending limit, which is 0.0% of the $3.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -520,29 +520,31 @@
      {
       "facts": [
        "PREDICT.proposals",
-       "PREDICT-2.done"
+       "PREDICT-2.done",
+       "PREDICT.market_approved"
       ],
-      "text": "Of 3 proposals launched for trading, 1 Failed and 2 Passed, and PREDICT-2 paid 1,000.00 USDC as asked, matching the linked treasury movement in amount and recipient."
+      "text": "3 proposals were launched for trading: 1 Failed and 2 Passed, with PREDICT-2 paying out $1,000.00 in USDC as asked, and USDC paid out by a passed proposal totalling $1,000.00."
      },
      {
       "facts": [
-       "PREDICT.team_says"
+       "PREDICT-3.done",
+       "PREDICT-1.done"
       ],
-      "text": "The team says on its company page that it is live on mainnet with an open-source Solana implementation of Paradigm's pm-AMM, and this site has not checked that claim."
+      "text": "PREDICT-3 passed but asks for a token other than USDC, and USDC movements do not show it; PREDICT-1 failed and no treasury movement is linked to it."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[4]",
+     "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's metadao.fi company page, read on 12 December 2026, names no people and says \"There is no team yet\", and no public GitHub repository was found for this project."
+     "text": "The team's metadao.fi company page, read on 12 December 2026, names no people and says \"There is no team yet\"; no public GitHub repository was found for this project."
     },
     {
      "part": "questions[1]",
      "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Can the team explain where the public source code for its mainnet Solana implementation is located, since no public GitHub repository was found?"
+     "text": "Can the team explain where the public source code for the Solana implementation can be found?"
     }
    ],
    "usage": {
@@ -554,14 +556,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3538,
-    "output_tokens": 766,
+    "output_tokens": 762,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-18T17:18:19+00:00"
   },
   "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -2866,36 +2868,43 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
-   "batch_id": "msgbatch_01Mo1K9LDHeNDYs7mwomR4XB",
+   "batch_id": "msgbatch_01GVpq3G5Uvv5j6FuBBk7t1z",
    "error": null,
-   "hash": "839ae4a3e2a568e071ee7fc04df5de376b344f55307871472d175de7eb0fa3f8",
+   "hash": "65a7e63b1387dc67c383f20efabc3d506143ec7dc9eef8f2d8f9a35816129067",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "UMBRA-5.done"
-      ],
-      "text": "What does the team say about the 1,568,349.29 USDC in UMBRA-5, which failed and has no linked treasury movement?"
-     },
-     {
-      "facts": [
        "UMBRA-9.done"
       ],
-      "text": "Who received the 300,000.00 USDC that the chain links to program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz under UMBRA-9?"
+      "text": "Which published source identifies the program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz that the chain links to UMBRA-9?"
      },
      {
       "facts": [
        "UMBRA-10.done"
       ],
-      "text": "Which instruction of damm-v2 does UMBRA-10 contain, and can the team explain what it does?"
+      "text": "Can the team explain which instruction of damm-v2 was run under UMBRA-10?"
      },
      {
       "facts": [
-       "UMBRA-13.done"
+       "UMBRA-11.done"
       ],
-      "text": "When will UMBRA-13, which is pending, be decided?"
+      "text": "How does the team plan to handle the 546,890.00 UMBRA requested under UMBRA-11, given that USDC movements do not show it?"
+     },
+     {
+      "facts": [
+       "UMBRA.admin_after_vote",
+       "UMBRA-4.done"
+      ],
+      "text": "Who approved the admin-key movements of USDC made after a vote passed, which the chain does not link to a proposal?"
+     },
+     {
+      "facts": [
+       "UMBRA.releases"
+      ],
+      "text": "When will the team publish a GitHub release, given that 0 releases were published since the raise?"
      }
     ],
     "report": [
@@ -2903,7 +2912,7 @@
       "facts": [
        "UMBRA.raise"
       ],
-      "text": "Umbra (UMBRA) raised $3,000,000.00 on the MetaDAO launchpad (curated track) against $154,943,746.00 committed, completing on 2025-10-10."
+      "text": "Umbra (UMBRA) raised $3,000,000.00 on the MetaDAO launchpad (curated track) against $154,943,746.00 committed, with a $750,000.00 minimum, and the raise completed on 2025-10-10."
      },
      {
       "facts": [
@@ -2916,15 +2925,7 @@
       "facts": [
        "UMBRA.limit_now"
       ],
-      "text": "The spending limit now allows $150,000.00 per month, and the limit was last set on 27 October 2026 by a proposal that passed a market vote."
-     },
-     {
-      "facts": [
-       "UMBRA.proposals",
-       "UMBRA.admin_after_vote",
-       "UMBRA-4.done"
-      ],
-      "text": "Of 10 proposals launched for trading, 8 passed, 1 failed and 1 is pending; the chain does not link the $250,000.00 USDC moved by an admin key after a vote to a proposal."
+      "text": "The spending limit now allows $150,000.00 per month, the launch budget was set to $34,091.00, and the limit was last set on 27 October 2026 by a proposal that passed a market vote."
      },
      {
       "facts": [
@@ -2932,6 +2933,17 @@
        "UMBRA.releases"
       ],
       "text": "The public GitHub code (umbra-defi) shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases since the raise."
+     },
+     {
+      "facts": [
+       "UMBRA.proposals",
+       "UMBRA-1.done",
+       "UMBRA-2.done",
+       "UMBRA-7.done",
+       "UMBRA-4.done",
+       "UMBRA-9.done"
+      ],
+      "text": "Of 10 proposals launched for trading, 8 passed and 2 failed; UMBRA-1, UMBRA-2 and UMBRA-7 were paid as asked, UMBRA-4 was an admin-key movement the chain does not link to this proposal, and UMBRA-9 has an undecoded program."
      }
     ]
    },
@@ -2940,12 +2952,7 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's metadao.fi company page, read on 12 December 2026, names no people."
-    },
-    {
-     "part": "questions[0]",
-     "reason": "contains a URL or domain",
-     "text": "Which people hold the roles listed in the Blockworks filing, and can the team explain why its metadao.fi company page names no people?"
+     "text": "The team's own Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's own company page on metadao.fi names no people."
     }
    ],
    "usage": {
@@ -2956,15 +2963,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 5121,
-    "output_tokens": 913,
+    "input_tokens": 5129,
+    "output_tokens": 998,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-17T17:47:41+00:00"
+   "written_utc": "2026-12-18T17:18:19+00:00"
   },
   "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -7355,9 +7362,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "UMBRA-13": {
-   "batch_id": "msgbatch_01Mo1K9LDHeNDYs7mwomR4XB",
+   "batch_id": "msgbatch_01GVpq3G5Uvv5j6FuBBk7t1z",
    "error": null,
-   "hash": "f2dbed1d6c2c5cdddb1959694452ce4e1ad990f6e2d0a7fb36fb06b7064cce8c",
+   "hash": "ff4299483361b14352f16ac3fe517295acc62a8a50296ef6c417a0998c7d9968",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -7380,7 +7387,7 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1103,
+    "input_tokens": 1105,
     "output_tokens": 90,
     "output_tokens_details": {
      "thinking_tokens": 0
@@ -7388,7 +7395,7 @@
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-17T17:47:41+00:00"
+   "written_utc": "2026-12-18T17:18:19+00:00"
   },
   "UMBRA-2": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
