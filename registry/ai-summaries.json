@@ -2,9 +2,9 @@
  "_about": "Text written by Claude Haiku 5.5 from the facts of collector/facts.py and checked by collector/summaries.py. Only the parts that passed every check are under 'output'; the rest is under 'rejected' with the reason. 'hash' = sha256 of the facts, the memo, the prompt version and the model: a new request is made only when it changes. Numbers in Asked -> Done never come from here.",
  "companies": {
   "2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
    "error": null,
-   "hash": "a1d052ac153cfa7b2b5d8f6b6a17bb1bf7f53487b9d6c6a155c8cadec29ecc1b",
+   "hash": "88cd8e249673763a36de6118219749705617e4a7f5c28e7633de703d5df102e6",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -13,19 +13,25 @@
       "facts": [
        "DRAWUP.code"
       ],
-      "text": "What is the public code repository for DRAWUP, and when will it be published?"
+      "text": "Which public code repository does the team use for DRAWUP, and where can it be found?"
      },
      {
       "facts": [
-       "DRAWUP.treasury"
+       "DRAWUP.team_budget"
       ],
-      "text": "Can the team explain how the $12,000.00 USDC treasury is planned to be used?"
+      "text": "Can the team explain the 66.7% of the launch budget drawn so far?"
      },
      {
       "facts": [
        "DRAWUP.team_page"
       ],
-      "text": "Which name is the correct spelling of the founder, since the company page lists Xris in one place and Chris in its Disclosures?"
+      "text": "Who are the members of the team beyond Xris and Spark named on the company page?"
+     },
+     {
+      "facts": [
+       "DRAWUP.team_page"
+      ],
+      "text": "Can the team explain the spelling difference between Xris on its company page and Chris in its Disclosures?"
      }
     ],
     "report": [
@@ -33,7 +39,7 @@
       "facts": [
        "DRAWUP.raise"
       ],
-      "text": "DRAWUP (DRAWUP) raised $20,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $348,005.63 against a minimum of $20,000.00, and the raise completed on 2026-10-20."
+      "text": "DRAWUP (DRAWUP) raised $20,000.00 on the MetaDAO launchpad, with investors committing $348,005.63, and the raise completed on 2026-10-20."
      },
      {
       "facts": [
@@ -45,13 +51,13 @@
       "facts": [
        "DRAWUP.team_budget"
       ],
-      "text": "The team drew $4,000.00 through its spending limit, which is 100.0% of the $4,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $4,000.00 through its spending limit, which is 66.7% of the $6,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "DRAWUP.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $2,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows $2,000.00 a month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -59,7 +65,7 @@
        "DRAWUP.proposals",
        "DRAWUP-1.done"
       ],
-      "text": "No public GitHub repository was found for this project, and 1 proposal was launched for trading, DRAWUP-1, which Failed; no treasury movement is linked to it."
+      "text": "No public GitHub repository was found for this project, and 1 proposal was launched for trading, DRAWUP-1, which Failed with no treasury movement linked to it."
      }
     ]
    },
@@ -68,12 +74,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi, read on 12 December 2026, names Xris (Founder/CEO, Part-time) and Spark (Advisor, Part-time), and the team says Xris is Founding Partner and Chief Wealth Officer at SwissBorg, though this site has not checked it."
-    },
-    {
-     "part": "questions[3]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "What is the roadmap for the product beyond the landing page and waitlist?"
+     "text": "The team's company page on metadao.fi names Xris (Founder/CEO, Part-time) and Spark (Advisor, Part-time), and the team says Spark has 10+ years in crypto; this site has not checked these claims."
     }
    ],
    "usage": {
@@ -84,15 +85,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2989,
-    "output_tokens": 733,
+    "input_tokens": 3014,
+    "output_tokens": 685,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta": {
    "batch_id": "msgbatch_01LjGGTQM39GpiNgcopTY3p6",
@@ -852,9 +853,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta": {
-   "batch_id": "msgbatch_017AfqErWRG9aoSPMHcPNfKq",
+   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
    "error": null,
-   "hash": "5953b32c2df9fa8ee2c04f9a40b6f425b40535907f59eb0906493a57252bbfc7",
+   "hash": "d8667a9ba96bdcad567483c6e47510b452888e606dec15e68f79502475ca79fa",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -867,27 +868,23 @@
      },
      {
       "facts": [
-       "ARL-6.done"
-      ],
-      "text": "What is the planned use of the 14,000.00 USDC in the pending proposal ARL-6?"
-     },
-     {
-      "facts": [
-       "ARL-3.done"
-      ],
-      "text": "Can the team explain what the 10,000,000.00 ARL transfer in failed proposal ARL-3 was meant to fund?"
-     },
-     {
-      "facts": [
-       "ARL.code"
-      ],
-      "text": "What development work is planned after the last GitHub commit on 2026-10-09?"
-     },
-     {
-      "facts": [
        "ARL.team_budget"
       ],
-      "text": "How does the team plan to use the remaining launch budget for the months not yet started?"
+      "text": "Which spending the team plans to make from the remaining funds, and how does it relate to the $8,000.00 drawn?"
+     },
+     {
+      "facts": [
+       "ARL.code",
+       "ARL.releases"
+      ],
+      "text": "Can the team explain the 11 commits on GitHub and why no releases have been published since the raise?"
+     },
+     {
+      "facts": [
+       "ARL-6.done",
+       "ARL.market_approved"
+      ],
+      "text": "How does the team plan to use the USDC paid out by ARL-6 and the $14,000.00 in market-approved proposal payouts?"
      }
     ],
     "report": [
@@ -895,14 +892,19 @@
       "facts": [
        "ARL.raise"
       ],
-      "text": "Areal Finance (ARL) raised $10,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $10,010.00 against a $10,000.00 minimum, completing on 2026-06-24."
+      "text": "Areal Finance (ARL) raised $10,000.00 on the MetaDAO launchpad (permissionless track) on 2026-06-24, with investors committing $10,010.00 against a $10,000.00 minimum."
      },
      {
       "facts": [
-       "ARL.treasury",
+       "ARL.treasury"
+      ],
+      "text": "The DAO treasury held $0.25 USDC."
+     },
+     {
+      "facts": [
        "ARL.team_budget"
       ],
-      "text": "The DAO treasury held $14,000.25 USDC, and the team drew $8,000.00 through its spending limit, which is 80.8% of the $9,900.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $8,000.00 through its spending limit, which is 80.8% of the $9,900.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -912,30 +914,23 @@
      },
      {
       "facts": [
-       "ARL.code",
-       "ARL.releases"
-      ],
-      "text": "Public code on GitHub (ArealFinance) shows 11 commits in the last 6 months, with the last commit on 2026-10-09, and 0 GitHub releases published since the raise."
-     },
-     {
-      "facts": [
        "ARL.proposals",
+       "ARL-6.done",
        "ARL-1.done",
        "ARL-2.done",
        "ARL-3.done",
-       "ARL-4.done",
-       "ARL-6.done"
+       "ARL-4.done"
       ],
-      "text": "5 proposals were launched for trading: 4 Failed and 1 Pending, with ARL-1, ARL-2, ARL-3 and ARL-4 all recorded as Failed and ARL-6 as Pending."
+      "text": "Of 5 proposals launched for trading, 4 Failed and 1 Passed; ARL-6 paid 14,000.00 USDC as asked, while the four failed proposals have no linked treasury movement."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[3]",
+     "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own company page on metadao.fi, read on 12 December 2026, names no people."
+     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people."
     }
    ],
    "usage": {
@@ -946,15 +941,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3212,
-    "output_tokens": 782,
+    "input_tokens": 3337,
+    "output_tokens": 683,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T23:55:15+00:00"
+   "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -1917,24 +1912,31 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta": {
-   "batch_id": "msgbatch_017AfqErWRG9aoSPMHcPNfKq",
+   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
    "error": null,
-   "hash": "0db03cd2e42f66efa609bc82264d541aafa19f894340da4002036157a5d2fcf6",
+   "hash": "1c347ee69f6c7ad3607e252151770fc9a8bd09b1b808d5c0b8e84fbddbf3dd32",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "ORDR-1.done"
+       "ORDR.code"
       ],
-      "text": "What is the planned use of the 45,000.00 USDC that proposal ORDR-1 would transfer?"
+      "text": "Which code repositories does the team plan to make public, given the filing says its code is private?"
      },
      {
       "facts": [
-       "ORDR.code"
+       "ORDR.treasury",
+       "ORDR-1.done"
       ],
-      "text": "Which parts of the code are private, and when will the team publish any code?"
+      "text": "Can the team explain how the $45,000.00 USDC treasury balance is planned to be used after ORDR-1 failed?"
+     },
+     {
+      "facts": [
+       "ORDR.team_budget"
+      ],
+      "text": "What has the team spent the $75,000.00 drawn through its spending limit on?"
      }
     ],
     "report": [
@@ -1942,7 +1944,7 @@
       "facts": [
        "ORDR.raise"
       ],
-      "text": "ORDR (ORDR) raised $150,000.00 on the MetaDAO launchpad, with investors committing $9,286,571.00 against a $150,000.00 minimum, and the raise completed on 2026-07-31."
+      "text": "ORDR (ORDR) raised $150,000.00 on the MetaDAO launchpad (permissionless track) with investors committing $9,286,571.00, and the raise completed on 2026-07-31."
      },
      {
       "facts": [
@@ -1960,35 +1962,30 @@
       "facts": [
        "ORDR.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $15,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set, $15,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
        "ORDR.team",
        "ORDR.code"
       ],
-      "text": "The team's Blockworks filing names Vinaya Prasad R (CEO & Co-Founder), Avhi Mazumder (CTO & Co-Founder), Manoj Dasari (CIO & Co-Founder) and Arjun Cheviri (COO & Co-Founder), and the team's filing says its code is private."
+      "text": "The team's Blockworks filing names Vinaya Prasad R (CEO & Co-Founder), Avhi Mazumder (CTO & Co-Founder), Manoj Dasari (CIO & Co-Founder) and Arjun Cheviri (COO & Co-Founder), and the filing says the code is private."
      },
      {
       "facts": [
        "ORDR.proposals",
        "ORDR-1.done"
       ],
-      "text": "1 proposal was launched for trading, ORDR-1, which is Pending and would transfer 45,000.00 USDC; it is not decided yet."
+      "text": "1 proposal was launched for trading, ORDR-1, which Failed; its instructions transfer 45,000.00 USDC and no treasury movement is linked to it."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "questions[0]",
-     "reason": "contains a URL or domain",
-     "text": "Who are the team members behind ORDR, and why do the Blockworks filing and the metadao.fi company page list different names for the CIO?"
-    },
-    {
      "part": "questions[1]",
      "reason": "contains a URL or domain",
-     "text": "Can the team explain the background claims on its metadao.fi company page, such as the Solana Foundation program and hackathon wins?"
+     "text": "Who are the team members named on the metadao.fi company page, and do they match the Blockworks filing names?"
     }
    ],
    "usage": {
@@ -1999,15 +1996,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3303,
-    "output_tokens": 723,
+    "input_tokens": 3318,
+    "output_tokens": 715,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T23:55:15+00:00"
+   "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "FoLiouEEwAbCRfjTwmVMCYD5Q6cpVHeGfh2gLZXMmeta": {
    "batch_id": "msgbatch_01QU2oD562z63C6SiRHUM6d4",
@@ -3845,9 +3842,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "ARL-6": {
-   "batch_id": "msgbatch_017AfqErWRG9aoSPMHcPNfKq",
+   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
    "error": null,
-   "hash": "894cfe5128c6638cb742ba0b9ba09783b1bf349e125d19f83225f13b1673bf2b",
+   "hash": "0887864e25e2c9954dd557cd6bfa38bd15a5895a3fb4dc8a5f13a2d9858b2444",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -3855,7 +3852,7 @@
      "facts": [
       "ARL-6.ask"
      ],
-     "text": "If ARL-6 passes, its instructions transfer 14,000.00 USDC from the DAO to the owner ApDQBVjwy47EAffSehF8k18orUbJaLSURVEdx95bV8oA."
+     "text": "ARL-6 would transfer 14,000.00 USDC from the DAO to the owner ApDQBVjwy47EAffSehF8k18orUbJaLSURVEdx95bV8oA if it passes."
     },
     "memo_quote": null
    },
@@ -3869,15 +3866,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1370,
-    "output_tokens": 112,
+    "input_tokens": 1371,
+    "output_tokens": 109,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T23:55:15+00:00"
+   "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "AVICI-1": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
@@ -5703,9 +5700,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "ORDR-1": {
-   "batch_id": "msgbatch_017AfqErWRG9aoSPMHcPNfKq",
+   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
    "error": null,
-   "hash": "f811ba394b81ad1861ee1b319f9014bfc395a668baaeb82be30f2aef91568c15",
+   "hash": "d4d48c56def528b2059318a425f2aa9f7690372eac680f6f14741bd02fae038e",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -5713,7 +5710,7 @@
      "facts": [
       "ORDR-1.ask"
      ],
-     "text": "ORDR-1 asks to transfer 45,000.00 USDC from the DAO to the owner 5PSyJ5ucPtYwJjg6TPqJn5p6SJQNCZuVJr5z3EwLy9xq."
+     "text": "ORDR-1 asks that 45,000.00 USDC be transferred from the DAO to the owner 5PSyJ5ucPtYwJjg6TPqJn5p6SJQNCZuVJr5z3EwLy9xq."
     },
     "memo_quote": null
    },
@@ -5727,15 +5724,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1350,
-    "output_tokens": 118,
+    "input_tokens": 1352,
+    "output_tokens": 119,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-16T23:55:15+00:00"
+   "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "ORENDAL-1": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
