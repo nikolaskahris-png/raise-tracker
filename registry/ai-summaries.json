@@ -1147,24 +1147,30 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01QU2oD562z63C6SiRHUM6d4",
    "error": null,
-   "hash": "e7df98b1690695b539ff1303c1093cdd6ffc0cbcf933aef83805625f118e8790",
+   "hash": "41ed6bd1ba41e8809bed5ea38edebf16d981442e84393a517b301ee2f9da48b6",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "AVICI.releases"
+       "AVICI.team_budget"
       ],
-      "text": "Can the team explain why no GitHub releases have been published since the raise?"
+      "text": "Which purpose did the team's $1,400,000.00 drawn through its spending limit cover?"
      },
      {
       "facts": [
-       "AVICI-1.done"
+       "AVICI.code"
       ],
-      "text": "What did AVICI-1 do, given its instructions contain no transfer?"
+      "text": "Can the team explain what work the 3 commits in the last 6 months on Avici-Labs GitHub relate to?"
+     },
+     {
+      "facts": [
+       "AVICI.releases"
+      ],
+      "text": "What releases are planned after the 0 GitHub releases published since the raise?"
      }
     ],
     "report": [
@@ -1172,25 +1178,25 @@
       "facts": [
        "AVICI.raise"
       ],
-      "text": "Avici (AVICI) raised $3,500,000.00 on the MetaDAO launchpad (curated track) from investors who committed $34,230,976.00, with a minimum of $2,000,000.00, and the raise completed on 2025-10-18."
+      "text": "Avici (AVICI) raised $3,500,000.00 on the MetaDAO launchpad (curated track) from investors committing $34,230,976.00, with the raise completing on 2025-10-18."
      },
      {
       "facts": [
        "AVICI.treasury"
       ],
-      "text": "The DAO treasury held $1,500,000.59 USDC."
+      "text": "The DAO treasury held $1,400,000.59 USDC."
      },
      {
       "facts": [
        "AVICI.team_budget"
       ],
-      "text": "The team drew $1,300,000.00 through its spending limit, which is 86.7% of the $1,500,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $1,400,000.00 through its spending limit, which is 93.3% of the $1,500,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "AVICI.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $100,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set, $100,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -1199,7 +1205,7 @@
        "AVICI.proposals",
        "AVICI-1.done"
       ],
-      "text": "The public GitHub code under Avici-Labs shows 3 commits in the last 6 months, the last on 2026-07-08, and 0 GitHub releases since the raise; 1 proposal was launched for trading and it Passed, with no transfer in its instructions."
+      "text": "Public GitHub code under Avici-Labs shows 3 commits in the last 6 months, the last on 2026-07-08, and 0 GitHub releases since the raise; 1 proposal was launched for trading and passed, AVICI-1, with no transfer in its instructions."
      }
     ]
    },
@@ -1211,14 +1217,9 @@
      "text": "The team's own Blockworks filing names Sitaram Kakarlamudi (Co-founder & CEO), Abhishek Tiwari (Co-founder & COO) and Varun Lohade (Co-founder & founding engineer), while the team's company page on metadao.fi, read on 12 December 2026, names no people."
     },
     {
-     "part": "questions[0]",
-     "reason": "asks about \"milestones\", which no fact it cites mentions",
-     "text": "Which milestones is the team working toward with the $1,300,000.00 it has drawn so far?"
-    },
-    {
      "part": "questions[2]",
      "reason": "contains a URL or domain",
-     "text": "Who are the people behind the company that are listed on the team's own metadao.fi page?"
+     "text": "Who on the team is named on the company page on metadao.fi, given that it names no people?"
     }
    ],
    "usage": {
@@ -1230,14 +1231,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2929,
-    "output_tokens": 748,
+    "output_tokens": 782,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-19T02:23:35+00:00"
   },
   "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -2007,6 +2008,100 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-16T23:55:15+00:00"
+  },
+  "FoLiouEEwAbCRfjTwmVMCYD5Q6cpVHeGfh2gLZXMmeta": {
+   "batch_id": "msgbatch_01QU2oD562z63C6SiRHUM6d4",
+   "error": null,
+   "hash": "d7df990fa13d0058d30cf3bcc5c3a5581997216d90cc769ec4ad042c090ce7ff",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "questions": [
+     {
+      "facts": [
+       "FOLIO.team"
+      ],
+      "text": "Can the team explain who the members of the Folio team are?"
+     },
+     {
+      "facts": [
+       "FOLIO.code"
+      ],
+      "text": "Which public code repository does the Folio project use?"
+     },
+     {
+      "facts": [
+       "FOLIO.treasury"
+      ],
+      "text": "How does the team plan to use the $200,000.00 USDC held in the DAO treasury?"
+     },
+     {
+      "facts": [
+       "FOLIO.team_budget",
+       "FOLIO.limit_same"
+      ],
+      "text": "When will the team start drawing from its $25,000.00 spending limit?"
+     }
+    ],
+    "report": [
+     {
+      "facts": [
+       "FOLIO.raise"
+      ],
+      "text": "Folio (FOLIO) raised $250,000.00 on the MetaDAO launchpad (curated track) and investors committed $287,478.44, with the raise completing on 2026-12-18."
+     },
+     {
+      "facts": [
+       "FOLIO.treasury"
+      ],
+      "text": "The DAO treasury held $200,000.00 USDC."
+     },
+     {
+      "facts": [
+       "FOLIO.team_budget"
+      ],
+      "text": "The team drew $0.00 through its spending limit, which is 0.0% of the $25,000.00 the launch budget allowed for the months started so far."
+     },
+     {
+      "facts": [
+       "FOLIO.limit_same"
+      ],
+      "text": "The spending limit allows the same monthly amount the launch budget set: $25,000.00, and no change to the limit has been recorded since launch."
+     },
+     {
+      "facts": [
+       "FOLIO.team"
+      ],
+      "text": "The site has not recorded this project's team yet, and no people are named."
+     },
+     {
+      "facts": [
+       "FOLIO.code",
+       "FOLIO.proposals"
+      ],
+      "text": "No public GitHub repository was found for this project, and no proposal of this DAO was launched for trading."
+     }
+    ]
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 2345,
+    "output_tokens": 556,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-19T02:23:35+00:00"
   },
   "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",

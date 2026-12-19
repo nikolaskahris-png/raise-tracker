@@ -1,14 +1,14 @@
-# Treasury report — 2026-12-18T17:15:44.201Z
+# Treasury report — 2026-12-19T02:21:30.187Z
 
-Read raises.json sha256: 721b15007a83b7e780aa42dedfd45b8c0b209c72c1679f91cf115eff7251feb5, from the scan at slot 483077445
+Read raises.json sha256: b2f9a8ea35ff4f49009b8c779f315c3a58c94f67771f52d64707a635a31148a8, from the scan at slot 483228172
 
-Treasuries: 33 of 35. RPC calls: 7014.
-Reconciled (history sums exactly to today's balance): 33/33
+Treasuries: 34 of 36. RPC calls: 6997.
+Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 194 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 9781162
+- team_budget: 9881162
 - market_approved (linked proposal Passed): 12282168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -31,7 +31,7 @@ Futarchy proposals indexed: 194 (decode errors: 0)
 
 ## Team budget
 - UMBRA: drew 1363531 over 15 period(s) of 34091/month at launch (allowed 511365); limit now 150000.00 Month; changed: yes (by 2026-01-21T01:07:52.000Z|46p752ga7Gu1sdib1jQsAoZ5YGReUo3menhDWxWHvwoUCFagJeSguGbdHVg3ki1KeMZZdKN3vftNZMoSPWKkTjkd|admin|set|100000.000000|Month 2026-10-27T16:48:26.000Z|4CbDxocathyhoRAm1wFiU2TGTH7fRkvDYrHHVUmYnRrcHCVm3Ygp96msaZC7TNitGQTuKVCviqdVzAE3Pxy6mKjB|proposal|set|150000.000000|Month); largest 30-day draw 200000
-- AVICI: drew 1300000 over 15 period(s) of 100000/month at launch (allowed 1500000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
+- AVICI: drew 1400000 over 15 period(s) of 100000/month at launch (allowed 1500000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
 - LOYAL: drew 656035 over 15 period(s) of 60000/month at launch (allowed 900000); limit now 60000.00 Month; changed: no; largest 30-day draw 120000
 - ZKFG: drew 400000 over 15 period(s) of 50000/month at launch (allowed 750000); limit now ? ; changed: unknown (by 2026-02-24T20:00:54.000Z|3fBHz3BFjs1Mp3SKPq846XH4wiFr3SC14K7k8FKn3UK1RnwJyQs6K8vEDhSx7yz7vfU8726ARcVxYJ4qy1jYDJoj|admin|set|50000.000000|Month 2026-06-23T00:46:09.000Z|3f9gjjy5DhRPZvhSd35932BTBeKrqtKgdcBsQyzx9wEH3Q3B1LxCF9EjfwKTSTHHkWUmfpKejo1dkCBaGBcvvh52|admin|removed||); largest 30-day draw 100000
 - PAYS: drew 279500 over 14 period(s) of 33500/month at launch (allowed 469000); limit now ? ; changed: unknown (by 2026-06-21T23:44:42.000Z|wwYEQmcqQWmvCszMZABUDYmHdZULo7g5vJuzAC4o6TYcCCoARMpfwH85Xuh4JKJ77WN3FuNT4nDtkhzWWTcx8FQ|admin|removed|| 2026-07-29T22:23:26.000Z|5zmDF9Yp1UPstbgYk7ZrDqWW2F7kBQ9n6qLz8WC2UjHzphCcLPP9ooc3f4MeovsgE4SwjwVxt28mx5s8Qz4SaamS|admin|set|11500.000000|Month 2026-09-01T22:32:29.000Z|65mghNNUj74uP886PHiazrELTv3pmMLiprBe4X8oCwWFFxQ4236PXHkEHQzjkSbvSjqiUHhhbXEdvBAauGkeT8EM|admin|removed||); largest 30-day draw 67000
@@ -63,12 +63,13 @@ Futarchy proposals indexed: 194 (decode errors: 0)
 - MORI: drew 80000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - DFD: drew 1333 over 1 period(s) of 1333/month at launch (allowed 1333); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
 - GARDEN: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
+- FOLIO: drew 0 over 1 period(s) of 25000/month at launch (allowed 25000); limit now 25000.00 Month; changed: no; largest 30-day draw 0
 
 ## Unclassified outflows
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 367
+- squads:SpendingLimitUse: 369
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
@@ -79,17 +80,17 @@ Futarchy proposals indexed: 194 (decode errors: 0)
 - bskthjNM:CollectLargeBasketIntentFees: 41
 - bskthjNM:FinalizeLargeBasketMintIntent: 39
 - bskthjNM:ExecuteLargeBasketRedeemBatch: 38
-- futarchy:InitializeDao: 33
-- squads:MultisigCreateV2: 33
-- squads:MultisigAddSpendingLimit: 33
-- futarchy:ProvideLiquidity: 33
-- cpamdpZC:InitializePoolWithDynamicConfig: 33
-- TokenzQd:InitializeMintCloseAuthority: 33
-- TokenzQd:InitializeMint2: 33
-- TokenzQd:InitializeAccount3: 32
-- TokenzQd:MintTo: 32
+- futarchy:InitializeDao: 34
+- squads:MultisigCreateV2: 34
+- squads:MultisigAddSpendingLimit: 34
+- futarchy:ProvideLiquidity: 34
+- cpamdpZC:InitializePoolWithDynamicConfig: 34
+- TokenzQd:InitializeMintCloseAuthority: 34
+- TokenzQd:InitializeMint2: 34
+- TokenzQd:InitializeAccount3: 33
+- TokenzQd:MintTo: 33
+- launchpad_v07:CompleteLaunch: 28
 - GV1FMGHR:Swap: 28
-- launchpad_v07:CompleteLaunch: 27
 - SMRTzfY6:LogEvent: 22
 - whirLbMi:Swap: 18
 - LBUZKhRx:Swap: 15
