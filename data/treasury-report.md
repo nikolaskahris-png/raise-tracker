@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-21T02:20:12.268Z
+# Treasury report — 2026-12-21T13:16:55.233Z
 
-Read raises.json sha256: 7cae5571c84154ba2ce4b45ab31d6abc06fb6bd8354351062ee1aa2bac5beefd, from the scan at slot 484026186
+Read raises.json sha256: ca25ff76c06f09652cea08c9a96a860051e20b2cbb1c51952dba471ad4527275, from the scan at slot 484208196
 
-Treasuries: 34 of 36. RPC calls: 6684.
+Treasuries: 34 of 36. RPC calls: 6683.
 Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 195 (decode errors: 0)
