@@ -96,24 +96,36 @@
    "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta": {
-   "batch_id": "msgbatch_01LjGGTQM39GpiNgcopTY3p6",
+   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
    "error": null,
-   "hash": "106ead71522aa618bfec324f35382d54d97dab205ea11c142061f015cea65494",
+   "hash": "5d158457071106cbc4f9366772611e3fae30b8123eeae917c39afd5ae960cd9b",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
+       "BASKET.team_page"
+      ],
+      "text": "Who are the people behind Basket, since the company page names no people?"
+     },
+     {
+      "facts": [
        "BASKET.code"
       ],
-      "text": "Where can the public code for Basket be found, since no public GitHub repository was found for this project?"
+      "text": "Can the team explain where the public code for Basket is kept, since no public GitHub repository was found?"
      },
      {
       "facts": [
        "BASKET-1.done"
       ],
-      "text": "Can the team explain where the 479,000.00 BASKET and 382.00 USDC from BASKET-1 went, given that no linked outflow was found?"
+      "text": "What happened to the 479,000.00 BASKET and 382.00 USDC that BASKET-1 instructions transfer?"
+     },
+     {
+      "facts": [
+       "BASKET-3.done"
+      ],
+      "text": "When will BASKET-3, which is still pending, be decided?"
      }
     ],
     "report": [
@@ -121,7 +133,7 @@
       "facts": [
        "BASKET.raise"
       ],
-      "text": "Basket (BASKET) raised $10,000.00 on the MetaDAO launchpad, with investors committing $17,509.00 against a $10,000.00 minimum, and the raise completed on 2026-08-05."
+      "text": "Basket (BASKET) raised $10,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $17,509.00 against a $10,000.00 minimum, completed on 2026-08-05."
      },
      {
       "facts": [
@@ -144,10 +156,9 @@
      {
       "facts": [
        "BASKET.proposals",
-       "BASKET-1.done",
-       "BASKET-2.done"
+       "BASKET-1.done"
       ],
-      "text": "2 proposals were launched for trading and both passed; BASKET-1 has instructions transferring 479,000.00 BASKET and 382.00 USDC, and no linked outflow was found for it, while BASKET-2 has no transfer in its instructions."
+      "text": "3 proposals were launched for trading: 2 Passed and 1 Pending; BASKET-1 (Passed) has instructions transferring 479,000.00 BASKET and 382.00 USDC, and no linked outflow was found for it."
      }
     ]
    },
@@ -157,16 +168,6 @@
      "part": "report[4]",
      "reason": "contains a URL or domain",
      "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people, and no public GitHub repository was found for this project."
-    },
-    {
-     "part": "questions[0]",
-     "reason": "contains a URL or domain",
-     "text": "Which people are behind Basket, given that the team's metadao.fi company page names no people?"
-    },
-    {
-     "part": "questions[3]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Which hackathon and decision market investment does the team's company page list, and can the team provide proof for them?"
     }
    ],
    "usage": {
@@ -177,15 +178,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2905,
-    "output_tokens": 722,
+    "input_tokens": 3014,
+    "output_tokens": 683,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-17T12:02:18+00:00"
+   "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -472,9 +473,9 @@
    "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta": {
-   "batch_id": "msgbatch_01GVpq3G5Uvv5j6FuBBk7t1z",
+   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
    "error": null,
-   "hash": "93cc9083c44afffc3585cd3294b8d941415b2aab3d832a265ad211762a92567b",
+   "hash": "6269ba6da03b63917eb0a326bea6fb972ae405ac040cb367778de5d548a4f76f",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -483,19 +484,19 @@
       "facts": [
        "PREDICT.team_page"
       ],
-      "text": "Who are the people on the team behind PREDICT, given the company page names no people?"
+      "text": "Who are the people on the team behind PREDICT, since the company page names none?"
      },
      {
       "facts": [
        "PREDICT-3.done"
       ],
-      "text": "What token does PREDICT-3 ask the DAO to transfer, since USDC movements do not show it?"
+      "text": "What token does PREDICT-3 ask the treasury to transfer, given it is not USDC?"
      },
      {
       "facts": [
-       "PREDICT.team_budget"
+       "PREDICT.treasury"
       ],
-      "text": "How will the team use the $3.00 launch budget for the months started so far?"
+      "text": "How does the team plan to use the remaining treasury funds of $7,850.35 USDC?"
      }
     ],
     "report": [
@@ -510,7 +511,7 @@
        "PREDICT.treasury",
        "PREDICT.team_budget"
       ],
-      "text": "The DAO treasury held $7,850.35 USDC, and the team drew $0.00 through its spending limit, which is 0.0% of the $3.00 the launch budget allowed for the months started so far."
+      "text": "The DAO treasury held $7,850.35 USDC, and the team drew $0.00 through its spending limit, which is 0.0% of the $4.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -522,16 +523,16 @@
       "facts": [
        "PREDICT.proposals",
        "PREDICT-2.done",
-       "PREDICT.market_approved"
+       "PREDICT-3.done"
       ],
-      "text": "3 proposals were launched for trading: 1 Failed and 2 Passed, with PREDICT-2 paying out $1,000.00 in USDC as asked, and USDC paid out by a passed proposal totalling $1,000.00."
+      "text": "3 proposals were launched for trading: 1 Failed, and 2 Passed; PREDICT-2 paid 1,000.00 USDC as asked, and PREDICT-3 asks for a token other than USDC, which USDC movements do not show."
      },
      {
       "facts": [
-       "PREDICT-3.done",
+       "PREDICT.market_approved",
        "PREDICT-1.done"
       ],
-      "text": "PREDICT-3 passed but asks for a token other than USDC, and USDC movements do not show it; PREDICT-1 failed and no treasury movement is linked to it."
+      "text": "USDC paid out by a proposal that passed a market vote totals $1,000.00, and PREDICT-1 failed with no treasury movement linked to it."
      }
     ]
    },
@@ -540,12 +541,12 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's metadao.fi company page, read on 12 December 2026, names no people and says \"There is no team yet\"; no public GitHub repository was found for this project."
+     "text": "The team's metadao.fi company page, read on 12 December 2026, names no people and says \"There is no team yet\"; the team says on the same page that it is live on mainnet with an open-source Solana implementation, which this site has not checked, and no public GitHub repository was found."
     },
     {
      "part": "questions[1]",
      "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Can the team explain where the public source code for the Solana implementation can be found?"
+     "text": "Can the team explain where the open-source Solana code it describes is published?"
     }
    ],
    "usage": {
@@ -557,14 +558,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3538,
-    "output_tokens": 762,
+    "output_tokens": 804,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-18T17:18:19+00:00"
+   "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -853,9 +854,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta": {
-   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
+   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
    "error": null,
-   "hash": "d8667a9ba96bdcad567483c6e47510b452888e606dec15e68f79502475ca79fa",
+   "hash": "7b83ae0faf420db01456fc958d581245776f66e4bcef155b658a6e814a577fe7",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -864,27 +865,31 @@
       "facts": [
        "ARL.team_page"
       ],
-      "text": "Who are the people behind Areal Finance, since the team's company page names no people?"
+      "text": "Who are the people on the Areal Finance team, given that the company page names no people?"
      },
      {
       "facts": [
        "ARL.team_budget"
       ],
-      "text": "Which spending the team plans to make from the remaining funds, and how does it relate to the $8,000.00 drawn?"
+      "text": "What did the team spend the $8,000.00 drawn through its spending limit on?"
      },
      {
       "facts": [
-       "ARL.code",
+       "ARL-3.done"
+      ],
+      "text": "Which instructions did ARL-3 contain, and why was a transfer of 10,000,000.00 ARL proposed?"
+     },
+     {
+      "facts": [
        "ARL.releases"
       ],
-      "text": "Can the team explain the 11 commits on GitHub and why no releases have been published since the raise?"
+      "text": "Can the team explain why no GitHub releases have been published since the raise?"
      },
      {
       "facts": [
-       "ARL-6.done",
-       "ARL.market_approved"
+       "ARL.code"
       ],
-      "text": "How does the team plan to use the USDC paid out by ARL-6 and the $14,000.00 in market-approved proposal payouts?"
+      "text": "What is the planned next step for the code after the last commit on 2026-10-09?"
      }
     ],
     "report": [
@@ -892,7 +897,7 @@
       "facts": [
        "ARL.raise"
       ],
-      "text": "Areal Finance (ARL) raised $10,000.00 on the MetaDAO launchpad (permissionless track) on 2026-06-24, with investors committing $10,010.00 against a $10,000.00 minimum."
+      "text": "Areal Finance (ARL) raised $10,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $10,010.00 against a $10,000.00 minimum, completed on 2026-06-24."
      },
      {
       "facts": [
@@ -904,13 +909,13 @@
       "facts": [
        "ARL.team_budget"
       ],
-      "text": "The team drew $8,000.00 through its spending limit, which is 80.8% of the $9,900.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $8,000.00 through its spending limit, which is 69.3% of the $11,550.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "ARL.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $1,650.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows $1,650.00 a month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -921,7 +926,7 @@
        "ARL-3.done",
        "ARL-4.done"
       ],
-      "text": "Of 5 proposals launched for trading, 4 Failed and 1 Passed; ARL-6 paid 14,000.00 USDC as asked, while the four failed proposals have no linked treasury movement."
+      "text": "5 proposals were launched for trading: 4 Failed and 1 Passed; ARL-6 (Passed) paid 14,000.00 USDC as asked to the same recipient, while ARL-1, ARL-2, ARL-3 and ARL-4 failed with no treasury movement linked to them."
      }
     ]
    },
@@ -930,7 +935,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people."
+     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people, and public GitHub code (ArealFinance) shows 11 commits in the last 6 months with the last commit on 2026-10-09, while 0 GitHub releases were published since the raise."
     }
    ],
    "usage": {
@@ -942,14 +947,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3337,
-    "output_tokens": 683,
+    "output_tokens": 795,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-19T20:52:51+00:00"
+   "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -2860,9 +2865,9 @@
    "written_utc": "2026-12-18T11:38:22+00:00"
   },
   "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
    "error": null,
-   "hash": "a19ee67234431e7f172ae935863011585f329ba2a7da4cc090ca98fad0688869",
+   "hash": "f797a8783ec4d3e2dbe2334e70965be9a278063a28f4219bc51c707ce49e39ea",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2871,26 +2876,19 @@
       "facts": [
        "PAYS.team_page"
       ],
-      "text": "Who are the people on the team behind Paystream, given that the company page names none?"
-     },
-     {
-      "facts": [
-       "PAYS.team"
-      ],
-      "text": "What is the team's full name and role for the Blockworks filing, given that no issuer filing was found?"
-     },
-     {
-      "facts": [
-       "PAYS.releases",
-       "PAYS.code"
-      ],
-      "text": "What is the planned release schedule for the PaystreamFinance GitHub code, given that 0 releases were published since the raise?"
+      "text": "Who are the people behind Paystream, given that the company page names no people?"
      },
      {
       "facts": [
        "PAYS-5.done"
       ],
-      "text": "How is PAYS-5 going to be decoded, since its instructions could not be identified from the program source?"
+      "text": "What was the purpose of PAYS-5, and what do its withdraw_liquidity and set_authority instructions do?"
+     },
+     {
+      "facts": [
+       "PAYS.releases"
+      ],
+      "text": "Can the team explain why no GitHub releases were published since the raise?"
      }
     ],
     "report": [
@@ -2898,7 +2896,7 @@
       "facts": [
        "PAYS.raise"
       ],
-      "text": "Paystream (PAYS) raised $750,000.00 on the MetaDAO launchpad (curated track), with investors committing $6,149,247.00 against a minimum of $550,000.00, and the raise completed on 2025-10-27."
+      "text": "Paystream (PAYS) raised $750,000.00 on the MetaDAO launchpad (curated track) from investors who committed $6,149,247.00, against a minimum of $550,000.00, and the raise completed on 2025-10-27."
      },
      {
       "facts": [
@@ -2911,7 +2909,14 @@
       "facts": [
        "PAYS.team_budget"
       ],
-      "text": "The team drew $279,500.00 through its spending limit, which is 59.6% of the $469,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $279,500.00 through its spending limit, which is 55.6% of the $502,500.00 the launch budget allowed for the months started so far."
+     },
+     {
+      "facts": [
+       "PAYS.code",
+       "PAYS.releases"
+      ],
+      "text": "The public GitHub account PaystreamFinance had 4 commits in the last 6 months, the last on 2026-08-14, and 0 GitHub releases were published since the raise."
      },
      {
       "facts": [
@@ -2920,28 +2925,21 @@
        "PAYS.admin_after_vote",
        "PAYS-4.done"
       ],
-      "text": "Three proposals were launched for trading and all 3 passed; PAYS-2 paid 225,000.00 USDC as asked, while a $205,108.76 admin-key USDC movement after a vote is not linked to a proposal by the chain."
-     },
-     {
-      "facts": [
-       "PAYS.code",
-       "PAYS.releases"
-      ],
-      "text": "The public GitHub account PaystreamFinance shows 4 commits in the last 6 months, with the last commit on 2026-08-14, and 0 GitHub releases published since the raise."
+      "text": "3 proposals were launched for trading and all 3 Passed; PAYS-2 paid 225,000.00 USDC as asked, while USDC of $205,108.76 moved by an admin key after a vote passed and the chain does not link these movements to a proposal."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[4]",
+     "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi names no people, and no Blockworks filing by the issuer was found."
+     "text": "No Blockworks filing by the issuer was found, and the team's company page on metadao.fi, read on 12 December 2026, names no people."
     },
     {
-     "part": "questions[2]",
+     "part": "questions[1]",
      "reason": "cites an admin-key movement without \"not linked\" / \"does not link\"",
-     "text": "Can the team explain which proposal, if any, the $205,108.76 admin-key USDC movement after the vote relates to?"
+     "text": "Which proposal or vote, if any, authorised the admin-key movements of $205,108.76 USDC?"
     }
    ],
    "usage": {
@@ -2952,15 +2950,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3438,
-    "output_tokens": 819,
+    "input_tokens": 3440,
+    "output_tokens": 794,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
    "batch_id": "msgbatch_01WNLZ7xCoAFymdZkuftVq1B",
@@ -4024,6 +4022,42 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-12T12:41:09+00:00"
+  },
+  "BASKET-3": {
+   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
+   "error": null,
+   "hash": "08eb3774e0d92b633449ff26ad35f63831b5ba2206129863c015ee28c009ea4b",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "line": {
+     "facts": [
+      "BASKET-3.state",
+      "BASKET-3.programs"
+     ],
+     "text": "BASKET-3 is a futarchy proposal of BASKET whose instructions withdraw liquidity, claim position fees from damm-v2, and set a token authority."
+    },
+    "memo_quote": null
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1166,
+    "output_tokens": 103,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "BMquEDGF-1": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",

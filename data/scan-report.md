@@ -1,9 +1,9 @@
-# Scan report — 2026-12-21T12:55:12.168Z
+# Scan report — 2026-12-21T20:25:07.063Z
 
-Slot at the start of the scan: 484208196
+Slot at the start of the scan: 484332952
 
-raises.json sha256: ca25ff76c06f09652cea08c9a96a860051e20b2cbb1c51952dba471ad4527275
-raises.csv sha256: 26a394f07bdba877bd74cbf13b40503981a5294cb450f111beaa24170594ec73
+raises.json sha256: bd4dc4c5722aa6146f19c255b0df690ad0e60059d15aedac099e0c80b358ccb1
+raises.csv sha256: d7595050c8336377321802a1166bff0fb443d042e69c9c2c04937a04adb45c0c
 
 ## Launch accounts per program
 - v08 (moonDJUoHteKkGATejA5bdJVwJ6V6Dg74gyqyJTx73n): 0
@@ -18,8 +18,8 @@ raises.csv sha256: 26a394f07bdba877bd74cbf13b40503981a5294cb450f111beaa24170594e
 - test: 67 raises, 40 complete, 12 refunding, 15 other, success 76.9% of finished
 
 ## Decoded raises by state
-- Initialized: 12
-- Live: 8
+- Initialized: 11
+- Live: 9
 - Closed: 5
 - Complete: 76
 - Refunding: 125
