@@ -96,9 +96,9 @@
    "written_utc": "2026-12-19T20:52:51+00:00"
   },
   "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta": {
-   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
+   "batch_id": "msgbatch_01EnGtynqbqDFuVPrMrLGSfT",
    "error": null,
-   "hash": "5d158457071106cbc4f9366772611e3fae30b8123eeae917c39afd5ae960cd9b",
+   "hash": "a42ad42d346c26ceca895c3b6da8e7e16f7b676634c3794ac08f37e6de8af462",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -107,25 +107,19 @@
       "facts": [
        "BASKET.team_page"
       ],
-      "text": "Who are the people behind Basket, since the company page names no people?"
-     },
-     {
-      "facts": [
-       "BASKET.code"
-      ],
-      "text": "Can the team explain where the public code for Basket is kept, since no public GitHub repository was found?"
+      "text": "Who are the people behind Basket, since the team's company page names no people?"
      },
      {
       "facts": [
        "BASKET-1.done"
       ],
-      "text": "What happened to the 479,000.00 BASKET and 382.00 USDC that BASKET-1 instructions transfer?"
+      "text": "What does the futarchy:withdraw_liquidity instruction named in BASKET-1 do to the 479,000.00 BASKET it transfers?"
      },
      {
       "facts": [
        "BASKET-3.done"
       ],
-      "text": "When will BASKET-3, which is still pending, be decided?"
+      "text": "Can the team explain which instructions in BASKET-3 are the damm-v2 instruction that was not identified?"
      }
     ],
     "report": [
@@ -133,41 +127,47 @@
       "facts": [
        "BASKET.raise"
       ],
-      "text": "Basket (BASKET) raised $10,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $17,509.00 against a $10,000.00 minimum, completed on 2026-08-05."
+      "text": "Basket (BASKET) raised $10,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $17,509.00 against a $10,000.00 minimum, and the raise completed on 2026-08-05."
      },
      {
       "facts": [
-       "BASKET.treasury"
+       "BASKET.budget_at_launch"
       ],
-      "text": "The DAO treasury held $3,078.40 USDC."
+      "text": "At launch the team's monthly budget was set to $1,000.00."
      },
      {
       "facts": [
-       "BASKET.team_budget"
+       "BASKET.code"
       ],
-      "text": "The team drew $5,000.00 through its spending limit, which is 100.0% of the $5,000.00 the launch budget allowed for the months started so far."
-     },
-     {
-      "facts": [
-       "BASKET.limit_same"
-      ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $1,000.00, and no change to the limit has been recorded since launch."
+      "text": "No public GitHub repository was found for this project."
      },
      {
       "facts": [
        "BASKET.proposals",
-       "BASKET-1.done"
+       "BASKET-1.done",
+       "BASKET-2.done",
+       "BASKET-3.done"
       ],
-      "text": "3 proposals were launched for trading: 2 Passed and 1 Pending; BASKET-1 (Passed) has instructions transferring 479,000.00 BASKET and 382.00 USDC, and no linked outflow was found for it."
+      "text": "3 proposals were launched for trading and all 3 Passed; BASKET-1 transfers 479,000.00 BASKET and 382.00 USDC, BASKET-2 has no transfer in its instructions, and BASKET-3 has instructions that are not fully decoded."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[4]",
+     "part": "report[2]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people, and no public GitHub repository was found for this project."
+     "text": "The team's company page on metadao.fi, read on 2026-12-12, names no people and is written in the first person without a name."
+    },
+    {
+     "part": "report[3]",
+     "reason": "contains a URL or domain",
+     "text": "The team says on its metadao.fi page, which this site has not checked, that Basket won the JustSparkIdeas hackathon and built two curation models for thematic index tokens on Solana."
+    },
+    {
+     "part": "questions[3]",
+     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
+     "text": "Where can the source code for the two curation models be found, since no public GitHub repository was found?"
     }
    ],
    "usage": {
@@ -178,15 +178,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3014,
-    "output_tokens": 683,
+    "input_tokens": 2802,
+    "output_tokens": 689,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-21T20:48:25+00:00"
+   "written_utc": "2026-12-22T18:37:05+00:00"
   },
   "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -1427,42 +1427,37 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01EnGtynqbqDFuVPrMrLGSfT",
    "error": null,
-   "hash": "fc0a84117df05a2394fccd52ccf2502461ba361214af80e2387fcc4418234f19",
+   "hash": "3364aa14b7ed63988573c00d002b4af0c639883984d3b81af2af9f7dee86cd29",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "CARS.team"
+       "CARS.market_approved",
+       "CARS.treasury"
       ],
-      "text": "Which Blockworks filing or legal entity does the team have for Rip Cars, given that no issuer filing was found?"
-     },
-     {
-      "facts": [
-       "CARS.code"
-      ],
-      "text": "What public code repository supports the Rip Cars project, since none was found?"
+      "text": "Which treasury movements, if any, were made outside of the proposals that passed?"
      },
      {
       "facts": [
        "CARS-3.done"
       ],
-      "text": "Can the team explain what the token:mint_to instructions in CARS-3 do to the treasury?"
+      "text": "Can the team explain what the token:mint_to instruction in CARS-3 does to the treasury?"
      },
      {
       "facts": [
        "CARS.team_page"
       ],
-      "text": "What roles do David Khosroshvili and Ioseb Khutsishvili hold at Rip Cars?"
+      "text": "Who are the team members, and what roles does each hold?"
      },
      {
       "facts": [
-       "CARS.team_budget"
+       "CARS.code"
       ],
-      "text": "Can the team explain the scope of the work behind the $180,000.00 drawn through the spending limit?"
+      "text": "Where is the public code for this project?"
      }
     ],
     "report": [
@@ -1482,24 +1477,23 @@
       "facts": [
        "CARS.team_budget"
       ],
-      "text": "The team drew $180,000.00 through its spending limit, which is 90.0% of the $200,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $180,000.00 through its spending limit, which is 75.0% of the $240,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "CARS.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $40,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set, $40,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
-       "CARS.code",
        "CARS.proposals",
        "CARS-1.done",
        "CARS-4.done",
        "CARS-2.done",
        "CARS-3.done"
       ],
-      "text": "No public GitHub repository was found, and 4 proposals were launched for trading, all 4 Passed: CARS-1 and CARS-4 were paid as asked, CARS-2 had no transfer, and CARS-3 was not decoded."
+      "text": "4 proposals were launched for trading and all 4 Passed; CARS-1 and CARS-4 transfer 50,000.00 USDC and 250,000.00 USDC and were paid as asked, while CARS-2 has no transfer and CARS-3 was not decoded."
      }
     ]
    },
@@ -1508,7 +1502,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi, read on 12 December 2026, names David Khosroshvili and Ioseb Khutsishvili, and no roles are given; no Blockworks filing by the issuer was found."
+     "text": "The team's company page on metadao.fi, read on 12 December 2026, names David Khosroshvili and Ioseb Khutsishvili, and gives no roles; no Blockworks filing by the issuer was found and no public GitHub repository was found."
     }
    ],
    "usage": {
@@ -1520,14 +1514,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3495,
-    "output_tokens": 795,
+    "output_tokens": 696,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-22T18:37:05+00:00"
   },
   "CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta": {
    "batch_id": "msgbatch_017AfqErWRG9aoSPMHcPNfKq",
@@ -4056,9 +4050,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "BASKET-3": {
-   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
+   "batch_id": "msgbatch_01EnGtynqbqDFuVPrMrLGSfT",
    "error": null,
-   "hash": "08eb3774e0d92b633449ff26ad35f63831b5ba2206129863c015ee28c009ea4b",
+   "hash": "797a79fd91a69085663c963356732680c1a87edf5d45ef8570ee3dc76457c9b1",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -4067,7 +4061,7 @@
       "BASKET-3.state",
       "BASKET-3.programs"
      ],
-     "text": "BASKET-3 is a futarchy proposal of BASKET whose instructions withdraw liquidity, claim position fees from damm-v2, and set a token authority."
+     "text": "BASKET-3 is a passed and executed futarchy proposal of BASKET that withdraws liquidity, claims position fees from damm-v2, and sets a token authority."
     },
     "memo_quote": null
    },
@@ -4081,15 +4075,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1166,
-    "output_tokens": 103,
+    "input_tokens": 1167,
+    "output_tokens": 105,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-21T20:48:25+00:00"
+   "written_utc": "2026-12-22T18:37:05+00:00"
   },
   "BMquEDGF-1": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
