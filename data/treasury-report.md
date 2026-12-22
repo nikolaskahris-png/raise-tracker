@@ -1,15 +1,15 @@
-# Treasury report — 2026-12-22T04:12:42.277Z
+# Treasury report — 2026-12-22T13:00:15.471Z
 
-Read raises.json sha256: 3949d8a0dc4d451f1a71fff8b204a423efa08058c0a357fa5e0d75586a924507, from the scan at slot 484456508
+Read raises.json sha256: 77a16c61dc6c80491f63f3936a9158ab3f4f3a71ec04ee52d5dabfd7e7c75b04, from the scan at slot 484602723
 
-Treasuries: 34 of 36. RPC calls: 7038.
+Treasuries: 34 of 36. RPC calls: 6938.
 Reconciled (history sums exactly to today's balance): 34/34
 
-Futarchy proposals indexed: 196 (decode errors: 0)
+Futarchy proposals indexed: 198 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
 - team_budget: 9881162
-- market_approved (linked proposal Passed): 12296168
+- market_approved (linked proposal Passed): 12496168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
 - admin_vote_no_finalize (admin key; a Passed proposal whose FinalizeProposal was not found): 0
@@ -74,7 +74,7 @@ Futarchy proposals indexed: 196 (decode errors: 0)
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
 - jupiter:Route: 74
-- squads:VaultTransactionExecute: 72
+- squads:VaultTransactionExecute: 73
 - spl_token:GetAccountDataSize: 62
 - spl_token:InitializeImmutableOwner: 62
 - bskthjNM:CollectLargeBasketIntentFees: 41

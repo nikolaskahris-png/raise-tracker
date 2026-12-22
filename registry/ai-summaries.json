@@ -2106,32 +2106,36 @@
    "written_utc": "2026-12-19T02:23:35+00:00"
   },
   "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
    "error": null,
-   "hash": "59d188abe9d8ed45cf25e4d5086e4a8c460ca8277ab8ee11fed0e091dc851000",
+   "hash": "0611667c744f2eb7da7a24140db4203ee839c737070124581b4fbb67c9a7ea16",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
+       "DFD.team_page"
+      ],
+      "text": "Who is the team behind DeFi Drones and where can their company information be verified?"
+     },
+     {
+      "facts": [
        "DFD.code"
       ],
-      "text": "Which public code repository does the project use, given none was found?"
+      "text": "Can the team explain where the public code for DeFi Drones is located?"
      },
      {
       "facts": [
-       "DFD.market_approved",
-       "DFD-2.done",
-       "DFD-4.done"
+       "DFD-5.done"
       ],
-      "text": "What is the USDC total of the proposals that passed a market vote, and how is it split between proposals?"
+      "text": "When will DFD-5, the proposal that is still Pending, be decided?"
      },
      {
       "facts": [
-       "DFD.treasury"
+       "DFD-2.done"
       ],
-      "text": "How is the team planning to fund operations now that the DAO treasury held $0.00 USDC?"
+      "text": "What is the recipient of the 3,999.00 USDC transfer under DFD-2?"
      }
     ],
     "report": [
@@ -2162,10 +2166,9 @@
      {
       "facts": [
        "DFD.proposals",
-       "DFD-2.done",
-       "DFD-4.done"
+       "DFD.market_approved"
       ],
-      "text": "2 proposals were launched for trading, and both passed; DFD-2 transfers 3,999.00 USDC and DFD-4 transfers 2,668.00 USDC, and both were paid as asked."
+      "text": "Three proposals were launched for trading: 2 Passed and 1 Pending, with USDC paid out by passed proposals totalling $6,667.00."
      }
     ]
    },
@@ -2173,13 +2176,8 @@
    "rejected": [
     {
      "part": "report[5]",
-     "reason": "contains a URL or domain",
-     "text": "No public GitHub repository was found for this project, and no company page was found on metadao.fi on 12 December 2026."
-    },
-    {
-     "part": "questions[0]",
-     "reason": "contains a URL or domain",
-     "text": "Can the team explain who the team members are, since no company page was found on metadao.fi?"
+     "reason": "not in the cited facts: both",
+     "text": "DFD-2 (Passed) transfers 3,999.00 USDC and DFD-4 (Passed) transfers 2,668.00 USDC, and both were paid as asked to the same recipient, while DFD-5 is still Pending."
     }
    ],
    "usage": {
@@ -2190,15 +2188,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2868,
-    "output_tokens": 628,
+    "input_tokens": 2973,
+    "output_tokens": 633,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-22T13:01:51+00:00"
   },
   "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -2957,9 +2955,9 @@
    "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
-   "batch_id": "msgbatch_01WNLZ7xCoAFymdZkuftVq1B",
+   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
    "error": null,
-   "hash": "ae4d7704a506eec61c1eccc84f2dabe55439feff16ca8eb20b0c061965389d10",
+   "hash": "839c1e53d35aeba96cefe4603ebd493ec01f3a5e5e8aa9dca919c01de000d795",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2968,25 +2966,26 @@
       "facts": [
        "UMBRA-9.done"
       ],
-      "text": "What is the program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz that the chain links a 300,000.00 USDC movement to in UMBRA-9?"
-     },
-     {
-      "facts": [
-       "UMBRA-10.done"
-      ],
-      "text": "Can the team explain what the damm-v2 instruction in UMBRA-10 does?"
-     },
-     {
-      "facts": [
-       "UMBRA.limit_now"
-      ],
-      "text": "Who approved the 27 October 2026 change that set the spending limit to $150,000.00 per month?"
+      "text": "What is the recipient and purpose of the 300,000.00 USDC linked to UMBRA-9 through program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz?"
      },
      {
       "facts": [
        "UMBRA-11.done"
       ],
-      "text": "How does the team plan to address the 546,890.00 UMBRA requested in UMBRA-11, which USDC movements do not show?"
+      "text": "Can the team explain what the 546,890.00 UMBRA requested by UMBRA-11 is for and where that token transfer was recorded?"
+     },
+     {
+      "facts": [
+       "UMBRA.limit_now"
+      ],
+      "text": "Who approved the spending limit change of 27 October 2026 that set the limit at $150,000.00 per month?"
+     },
+     {
+      "facts": [
+       "UMBRA.releases",
+       "UMBRA.code"
+      ],
+      "text": "When will GitHub releases be published for the umbra-defi repositories after the raise?"
      }
     ],
     "report": [
@@ -3000,7 +2999,7 @@
       "facts": [
        "UMBRA.treasury"
       ],
-      "text": "The DAO treasury held $789,408.41 USDC."
+      "text": "The DAO treasury held $589,408.41 USDC."
      },
      {
       "facts": [
@@ -3013,16 +3012,18 @@
        "UMBRA.code",
        "UMBRA.releases"
       ],
-      "text": "The public GitHub code (umbra-defi) shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases published since the raise."
+      "text": "The public GitHub repository umbra-defi shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases published since the raise."
      },
      {
       "facts": [
        "UMBRA.proposals",
        "UMBRA-1.done",
        "UMBRA-2.done",
+       "UMBRA-7.done",
+       "UMBRA-14.done",
        "UMBRA-4.done"
       ],
-      "text": "Of 11 proposals launched for trading, 8 Passed, 2 Failed and 1 Pending; UMBRA-1 paid 105,000.00 USDC and UMBRA-2 paid 150,000.00 USDC as asked, while the admin-key movement tied to UMBRA-4 is not linked to the proposal by the chain."
+      "text": "Of 11 proposals launched for trading, 9 Passed and 2 Failed; UMBRA-1, UMBRA-2, UMBRA-7 and UMBRA-14 were paid as asked, while UMBRA-4 had an admin-key movement that the chain does not link to it."
      }
     ]
    },
@@ -3031,12 +3032,12 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's metadao.fi company page read on 12 December 2026 names no people."
+     "text": "The team's Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
     },
     {
      "part": "questions[0]",
-     "reason": "contains a URL or domain",
-     "text": "Which people are on the team page at metadao.fi, given that it names no people?"
+     "reason": "cites an admin-key movement without \"not linked\" / \"does not link\"",
+     "text": "Which specific proposals or approvals authorised the $250,000.00 of USDC moved by an admin key after a vote passed?"
     }
    ],
    "usage": {
@@ -3047,15 +3048,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 5328,
-    "output_tokens": 909,
+    "input_tokens": 5344,
+    "output_tokens": 959,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-19T11:07:41+00:00"
+   "written_utc": "2026-12-22T13:01:51+00:00"
   },
   "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -3482,6 +3483,41 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-12T12:41:09+00:00"
+  },
+  "7GjDNRzY-1": {
+   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
+   "error": null,
+   "hash": "a458b076f2b057a0879070b4e02ec2020fa3884d57430b739cec7b5b236afa45",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "line": {
+     "facts": [
+      "7GjDNRzY-1.ask"
+     ],
+     "text": "Proposal 7GjDNRzY-1 asks to transfer 6.33 USDC from the DAO to the owner HeivpfCmDQ2xa4A4Nt4uGkimy5mzogDgfi4XrnEDrqdY if it passes."
+    },
+    "memo_quote": null
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1441,
+    "output_tokens": 130,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-22T13:01:51+00:00"
   },
   "8HW2EN4e-4": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
@@ -4770,6 +4806,42 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-12T12:41:09+00:00"
+  },
+  "DFD-5": {
+   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
+   "error": null,
+   "hash": "5b6cb91fb55154e70844588afc1539a085f4e671edc8627d3c4bdc973d836faf",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "line": {
+     "facts": [
+      "DFD-5.state",
+      "DFD-5.memo"
+     ],
+     "text": "DFD-5 is a futarchy proposal of DFD whose on-chain memo states that intellectual property transferred to the DAO upon initialization will be transferred back to the original team."
+    },
+    "memo_quote": "Intellectual property transferred to the DAO upon initialization will be transferred back to the original team."
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1194,
+    "output_tokens": 135,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-22T13:01:51+00:00"
   },
   "DRAWUP-1": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
@@ -7518,9 +7590,9 @@
    "written_utc": "2026-12-18T17:18:19+00:00"
   },
   "UMBRA-14": {
-   "batch_id": "msgbatch_01WNLZ7xCoAFymdZkuftVq1B",
+   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
    "error": null,
-   "hash": "24a6e525e8a0b85c9679eb59f87a3075741c6faa2075cd433db1acd46ad1d1cd",
+   "hash": "89a01c3ccf9ede4be3922476d9c7bfeebae898c874fae98d272afd1f5eb7c6eb",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -7528,7 +7600,7 @@
      "facts": [
       "UMBRA-14.ask"
      ],
-     "text": "UMBRA-14 asks to transfer 200,000.00 USDC from the DAO to the owner 6QizcUUk78HUHLzKDw3AWiZXH54teMseDKsvvmiHyWom if it passes."
+     "text": "UMBRA-14 asks to transfer 200,000.00 USDC from the DAO to the owner 6QizcUUk78HUHLzKDw3AWiZXH54teMseDKsvvmiHyWom."
     },
     "memo_quote": null
    },
@@ -7542,15 +7614,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1359,
-    "output_tokens": 117,
+    "input_tokens": 1360,
+    "output_tokens": 113,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-19T11:07:41+00:00"
+   "written_utc": "2026-12-22T13:01:51+00:00"
   },
   "UMBRA-2": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
