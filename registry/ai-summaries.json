@@ -2478,9 +2478,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01YGvmDnmquAsh4gaAg9AKFp",
+   "batch_id": "msgbatch_01W39YhvCyZhwBAFbCoP7FJC",
    "error": null,
-   "hash": "e95a6714de4cea74c5177cd65c76efaecfe73ddb358524976cdc8cf48eb5b013",
+   "hash": "8cc344e311868e2e2f094cb13d1985981a7e8a41d311739a206ebf7f0216c3fe",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2489,20 +2489,20 @@
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "Can the team explain what the $354,999.00 drawn through its spending limit paid for?"
+      "text": "Which activities did the team spend the $354,999.00 drawn through its spending limit on?"
      },
      {
       "facts": [
-       "LASO.releases"
+       "LASO.releases",
+       "LASO.code"
       ],
-      "text": "When will the team publish a GitHub release, given 0 releases since the raise?"
+      "text": "What is the plan for the GitHub releases, given 0 releases were published since the raise?"
      },
      {
       "facts": [
-       "LASO-1.done",
-       "LASO.limit_now"
+       "LASO-1.done"
       ],
-      "text": "What did the passed proposal LASO-1 change for the team's spending limit?"
+      "text": "Can the team explain what the proposal LASO-1 was intended to do, given its instructions contain no transfer?"
      }
     ],
     "report": [
@@ -2510,13 +2510,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with the raise completing on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with a minimum of $750,000.00, and the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $589,863.26 USDC."
+      "text": "The DAO treasury held $590,468.07 USDC."
      },
      {
       "facts": [
@@ -2526,36 +2526,32 @@
      },
      {
       "facts": [
-       "LASO.code",
-       "LASO.releases"
+       "LASO.limit_now"
       ],
-      "text": "Public code on GitHub (LasoFinance) shows 366 commits in the last 6 months, with the last commit on 2026-12-17, and 0 GitHub releases published since the raise."
+      "text": "The spending limit now allows $68,333.00 per month, and at launch the budget was set to $50,000.00; the limit was last set on 30 September 2026 by a proposal that passed a market vote."
      },
      {
       "facts": [
+       "LASO.code",
+       "LASO.releases",
        "LASO.proposals",
        "LASO-1.done"
       ],
-      "text": "1 proposal was launched for trading and it passed; LASO-1 (Passed) has no transfer in its instructions."
+      "text": "Public code on GitHub (LasoFinance) had 366 commits in the last 6 months read, with the last commit on 2026-12-17, and 0 GitHub releases were published since the raise; 1 proposal was launched for trading and it passed, with no transfer in its instructions."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[3]",
+     "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi names no people."
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
     },
     {
-     "part": "questions[0]",
-     "reason": "asks about \"milestones\", which no fact it cites mentions",
-     "text": "Which milestones or spending does the team plan for the DAO treasury of $589,863.26 USDC?"
-    },
-    {
-     "part": "questions[2]",
+     "part": "questions[1]",
      "reason": "contains a URL or domain",
-     "text": "Who are the people behind the team named on the team's own company page on metadao.fi?"
+     "text": "Who are the team members behind the company, given the metadao.fi company page names no people?"
     }
    ],
    "usage": {
@@ -2567,14 +2563,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 728,
+    "output_tokens": 778,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-21T02:22:18+00:00"
+   "written_utc": "2026-12-22T04:14:18+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_013RzVBWjY8XTpvHrTdT1c7E",
