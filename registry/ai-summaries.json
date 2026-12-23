@@ -2193,9 +2193,9 @@
    "written_utc": "2026-12-22T13:01:51+00:00"
   },
   "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01W4cxmUjnkSHK21qbzzSgDB",
    "error": null,
-   "hash": "f5da1c56771660c1f3913d834e10597541159bfdf48d556c96daf22e14c2a335",
+   "hash": "84b1320c382fce7d7e8b34475ca47f79f320adcd50d35d6b89ceba4e1039dc3f",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2204,25 +2204,25 @@
       "facts": [
        "POKER.team_page"
       ],
-      "text": "Who are the members of the team behind The Inner Table?"
-     },
-     {
-      "facts": [
-       "POKER.team_budget"
-      ],
-      "text": "Can the team explain what the $50,000.00 drawn through the spending limit was spent on?"
+      "text": "Who are the people behind The Inner Table and how can they be contacted?"
      },
      {
       "facts": [
        "POKER.code"
       ],
-      "text": "Which public source contains the code for The Inner Table project?"
+      "text": "What is the public code for POKER, and where can it be reviewed?"
      },
      {
       "facts": [
-       "POKER.proposals"
+       "POKER.treasury"
       ],
-      "text": "How does the team plan to bring a proposal of this DAO to trading?"
+      "text": "What uses are planned for the $77,563.48 USDC in the DAO treasury?"
+     },
+     {
+      "facts": [
+       "POKER.team_budget"
+      ],
+      "text": "What did the team spend the $50,000.00 drawn through its spending limit on?"
      }
     ],
     "report": [
@@ -2230,7 +2230,7 @@
       "facts": [
        "POKER.raise"
       ],
-      "text": "The Inner Table (POKER) raised $159,454.35 on the MetaDAO launchpad (permissionless track), with a minimum of $150,000.00, and the raise completed on 2026-10-24."
+      "text": "The Inner Table (POKER) raised $159,454.35 on the MetaDAO launchpad (permissionless track), against a minimum of $150,000.00, and the raise completed on 2026-10-24."
      },
      {
       "facts": [
@@ -2242,13 +2242,13 @@
       "facts": [
        "POKER.team_budget"
       ],
-      "text": "The team drew $50,000.00 through its spending limit, which is 100.0% of the $50,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $50,000.00 through its spending limit, which is 66.7% of the $75,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "POKER.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set, $25,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set: $25,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -2274,15 +2274,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2349,
-    "output_tokens": 569,
+    "input_tokens": 2374,
+    "output_tokens": 578,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-23T18:34:03+00:00"
   },
   "Grdn7iUTpmKmhaGRtvDf4sJzccE3Xg54R5HMFpbnmeta": {
    "batch_id": "msgbatch_01CxaNt5ypurq9yH9aCQmC9s",

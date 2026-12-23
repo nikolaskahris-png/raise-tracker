@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-23T12:37:19.709Z
+# Treasury report — 2026-12-23T18:31:58.200Z
 
-Read raises.json sha256: 28003c67ab530990b9844f00255c027be646327bd291bab997eb07323014ebd9, from the scan at slot 484995191
+Read raises.json sha256: e86090c07e3310b7e6032ed25d544471df5671e4d4d85b11fce0bb0adee8e22c, from the scan at slot 485093542
 
-Treasuries: 33 of 36. RPC calls: 7015.
+Treasuries: 33 of 36. RPC calls: 6666.
 Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 198 (decode errors: 0)
@@ -55,7 +55,7 @@ Futarchy proposals indexed: 198 (decode errors: 0)
 - KREW: drew 6000 over 3 period(s) of 2000/month at launch (allowed 6000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
 - ORENDAL: drew 6000 over 2 period(s) of 3000/month at launch (allowed 6000); limit now 3000.00 Month; changed: no; largest 30-day draw 3000
 - DRAWUP: drew 4000 over 3 period(s) of 2000/month at launch (allowed 6000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
-- POKER: drew 50000 over 2 period(s) of 25000/month at launch (allowed 50000); limit now 25000.00 Month; changed: no; largest 30-day draw 50000
+- POKER: drew 50000 over 3 period(s) of 25000/month at launch (allowed 75000); limit now 25000.00 Month; changed: no; largest 30-day draw 50000
 - COPE: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - SAT: drew 16000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
