@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-24T12:44:50.938Z
+# Treasury report — 2026-12-24T18:16:13.276Z
 
-Read raises.json sha256: 5fa4c10f06e9c983fe6cd69d4e678f9f312d4706bc168b4ab6213f2956d4166e, from the scan at slot 485396699
+Read raises.json sha256: 34d941c3dfbe0373c965112739d5ac3add4466941852d3e6cfd01fafc9dee57d, from the scan at slot 485488188
 
-Treasuries: 34 of 37. RPC calls: 6810.
+Treasuries: 34 of 37. RPC calls: 7050.
 Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 200 (decode errors: 0)
@@ -60,7 +60,7 @@ Futarchy proposals indexed: 200 (decode errors: 0)
 - SAT: drew 32000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - MORI: drew 80000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
-- DFD: drew 1333 over 1 period(s) of 1333/month at launch (allowed 1333); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
+- DFD: drew 1333 over 2 period(s) of 1333/month at launch (allowed 2666); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
 - GARDEN: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - FOLIO: drew 0 over 1 period(s) of 25000/month at launch (allowed 25000); limit now 25000.00 Month; changed: no; largest 30-day draw 0
 - SLIK: drew 0 over 1 period(s) of 2000/month at launch (allowed 2000); limit now 2000.00 Month; changed: no; largest 30-day draw 0

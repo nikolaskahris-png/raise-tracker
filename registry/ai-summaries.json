@@ -2098,36 +2098,30 @@
    "written_utc": "2026-12-19T02:23:35+00:00"
   },
   "GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta": {
-   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
+   "batch_id": "msgbatch_01NXbe7xP2AFm3Ggxe1cJKPr",
    "error": null,
-   "hash": "0611667c744f2eb7da7a24140db4203ee839c737070124581b4fbb67c9a7ea16",
+   "hash": "9ab1b6264c1c7d23103d2add06c1e971e7f4925bb5555d73271ed8deca05da37",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "DFD.team_page"
-      ],
-      "text": "Who is the team behind DeFi Drones and where can their company information be verified?"
-     },
-     {
-      "facts": [
        "DFD.code"
       ],
-      "text": "Can the team explain where the public code for DeFi Drones is located?"
+      "text": "Which public code repository does DeFi Drones use, since none was found for this project?"
      },
      {
       "facts": [
        "DFD-5.done"
       ],
-      "text": "When will DFD-5, the proposal that is still Pending, be decided?"
+      "text": "When will DFD-5, the pending proposal, be decided?"
      },
      {
       "facts": [
-       "DFD-2.done"
+       "DFD.treasury"
       ],
-      "text": "What is the recipient of the 3,999.00 USDC transfer under DFD-2?"
+      "text": "How will the DAO treasury be funded, given it held $0.00 USDC?"
      }
     ],
     "report": [
@@ -2135,7 +2129,7 @@
       "facts": [
        "DFD.raise"
       ],
-      "text": "DeFi Drones (DFD) raised $10,000.00 on the MetaDAO launchpad, with investors committing $11,598.54 and the raise completing on 2026-11-24."
+      "text": "DeFi Drones (DFD) raised $10,000.00 on the MetaDAO launchpad, with investors committing $11,598.54 against a $10,000.00 minimum, and the raise completed on 2026-11-24."
      },
      {
       "facts": [
@@ -2147,7 +2141,7 @@
       "facts": [
        "DFD.team_budget"
       ],
-      "text": "The team drew $1,333.00 through its spending limit, which is 100.0% of the $1,333.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $1,333.00 through its spending limit, which is 50.0% of the $2,666.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -2160,7 +2154,7 @@
        "DFD.proposals",
        "DFD.market_approved"
       ],
-      "text": "Three proposals were launched for trading: 2 Passed and 1 Pending, with USDC paid out by passed proposals totalling $6,667.00."
+      "text": "3 proposals were launched for trading: 2 Passed and 1 Pending, and USDC paid out by a proposal that passed a market vote totals $6,667.00."
      }
     ]
    },
@@ -2168,8 +2162,13 @@
    "rejected": [
     {
      "part": "report[5]",
-     "reason": "not in the cited facts: both",
-     "text": "DFD-2 (Passed) transfers 3,999.00 USDC and DFD-4 (Passed) transfers 2,668.00 USDC, and both were paid as asked to the same recipient, while DFD-5 is still Pending."
+     "reason": "contains a URL or domain",
+     "text": "DFD-2 (Passed) transfers 3,999.00 USDC and DFD-4 (Passed) transfers 2,668.00 USDC, and both were paid as asked, with the linked treasury movement matching the amount and recipient, while no public GitHub repository was found and no company page was found on metadao.fi on 2026-12-12."
+    },
+    {
+     "part": "questions[0]",
+     "reason": "contains a URL or domain",
+     "text": "Who are the team members behind DeFi Drones, since no company page was found on metadao.fi?"
     }
    ],
    "usage": {
@@ -2180,15 +2179,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2973,
-    "output_tokens": 633,
+    "input_tokens": 3000,
+    "output_tokens": 724,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-22T13:01:51+00:00"
+   "written_utc": "2026-12-24T18:17:48+00:00"
   },
   "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta": {
    "batch_id": "msgbatch_01W4cxmUjnkSHK21qbzzSgDB",
