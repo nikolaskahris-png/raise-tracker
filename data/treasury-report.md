@@ -1,14 +1,14 @@
-# Treasury report — 2026-12-23T18:31:58.200Z
+# Treasury report — 2026-12-24T03:32:16.069Z
 
-Read raises.json sha256: e86090c07e3310b7e6032ed25d544471df5671e4d4d85b11fce0bb0adee8e22c, from the scan at slot 485093542
+Read raises.json sha256: 57102a615f8c1fba9deda98bc852df971272850c3363837663fe2c4312448f16, from the scan at slot 485243416
 
-Treasuries: 33 of 36. RPC calls: 6666.
-Reconciled (history sums exactly to today's balance): 33/33
+Treasuries: 34 of 37. RPC calls: 6692.
+Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 198 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 9876162
+- team_budget: 9892162
 - market_approved (linked proposal Passed): 12496168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -53,39 +53,40 @@ Futarchy proposals indexed: 198 (decode errors: 0)
 - PREDICT: drew 0 over 4 period(s) of 1/month at launch (allowed 4); limit now 1.00 Month; changed: no; largest 30-day draw 0
 - GANG: drew 124998 over 3 period(s) of 41666/month at launch (allowed 124998); limit now 41666.00 Month; changed: no; largest 30-day draw 83332
 - KREW: drew 6000 over 3 period(s) of 2000/month at launch (allowed 6000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
-- ORENDAL: drew 6000 over 2 period(s) of 3000/month at launch (allowed 6000); limit now 3000.00 Month; changed: no; largest 30-day draw 3000
+- ORENDAL: drew 6000 over 3 period(s) of 3000/month at launch (allowed 9000); limit now 3000.00 Month; changed: no; largest 30-day draw 3000
 - DRAWUP: drew 4000 over 3 period(s) of 2000/month at launch (allowed 6000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
 - POKER: drew 50000 over 3 period(s) of 25000/month at launch (allowed 75000); limit now 25000.00 Month; changed: no; largest 30-day draw 50000
 - COPE: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
-- SAT: drew 16000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
+- SAT: drew 32000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - MORI: drew 80000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - DFD: drew 1333 over 1 period(s) of 1333/month at launch (allowed 1333); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
 - GARDEN: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - FOLIO: drew 0 over 1 period(s) of 25000/month at launch (allowed 25000); limit now 25000.00 Month; changed: no; largest 30-day draw 0
+- SLIK: drew 0 over 1 period(s) of 2000/month at launch (allowed 2000); limit now 2000.00 Month; changed: no; largest 30-day draw 0
 
 ## Unclassified outflows
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 364
+- squads:SpendingLimitUse: 365
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
 - squads:VaultTransactionExecute: 72
 - spl_token:GetAccountDataSize: 62
 - spl_token:InitializeImmutableOwner: 62
-- futarchy:InitializeDao: 33
-- squads:MultisigCreateV2: 33
-- squads:MultisigAddSpendingLimit: 33
-- futarchy:ProvideLiquidity: 33
-- cpamdpZC:InitializePoolWithDynamicConfig: 33
-- TokenzQd:InitializeMintCloseAuthority: 33
-- TokenzQd:InitializeMint2: 33
-- TokenzQd:InitializeAccount3: 32
-- TokenzQd:MintTo: 32
+- futarchy:InitializeDao: 34
+- squads:MultisigCreateV2: 34
+- squads:MultisigAddSpendingLimit: 34
+- futarchy:ProvideLiquidity: 34
+- cpamdpZC:InitializePoolWithDynamicConfig: 34
+- TokenzQd:InitializeMintCloseAuthority: 34
+- TokenzQd:InitializeMint2: 34
+- TokenzQd:InitializeAccount3: 33
+- TokenzQd:MintTo: 33
+- launchpad_v07:CompleteLaunch: 28
 - GV1FMGHR:Swap: 28
-- launchpad_v07:CompleteLaunch: 27
 - SMRTzfY6:LogEvent: 22
 - cpamdpZC:ClaimPositionFee: 13
 - DCA265Vj:OpenDcaV2: 9

@@ -1053,37 +1053,24 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01HFz3u5xSRSmeeCWGapxpgH",
    "error": null,
-   "hash": "635933a19d6b7f6692fd4107bb2c454400b4ed4cf5100fccec2be185417b791a",
+   "hash": "be5ac8d108fc6107d33db6a1629adf66e7e6a2de3c62962f75f92d02e9a79a15",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "ORENDAL.team_page"
-      ],
-      "text": "Who are the team members behind Orendal, given that no company page for this project was found?"
-     },
-     {
-      "facts": [
        "ORENDAL.code"
       ],
-      "text": "Can the team explain where the public code for Orendal is kept, since no public GitHub repository was found?"
+      "text": "Can the team explain where the public source code for Orendal is kept, since no public GitHub repository was found?"
      },
      {
       "facts": [
-       "ORENDAL.treasury",
-       "ORENDAL-1.done"
+       "ORENDAL.treasury"
       ],
-      "text": "What does the team plan to spend the remaining treasury funds on after the ORENDAL-1 transfer?"
-     },
-     {
-      "facts": [
-       "ORENDAL-1.done"
-      ],
-      "text": "Which recipient received the 8,000.00 USDC transferred under ORENDAL-1?"
+      "text": "How will the treasury's $2,000.00 USDC be used going forward?"
      }
     ],
     "report": [
@@ -1091,7 +1078,7 @@
       "facts": [
        "ORENDAL.raise"
       ],
-      "text": "Orendal (ORENDAL) raised $20,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $20,000.43 and the raise completing on 2026-10-24."
+      "text": "Orendal (ORENDAL) raised $20,000.00 on the MetaDAO launchpad, with investors committing $20,000.43 and the raise completing on 2026-10-24."
      },
      {
       "facts": [
@@ -1103,29 +1090,39 @@
       "facts": [
        "ORENDAL.team_budget"
       ],
-      "text": "The team drew $6,000.00 through its spending limit, which is 100.0% of the $6,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $6,000.00 through its spending limit, which is 66.7% of the $9,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "ORENDAL.limit_same"
       ],
-      "text": "The spending limit allows $3,000.00 per month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows $3,000.00 a month, the same monthly amount the launch budget set."
      },
      {
       "facts": [
        "ORENDAL.proposals",
        "ORENDAL-1.done"
       ],
-      "text": "One proposal, ORENDAL-1, was launched for trading and passed, transferring 8,000.00 USDC; the linked treasury movement has the same amount and recipient."
+      "text": "One proposal was launched for trading and it passed; ORENDAL-1 transfers 8,000.00 USDC and is marked done as paid as asked, with the same amount and recipient in the linked treasury movement."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
-     "part": "report[4]",
+     "part": "report[5]",
      "reason": "contains a URL or domain",
-     "text": "No company page for this project was found on metadao.fi on 12 December 2026, and no public GitHub repository was found."
+     "text": "No company page was found on metadao.fi on 12 December 2026, and no public GitHub repository was found for this project."
+    },
+    {
+     "part": "questions[0]",
+     "reason": "contains a URL or domain",
+     "text": "Which team members are behind Orendal, since no company page was found on metadao.fi?"
+    },
+    {
+     "part": "questions[2]",
+     "reason": "not in the cited facts: 6,000.00",
+     "text": "What did the team spend the 6,000.00 drawn through its spending limit on?"
     }
    ],
    "usage": {
@@ -1136,15 +1133,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2712,
-    "output_tokens": 668,
+    "input_tokens": 2737,
+    "output_tokens": 665,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-24T03:34:22+00:00"
   },
   "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": {
    "batch_id": "msgbatch_01QU2oD562z63C6SiRHUM6d4",
@@ -1335,30 +1332,36 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01HFz3u5xSRSmeeCWGapxpgH",
    "error": null,
-   "hash": "4d6e2e7c27017bdaf965205189a726241256c50bb4d20b286f296d4778b3bcda",
+   "hash": "c133c031b537c24468f3c80cb4d765596e0226d43582a8ec9b7c8ccc20625376",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "SAT.team_budget"
+       "SAT.treasury"
       ],
-      "text": "Can the team explain what the $16,000.00 drawn through the spending limit was used for?"
+      "text": "Can the team explain what the $48,000.00 USDC in the DAO treasury will be used for?"
      },
      {
       "facts": [
        "SAT.code"
       ],
-      "text": "Which public repository or code can investors review for this project?"
+      "text": "Which public code repository, if any, does the team maintain for this project?"
      },
      {
       "facts": [
        "SAT.team"
       ],
-      "text": "Can the team explain why no Blockworks filing by the issuer was found?"
+      "text": "Who is the team's Blockworks filing contact, given that no issuer filing was found?"
+     },
+     {
+      "facts": [
+       "SAT.raise"
+      ],
+      "text": "How does the team plan to use the $100,000.00 raised on the MetaDAO launchpad?"
      }
     ],
     "report": [
@@ -1366,19 +1369,19 @@
       "facts": [
        "SAT.raise"
       ],
-      "text": "SAT raised $100,000.00 on the MetaDAO launchpad (curated track) on 2026-11-09, with investors committing $7,911,340.21 against a $100,000.00 minimum."
+      "text": "SAT raised $100,000.00 on the MetaDAO launchpad (curated track) against investor commitments of $7,911,340.21, and the raise completed on 2026-11-09."
      },
      {
       "facts": [
        "SAT.treasury"
       ],
-      "text": "The DAO treasury held $64,000.00 USDC."
+      "text": "The DAO treasury held $48,000.00 USDC."
      },
      {
       "facts": [
        "SAT.team_budget"
       ],
-      "text": "The team drew $16,000.00 through its spending limit, which is 50.0% of the $32,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $32,000.00 through its spending limit, which is 100.0% of the $32,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -1400,12 +1403,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team page on metadao.fi, read on 12 December 2026, names Alikhan Altayev (Founder/CEO, Full-time) and Ramazan Shalgynbay (CTO, Full-time)."
-    },
-    {
-     "part": "questions[3]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "How does the team account for the company-reported 400+ paying users and ~$5K monthly revenue?"
+     "text": "The team's company page on metadao.fi, read on 2026-12-12, names Alikhan Altayev (Founder/CEO, Full-time) and Ramazan Shalgynbay (CTO, Full-time); no Blockworks filing by the issuer was found."
     }
    ],
    "usage": {
@@ -1416,7 +1414,7 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 2763,
+    "input_tokens": 2738,
     "output_tokens": 621,
     "output_tokens_details": {
      "thinking_tokens": 0
@@ -1424,7 +1422,7 @@
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-24T03:34:22+00:00"
   },
   "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta": {
    "batch_id": "msgbatch_01EnGtynqbqDFuVPrMrLGSfT",
@@ -3151,6 +3149,99 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-12T22:41:07+00:00"
+  },
+  "SLikDLuE69BG8ybRLQ6fZDwptkJX8evKqJ7F7dFmeta": {
+   "batch_id": "msgbatch_01HFz3u5xSRSmeeCWGapxpgH",
+   "error": null,
+   "hash": "1234f1d0ed9739c861fb5dc93a4547c057f249efb56fd9c30edb5499d839ad44",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "questions": [
+     {
+      "facts": [
+       "SLIK.team"
+      ],
+      "text": "Who are the people on the slikai team, and what are their roles?"
+     },
+     {
+      "facts": [
+       "SLIK.code"
+      ],
+      "text": "Can the team explain where the public code for SLIK is kept?"
+     },
+     {
+      "facts": [
+       "SLIK.treasury"
+      ],
+      "text": "What does the team plan to spend the $24,000.00 USDC in the DAO treasury on?"
+     },
+     {
+      "facts": [
+       "SLIK.proposals"
+      ],
+      "text": "When will the team launch its first proposal for trading?"
+     }
+    ],
+    "report": [
+     {
+      "facts": [
+       "SLIK.raise"
+      ],
+      "text": "slikai (SLIK) raised $30,000.00 on the MetaDAO launchpad (curated track), with investors committing $396,374.63 against a $30,000.00 minimum, and the raise completed on 2026-12-23."
+     },
+     {
+      "facts": [
+       "SLIK.treasury"
+      ],
+      "text": "The DAO treasury held $24,000.00 USDC."
+     },
+     {
+      "facts": [
+       "SLIK.team_budget"
+      ],
+      "text": "The team drew $0.00 through its spending limit, which is 0.0% of the $2,000.00 the launch budget allowed for the months started so far."
+     },
+     {
+      "facts": [
+       "SLIK.limit_same"
+      ],
+      "text": "The spending limit allows the same monthly amount the launch budget set: $2,000.00, and no change to the limit has been recorded since launch."
+     },
+     {
+      "facts": [
+       "SLIK.team"
+      ],
+      "text": "The site has not recorded this project's team yet, and no people are named."
+     },
+     {
+      "facts": [
+       "SLIK.code",
+       "SLIK.proposals"
+      ],
+      "text": "No public GitHub repository was found for this project, and no proposal of this DAO was launched for trading."
+     }
+    ]
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 2327,
+    "output_tokens": 546,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-24T03:34:22+00:00"
   },
   "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta": {
    "batch_id": "msgbatch_01MJ3yQ9QJKfwZaq8s5DDBUz",
