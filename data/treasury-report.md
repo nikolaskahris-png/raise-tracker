@@ -1,15 +1,15 @@
-# Treasury report — 2026-12-25T03:21:35.905Z
+# Treasury report — 2026-12-25T12:31:00.320Z
 
-Read raises.json sha256: 71a0fc828e9bec6f8d51dde1e19d98179480683c80c74a233b7dd49d0f533b86, from the scan at slot 485639381
+Read raises.json sha256: e230d1cbcfb01e4b3581cddda7b5da9db09ca085cc49316262b161a386bfe653, from the scan at slot 485791843
 
-Treasuries: 34 of 37. RPC calls: 6696.
-Reconciled (history sums exactly to today's balance): 34/34
+Treasuries: 33 of 37. RPC calls: 6750.
+Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 200 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
 - team_budget: 9932162
-- market_approved (linked proposal Passed): 12496168
+- market_approved (linked proposal Passed): 12495168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
 - admin_vote_no_finalize (admin key; a Passed proposal whose FinalizeProposal was not found): 0
@@ -50,7 +50,6 @@ Futarchy proposals indexed: 200 (decode errors: 0)
 - KIMIA: drew 48000 over 5 period(s) of 9600/month at launch (allowed 48000); limit now 9600.00 Month; changed: no; largest 30-day draw 19200
 - LFOWN: drew 118 over 4 period(s) of 1/month at launch (allowed 4); limit now 58.71 Month; changed: yes (by 2026-10-08T14:01:27.000Z|2q2oB5bgfnoKn3iVefcah6scSdCwEfDdD5rEZQGVdPXM81uBnDD45z78dWkMFUZXu3oHNoBi3hSfudYJ4qqBmmDe|proposal|set|58.710000|Month); largest 30-day draw 59
 - NECTAR: drew 40000 over 4 period(s) of 10000/month at launch (allowed 40000); limit now 10000.00 Month; changed: no; largest 30-day draw 20000
-- PREDICT: drew 0 over 4 period(s) of 1/month at launch (allowed 4); limit now 1.00 Month; changed: no; largest 30-day draw 0
 - GANG: drew 124998 over 3 period(s) of 41666/month at launch (allowed 124998); limit now 41666.00 Month; changed: no; largest 30-day draw 83332
 - KREW: drew 6000 over 3 period(s) of 2000/month at launch (allowed 6000); limit now 2000.00 Month; changed: no; largest 30-day draw 4000
 - ORENDAL: drew 6000 over 3 period(s) of 3000/month at launch (allowed 9000); limit now 3000.00 Month; changed: no; largest 30-day draw 3000
@@ -120,7 +119,8 @@ Futarchy proposals indexed: 200 (decode errors: 0)
 - LBUZKhRx:AddLiquidityOneSidePrecise2: 1
 - futarchy:SpotSwap: 1
 
-## Problems: 3
+## Problems: 4
 - BASKET: treasury USDC account mismatch (account CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje now owned by 88vFujujBVAeTQKF9qKQohfnfmeh2mngawvgoNfGMVyC, holds 4058.667684 USDC; owner changed 2026-12-22T14:37:00.000Z in 2PnWDDPagwVoUPC1sNXpr7CBy21ifcNes2bXpGEybSWT4pm8ktL7gMasnKZ9N6jZ4sY5fnEXTrLmu2awspidpaVP via VaultTransactionExecute+WithdrawLiquidity+RemoveAllLiquidity+ClaimPositionFee)
 - ACCRUE: treasury USDC account mismatch (account HWiQ29jqE9VqsjAX4DCJawH8idz7bewbCLJbicEEo9Dg now owned by BVZJTpa7bJRbEzdBM2M2T4ZqZyoHbntHBVjgrNyYS9Ss, holds 0.000000 USDC; owner changed 2026-11-12T20:34:03.000Z in 4TfVvyzwC9CdPkDmNyUMnfDo2EGSovmtjdMAPTPd2bzbVBqgv1K3eGReKEBBdkJNCqp6NmddJZ6meyLuFdogHreL via VaultTransactionExecute+WithdrawLiquidity)
 - TSET: treasury USDC account mismatch (account G9LEB5YfRkvV65BVo3ykqyRrvejAvTEP59P4SgEPLmfS now owned by F55oyPK49nBhXJX1XR3iKasbfHLc2sqcCeLhypqU2ZqQ, holds 0.000000 USDC; owner changed 2026-11-12T20:34:01.000Z in 51Ud4HUjvmBdiMB1HeDp4qxp9L7UarCz9JDS4oBuA5mMeioaRNP6Bqmce3BXufC42CWKTwqeUBV3Tr6m2gurn25k via VaultTransactionExecute+WithdrawLiquidity)
+- PREDICT: getTransaction: {"code":-32015,"message":"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"}

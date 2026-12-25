@@ -473,9 +473,9 @@
    "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta": {
-   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
+   "batch_id": "msgbatch_01HxsbM8deYnc82jKfs1mZUm",
    "error": null,
-   "hash": "6269ba6da03b63917eb0a326bea6fb972ae405ac040cb367778de5d548a4f76f",
+   "hash": "5f12c025ce3748841f9f29e87a21dc292f22c42f803b6064da2532f6ff881ec8",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -484,19 +484,19 @@
       "facts": [
        "PREDICT.team_page"
       ],
-      "text": "Who are the people on the team behind PREDICT, since the company page names none?"
+      "text": "Who are the people on the team behind PREDICT, given the company page names no people?"
+     },
+     {
+      "facts": [
+       "PREDICT-2.done"
+      ],
+      "text": "Can the team explain how the 1,000.00 USDC transfer in PREDICT-2 was carried out, given no linked outflow was found?"
      },
      {
       "facts": [
        "PREDICT-3.done"
       ],
-      "text": "What token does PREDICT-3 ask the treasury to transfer, given it is not USDC?"
-     },
-     {
-      "facts": [
-       "PREDICT.treasury"
-      ],
-      "text": "How does the team plan to use the remaining treasury funds of $7,850.35 USDC?"
+      "text": "Which token does PREDICT-3 ask for, given it is not USDC?"
      }
     ],
     "report": [
@@ -504,49 +504,47 @@
       "facts": [
        "PREDICT.raise"
       ],
-      "text": "PREDICT (PREDICT) raised $10,000.00 on the MetaDAO launchpad, with investors committing $163,023.00 against a $10,000.00 minimum, and the raise completed on 2026-09-22."
+      "text": "PREDICT (PREDICT) raised $10,000.00 on the MetaDAO launchpad, with investors committing $163,023.00 against a minimum of $10,000.00, and the raise completed on 2026-09-22."
      },
      {
       "facts": [
-       "PREDICT.treasury",
-       "PREDICT.team_budget"
+       "PREDICT.budget_at_launch"
       ],
-      "text": "The DAO treasury held $7,850.35 USDC, and the team drew $0.00 through its spending limit, which is 0.0% of the $4.00 the launch budget allowed for the months started so far."
+      "text": "At launch the team's monthly budget was set to $1.00."
      },
      {
       "facts": [
-       "PREDICT.limit_same"
+       "PREDICT.code"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set: $1.00, and no change to the limit has been recorded since launch."
+      "text": "No public GitHub repository was found for this project."
      },
      {
       "facts": [
        "PREDICT.proposals",
+       "PREDICT-1.done",
        "PREDICT-2.done",
        "PREDICT-3.done"
       ],
-      "text": "3 proposals were launched for trading: 1 Failed, and 2 Passed; PREDICT-2 paid 1,000.00 USDC as asked, and PREDICT-3 asks for a token other than USDC, which USDC movements do not show."
-     },
-     {
-      "facts": [
-       "PREDICT.market_approved",
-       "PREDICT-1.done"
-      ],
-      "text": "USDC paid out by a proposal that passed a market vote totals $1,000.00, and PREDICT-1 failed with no treasury movement linked to it."
+      "text": "3 proposals were launched for trading: 1 Failed and 2 Passed; PREDICT-1 (Failed) shows no treasury movement linked to it, PREDICT-2 (Passed) shows no linked outflow found, and PREDICT-3 (Passed) asks for a token other than USDC that USDC movements do not show."
      }
     ]
    },
    "prompt_version": "g5g-2026-12-11",
    "rejected": [
     {
+     "part": "report[2]",
+     "reason": "contains a URL or domain",
+     "text": "The team's metadao.fi company page, read on 12 December 2026, names no people and says \"There is no team yet\"."
+    },
+    {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's metadao.fi company page, read on 12 December 2026, names no people and says \"There is no team yet\"; the team says on the same page that it is live on mainnet with an open-source Solana implementation, which this site has not checked, and no public GitHub repository was found."
+     "text": "The team says on its metadao.fi company page that it is live on mainnet with an open-source Solana implementation of Paradigm's pm-AMM, and this site has not checked that claim."
     },
     {
      "part": "questions[1]",
      "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "Can the team explain where the open-source Solana code it describes is published?"
+     "text": "Which public code repository contains the Solana implementation the team describes?"
     }
    ],
    "usage": {
@@ -557,15 +555,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3538,
-    "output_tokens": 804,
+    "input_tokens": 3170,
+    "output_tokens": 698,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-21T20:48:25+00:00"
+   "written_utc": "2026-12-25T12:32:37+00:00"
   },
   "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -3567,9 +3565,9 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "7GjDNRzY-1": {
-   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
+   "batch_id": "msgbatch_01HxsbM8deYnc82jKfs1mZUm",
    "error": null,
-   "hash": "a458b076f2b057a0879070b4e02ec2020fa3884d57430b739cec7b5b236afa45",
+   "hash": "8a3549141c0ba368d203e5694f56fce60a493316cd4f39523a22f296a4faca2b",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -3577,7 +3575,7 @@
      "facts": [
       "7GjDNRzY-1.ask"
      ],
-     "text": "Proposal 7GjDNRzY-1 asks to transfer 6.33 USDC from the DAO to the owner HeivpfCmDQ2xa4A4Nt4uGkimy5mzogDgfi4XrnEDrqdY if it passes."
+     "text": "If 7GjDNRzY-1 passes, it transfers 6.33 USDC from the DAO to the owner HeivpfCmDQ2xa4A4Nt4uGkimy5mzogDgfi4XrnEDrqdY."
     },
     "memo_quote": null
    },
@@ -3591,15 +3589,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1441,
-    "output_tokens": 130,
+    "input_tokens": 1443,
+    "output_tokens": 124,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-22T13:01:51+00:00"
+   "written_utc": "2026-12-25T12:32:37+00:00"
   },
   "8HW2EN4e-4": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
