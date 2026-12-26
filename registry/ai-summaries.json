@@ -2464,9 +2464,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01HamurkDdGEKJKDSeMycGgU",
+   "batch_id": "msgbatch_01G16E5QShbZgeMjgYUBL66A",
    "error": null,
-   "hash": "621430357f767769545e6a176033031dfb09919ca87ba1f0ade3fbbebdc49ba1",
+   "hash": "55b4b09316ccd8c7107adfd7490edf6f6a3da3e69f19d45c300d033e5c6ca97f",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2475,19 +2475,13 @@
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "Which spending the team has made from the $354,999.00 drawn, and what it was for?"
+      "text": "Which investor or wallet received the $354,999.00 the team drew through its spending limit?"
      },
      {
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "What is the reason the spending limit was raised to $68,333.00 per month in the 30 September 2026 proposal?"
-     },
-     {
-      "facts": [
-       "LASO.releases"
-      ],
-      "text": "When will the team publish the first GitHub release since the raise?"
+      "text": "Can the team explain what the $68,333.00 monthly spending limit is used for?"
      }
     ],
     "report": [
@@ -2495,13 +2489,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors committing $25,637,316.00, with the raise completed on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $591,942.25 USDC."
+      "text": "The DAO treasury held $592,103.86 USDC."
      },
      {
       "facts": [
@@ -2513,7 +2507,7 @@
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "The spending limit now allows $68,333.00 per month, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
+      "text": "The spending limit now allows $68,333.00 per month, against a launch budget of $50,000.00, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
      },
      {
       "facts": [
@@ -2522,7 +2516,7 @@
        "LASO.proposals",
        "LASO-1.done"
       ],
-      "text": "Public code on GitHub (LasoFinance) shows 366 commits in the last 6 months, with the last commit on 2026-12-17, and 0 GitHub releases published since the raise; 1 proposal was launched for trading and it passed, with no transfer in its instructions."
+      "text": "Public GitHub code under LasoFinance shows 366 commits in the last 6 months, with the last commit on 2026-12-17, and 0 GitHub releases published since the raise; 1 proposal was launched for trading and passed, and LASO-1 has no transfer in its instructions."
      }
     ]
    },
@@ -2531,12 +2525,17 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi, read on 12 December 2026, names no people."
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi names no people."
     },
     {
      "part": "questions[2]",
-     "reason": "a \"Why ... while ...\" question sets one fact against another; ask for the information instead",
-     "text": "Can the team explain why its company page on metadao.fi names no people while the Blockworks filing names two?"
+     "reason": "asks about \"roadmap\", which no fact it cites mentions",
+     "text": "What roadmap does the team plan for the period after the 0 GitHub releases published since the raise?"
+    },
+    {
+     "part": "questions[3]",
+     "reason": "contains a URL or domain",
+     "text": "Who are the team members listed on metadao.fi, given that the company page names no people?"
     }
    ],
    "usage": {
@@ -2548,14 +2547,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 706,
+    "output_tokens": 709,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-25T03:23:11+00:00"
+   "written_utc": "2026-12-26T12:01:57+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_013RzVBWjY8XTpvHrTdT1c7E",
