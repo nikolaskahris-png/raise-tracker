@@ -56,7 +56,7 @@ export async function checkTreasury(rpc: Rpc, t: TreasuryToCheck, usdcMint: stri
   const now = BigInt(info.tokenAmount.amount);
   let after = 0n;
   for (const sig of await signaturesAfter(rpc, t.usdcAccount, t.balanceSlot, a.context.slot)) {
-    const tx = await rpc<Tx | null>('getTransaction', [sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'finalized' }]);
+    const tx = await rpc<Tx | null>('getTransaction', [sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 1, commitment: 'finalized' }]);
     if (!tx) return [`${t.label}: transaction ${sig} not found`];
     after += deltaOf(tx, t.usdcAccount) ?? 0n;
   }
@@ -67,7 +67,7 @@ export async function checkTreasury(rpc: Rpc, t: TreasuryToCheck, usdcMint: stri
 export type MovementToCheck = { readonly label: string; readonly signature: string; readonly account: string; readonly usdc: Micro };
 
 export async function checkMovement(rpc: Rpc, m: MovementToCheck): Promise<string[]> {
-  const tx = await rpc<Tx | null>('getTransaction', [m.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'finalized' }]);
+  const tx = await rpc<Tx | null>('getTransaction', [m.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 1, commitment: 'finalized' }]);
   if (!tx) return [`${m.signature}: transaction not found`];
   const d = deltaOf(tx, m.account);
   return d === m.usdc ? [] : [`${m.label} ${m.signature}: chain says ${d ?? 'account not in the transaction'} micro-USDC, data says ${m.usdc}`];

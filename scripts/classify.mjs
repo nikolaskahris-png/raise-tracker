@@ -113,7 +113,10 @@ export function makeClassifier({ rpc, proposals, adminVoteWindowS }) {
     }
     return out.reverse(); // oldest first
   }
-  const getTx = sig => rpc('getTransaction', [sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]);
+  // 1, not 0: since 15 Sep 2026 mainnet carries v1 transactions, and a node answers error -32015 for one unless the caller
+  // says it can read version 1. It is a ceiling: legacy and v0 transactions come back as before. A v1 message lists every
+  // account inline (no lookup tables), so keysOf reads it unchanged. https://solana.com/upgrades/larger-transaction-sizes
+  const getTx = sig => rpc('getTransaction', [sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
 
   const approvalCache = new Map();
   async function approvalOf(proposal) {

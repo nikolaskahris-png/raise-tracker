@@ -148,3 +148,24 @@ test('the stored limit changes cover both approval paths and a removal', () => {
   const all = Object.values(limits).map((x) => x.expect).join(' ');
   for (const s of ['|admin|set|', '|proposal|set|', '|admin|removed||']) assert.ok(all.includes(s), s);
 });
+
+// 25 Dec 2026: one v1 transaction in PREDICT's treasury answered -32015 ("Transaction version (1) is not supported") and the
+// site was not published for two days. Every read of a transaction must accept version 1.
+test('every getTransaction call accepts version 1 transactions', async () => {
+  for (const f of ['../classify.mjs', '../../site/src/chain-check.ts']) {
+    const calls = readFileSync(new URL(f, import.meta.url), 'utf8').split('\n').filter((l) => /rpc(<[^(]*>)?\('getTransaction'/.test(l));
+    assert.ok(calls.length > 0, f);
+    for (const l of calls) assert.match(l, /maxSupportedTransactionVersion: 1\b/, `${f}: ${l.trim()}`);
+  }
+});
+
+test('a v1 transaction (every account inline, no lookup tables) is classified like any other', async () => {
+  const c = cases.find((x) => x.expect === 'team_budget'), k = classifier();
+  const tx = await k.getTx(c.signature);
+  const want = k.flowColumns(await k.classify({ tx, ata: c.ata, multisig: c.multisig, dao: c.dao }), tx, c.signature);
+  const v1 = structuredClone(tx);
+  v1.version = 1;
+  delete v1.meta.loadedAddresses;
+  delete v1.transaction.message.addressTableLookups;
+  assert.deepEqual(k.flowColumns(await k.classify({ tx: v1, ata: c.ata, multisig: c.multisig, dao: c.dao }), v1, c.signature), want);
+});
