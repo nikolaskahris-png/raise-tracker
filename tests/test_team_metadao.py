@@ -8,6 +8,8 @@ import re
 import sys
 from collections import Counter
 
+import pytest
+
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "collector"))
 import facts as fx  # noqa: E402
@@ -29,6 +31,9 @@ def _site_mints():
 
 # --- registry/team.json -------------------------------------------------------------------------------------------------
 
+# live_counts: a new raise lands before anyone has read its team page by hand. The site says "Not checked yet" for it, so this is a
+# reminder to add it to registry/team.json, not a reason to stop the daily snapshot (it did, 19-26 Dec 2026: FOLIO, then SLIK).
+@pytest.mark.live_counts
 def test_every_company_on_the_site_has_an_entry_with_a_metadao_reading():
     teams, site = _teams(), _site_mints()
     missing = sorted(sym for mint, sym in site.items() if mint not in teams or "metadao" not in teams[mint])
@@ -131,6 +136,7 @@ def test_a_page_not_found_and_a_filing_not_checked():
     assert fx.team_facts("QQ", None, "p")[0]["text"].startswith("The site has not recorded this project's team yet")
 
 
+@pytest.mark.live_counts
 def test_the_real_data_gives_every_company_a_page_fact_and_the_claims_as_the_team_says():
     items = fx.company_items(fx.load_inputs())
     teams = _teams()

@@ -69,6 +69,9 @@ def test_decode_proposal_prefix_synthetic_and_draft():
         decode_proposal_prefix(b"\0" * 757)
 
 
+# live_counts: the scan can write a movement of a proposal newer than the last snapshot's proposals file. As a gate BEFORE the
+# collection, this test then stopped the very run that would have fetched that proposal. It runs after the collection instead.
+@pytest.mark.live_counts
 def test_real_proposals_decode_and_match_the_numbers_in_treasury_flows():
     """Real data in this repo: every stored Proposal account decodes, and the number our classifier recorded in decision_ref
     (written by scripts/classify.mjs) is the number the Python decoder reads from the same account."""
