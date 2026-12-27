@@ -1,0 +1,38 @@
+{
+ "all_ok": true,
+ "seconds_total": 336.2,
+ "started_utc": "2026-12-26T23:59:50.200916+00:00",
+ "steps": {
+  "futarchy": {
+   "daos": 104,
+   "decode_errors": 0,
+   "proposals_raw": 200,
+   "seconds": 1.4,
+   "status": "ok"
+  },
+  "github": {
+   "owners": 14,
+   "seconds": 73.1,
+   "status": "ok",
+   "unverified": 0
+  },
+  "launches": {
+   "by_version": {
+    "v0.5": 7,
+    "v0.6": 41,
+    "v0.7": 185,
+    "v0.8": 0
+   },
+   "launches_raw": 233,
+   "seconds": 2.3,
+   "status": "ok"
+  },
+  "treasuries": {
+   "seconds": 259.4,
+   "status": "ok",
+   "unverified": 0,
+   "vaults": 104
+  }
+ },
+ "trigger": "workflow_dispatch"
+}
