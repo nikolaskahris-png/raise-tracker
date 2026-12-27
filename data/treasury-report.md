@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-27T12:07:11.646Z
+# Treasury report — 2026-12-27T17:51:29.587Z
 
-Read raises.json sha256: f9777b7bf5d0b7e205d9b20cb49c3a60129c6629841184a502334f9bbee9e9b7, from the scan at slot 486584929
+Read raises.json sha256: 575dc0b05ac94980b1be26a88792fe91be137e9028fc63da397e874bef83d5da, from the scan at slot 486680498
 
-Treasuries: 34 of 37. RPC calls: 6807.
+Treasuries: 34 of 37. RPC calls: 6810.
 Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 201 (decode errors: 0)
@@ -39,7 +39,7 @@ Futarchy proposals indexed: 201 (decode errors: 0)
 - RNGR: drew 500000 over 12 period(s) of 250000/month at launch (allowed 3000000); limit now 250000.00 Month; changed: no; largest 30-day draw 250000
 - FUTARDIO: drew 450 over 10 period(s) of 2500/month at launch (allowed 25000); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
 - SUPER: drew 39998 over 10 period(s) of 5000/month at launch (allowed 50000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
-- P2P: drew 1575000 over 9 period(s) of 175000/month at launch (allowed 1575000); limit now 175000.00 Month; changed: no; largest 30-day draw 350000
+- P2P: drew 1575000 over 10 period(s) of 175000/month at launch (allowed 1750000); limit now 175000.00 Month; changed: no; largest 30-day draw 350000
 - RAWR: drew 60000 over 8 period(s) of 8000/month at launch (allowed 64000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
 - GSIM: drew 32200 over 7 period(s) of 4600/month at launch (allowed 32200); limit now 4600.00 Month; changed: no; largest 30-day draw 9200
 - ARL: drew 8000 over 7 period(s) of 1650/month at launch (allowed 11550); limit now 1650.00 Month; changed: no; largest 30-day draw 3300

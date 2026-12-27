@@ -2465,37 +2465,43 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01SNSFpgYuAWYJFRKgUqM2ub",
+   "batch_id": "msgbatch_01W4RPgjQPyV8pr5axYVKSPp",
    "error": null,
-   "hash": "cf2dc4a212f79d7bbeeab43df9788e886cbbc45465eae01cfbba5a4d6c07c0ec",
+   "hash": "ea2e4258aa87eed596a01c967d02717aca495fb4693b4c72946cdbdb86cb8523",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "LASO.team",
-       "LASO.team_page"
+       "LASO.team_budget"
       ],
-      "text": "Which people besides Hunter Monk and Daniel Kelly are on the team, given the company page names no people?"
+      "text": "Which proposal or approval authorised the team's draw of $354,999.00 through its spending limit?"
      },
      {
       "facts": [
-       "LASO-1.done"
+       "LASO.treasury"
       ],
-      "text": "What was the transfer or spending that LASO-1 covered, given its instructions contain no transfer?"
+      "text": "How is the treasury of $592,592.65 USDC being used or planned to be used?"
      },
      {
       "facts": [
+       "LASO.team"
+      ],
+      "text": "Who is Daniel Kelly, and can the team explain what Marketing and UX work he does?"
+     },
+     {
+      "facts": [
+       "LASO.releases",
        "LASO.code"
       ],
-      "text": "Can the team explain what the 399 commits in the last 6 months were for?"
+      "text": "Can the team explain why no GitHub releases were published since the raise, given 399 commits in the last 6 months?"
      },
      {
       "facts": [
-       "LASO.releases"
+       "LASO.limit_now"
       ],
-      "text": "What is the purpose of the 0 GitHub releases published since the raise?"
+      "text": "What is the team's plan for the monthly spending limit of $68,333.00?"
      }
     ],
     "report": [
@@ -2509,7 +2515,7 @@
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $592,592.51 USDC."
+      "text": "The DAO treasury held $592,592.65 USDC."
      },
      {
       "facts": [
@@ -2521,14 +2527,16 @@
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "The spending limit now allows $68,333.00 per month, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
+      "text": "The spending limit now allows $68,333.00 per month, against $50,000.00 at launch, and it was last set on 30 September 2026 by a proposal that passed a market vote."
      },
      {
       "facts": [
        "LASO.code",
-       "LASO.releases"
+       "LASO.releases",
+       "LASO.proposals",
+       "LASO-1.done"
       ],
-      "text": "The public GitHub code (LasoFinance) shows 399 commits in the last 6 months, with the last commit on 2026-12-26, and 0 GitHub releases were published since the raise."
+      "text": "Public code on GitHub (LasoFinance) shows 399 commits in the last 6 months, with the last commit on 2026-12-26, and 0 GitHub releases were published since the raise; 1 proposal was launched for trading and it passed, and its instructions contain no transfer."
      }
     ]
    },
@@ -2549,14 +2557,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 677,
+    "output_tokens": 759,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-27T12:08:50+00:00"
+   "written_utc": "2026-12-27T17:53:37+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_01SNSFpgYuAWYJFRKgUqM2ub",
@@ -2744,18 +2752,18 @@
    "written_utc": "2026-12-15T09:19:16+00:00"
   },
   "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": {
-   "batch_id": "msgbatch_01SNSFpgYuAWYJFRKgUqM2ub",
+   "batch_id": "msgbatch_01W4RPgjQPyV8pr5axYVKSPp",
    "error": null,
-   "hash": "2b6fd547824fafc3ec7b9cf04bfa146f91de79866d26876505529047be4555f1",
+   "hash": "891b9d47fd83d93a5467e1fb846ce9b3ec0060fc9abe9b830112b51877fd611c",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
-       "P2P.team_budget"
+       "P2P-1.done"
       ],
-      "text": "Can the team explain how the $1,575,000.00 drawn through the spending limit was used across the team?"
+      "text": "Which entity or account received the 500,000.00 USDC paid out by proposal P2P-1?"
      }
     ],
     "report": [
@@ -2763,14 +2771,14 @@
       "facts": [
        "P2P.raise"
       ],
-      "text": "P2P Protocol (P2P) raised $6,000,000.00 on the MetaDAO launchpad after investors committed $7,155,515.00, with the raise completing on 2026-04-01."
+      "text": "P2P Protocol (P2P) raised $6,000,000.00 on the MetaDAO launchpad, with investors committing $7,155,515.00, and the raise completed on 2026-04-01."
      },
      {
       "facts": [
        "P2P.treasury",
        "P2P.team_budget"
       ],
-      "text": "The DAO treasury held $2,809,947.89 USDC, and the team drew $1,575,000.00 through its spending limit, which is 100.0% of the $1,575,000.00 the launch budget allowed for the months started so far."
+      "text": "The DAO treasury held $2,809,947.89 USDC, and the team drew $1,575,000.00 through its spending limit, which is 90.0% of the $1,750,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -2790,7 +2798,7 @@
        "P2P.proposals",
        "P2P-1.done"
       ],
-      "text": "One proposal was launched for trading and it Passed; P2P-1 transfers 500,000.00 USDC and was paid as asked, with the linked treasury movement matching the amount and recipient."
+      "text": "1 proposal was launched for trading and it Passed; P2P-1 transfers 500,000.00 USDC and is marked done, with the linked treasury movement matching the same amount and recipient."
      }
     ]
    },
@@ -2799,22 +2807,22 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names Sheldon (CEO and Co-founder), Bytes (CTO and Co-founder), Gitchad (Co-CEO) and Donkey (COO), while its metadao.fi page also names Notyourattorney (CCO) and ThatWeb3lawyer (CFO)."
+     "text": "The team's Blockworks filing names Sheldon, Bytes, Gitchad and Donkey, while the metadao.fi company page, read on 12 December 2026, also names Notyourattorney and ThatWeb3lawyer."
     },
     {
-     "part": "questions[0]",
-     "reason": "contains a URL or domain",
-     "text": "Which monthly revenue or volume figures from the metadao.fi company page can the team support with audited accounts?"
+     "part": "questions[1]",
+     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
+     "text": "Can the team explain how the 765 commits and 18 releases relate to the product figures listed on its company page?"
     },
     {
      "part": "questions[2]",
-     "reason": "contains a URL or domain",
-     "text": "Who among the named team members holds the CFO and CCO roles listed on the metadao.fi page, and what are their backgrounds?"
+     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
+     "text": "How were the past investors Multicoin Capital, Coinbase Ventures, Alliance DAO and Reclaim Protocol amounts verified?"
     },
     {
      "part": "questions[3]",
-     "reason": "asks about \"roadmap\", which no fact it cites mentions",
-     "text": "When will the team publish a roadmap for the next proposals after P2P-1?"
+     "reason": "asks about \"audit\", which no fact it cites mentions",
+     "text": "What is the audit status of the public code on the p2pdotme GitHub repositories?"
     }
    ],
    "usage": {
@@ -2825,15 +2833,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3653,
-    "output_tokens": 836,
+    "input_tokens": 3684,
+    "output_tokens": 776,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-27T12:08:50+00:00"
+   "written_utc": "2026-12-27T17:53:37+00:00"
   },
   "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta": {
    "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
