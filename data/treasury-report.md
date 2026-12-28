@@ -1,14 +1,14 @@
-# Treasury report — 2026-12-28T14:32:35.740Z
+# Treasury report — 2026-12-28T22:02:38.025Z
 
-Read raises.json sha256: f73d191824df79037d256d04ca0bd96c3473d3c9c3ac3daf1b1792d39d0a8d54, from the scan at slot 487024585
+Read raises.json sha256: f3618a6703c9b7c667d05fa7be06ab787423e3dd72bdc3a4f44b02a6cf5ed699, from the scan at slot 487149314
 
-Treasuries: 34 of 37. RPC calls: 7061.
+Treasuries: 34 of 37. RPC calls: 7065.
 Reconciled (history sums exactly to today's balance): 34/34
 
-Futarchy proposals indexed: 201 (decode errors: 0)
+Futarchy proposals indexed: 202 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 10036162
+- team_budget: 10051162
 - market_approved (linked proposal Passed): 12496168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
@@ -46,7 +46,7 @@ Futarchy proposals indexed: 201 (decode errors: 0)
 - LASO: drew 354999 over 6 period(s) of 50000/month at launch (allowed 300000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
 - CRED: drew 1250000 over 6 period(s) of 250000/month at launch (allowed 1500000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
 - CARS: drew 220000 over 6 period(s) of 40000/month at launch (allowed 240000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
-- ORDR: drew 75000 over 5 period(s) of 15000/month at launch (allowed 75000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
+- ORDR: drew 90000 over 6 period(s) of 15000/month at launch (allowed 90000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
 - KIMIA: drew 48000 over 5 period(s) of 9600/month at launch (allowed 48000); limit now 9600.00 Month; changed: no; largest 30-day draw 19200
 - LFOWN: drew 118 over 4 period(s) of 1/month at launch (allowed 4); limit now 58.71 Month; changed: yes (by 2026-10-08T14:01:27.000Z|2q2oB5bgfnoKn3iVefcah6scSdCwEfDdD5rEZQGVdPXM81uBnDD45z78dWkMFUZXu3oHNoBi3hSfudYJ4qqBmmDe|proposal|set|58.710000|Month); largest 30-day draw 59
 - NECTAR: drew 40000 over 4 period(s) of 10000/month at launch (allowed 40000); limit now 10000.00 Month; changed: no; largest 30-day draw 20000
@@ -69,7 +69,7 @@ Futarchy proposals indexed: 201 (decode errors: 0)
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 368
+- squads:SpendingLimitUse: 369
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
@@ -121,6 +121,6 @@ Futarchy proposals indexed: 201 (decode errors: 0)
 - futarchy:SpotSwap: 1
 
 ## Problems: 3
-- BASKET: treasury USDC account mismatch (account CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje now owned by 88vFujujBVAeTQKF9qKQohfnfmeh2mngawvgoNfGMVyC, holds 4058.667684 USDC; owner changed 2026-12-22T14:37:00.000Z in 2PnWDDPagwVoUPC1sNXpr7CBy21ifcNes2bXpGEybSWT4pm8ktL7gMasnKZ9N6jZ4sY5fnEXTrLmu2awspidpaVP via VaultTransactionExecute+WithdrawLiquidity+RemoveAllLiquidity+ClaimPositionFee)
+- BASKET: treasury USDC account mismatch (account CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje now owned by 88vFujujBVAeTQKF9qKQohfnfmeh2mngawvgoNfGMVyC, holds 0.000000 USDC; owner changed 2026-12-22T14:37:00.000Z in 2PnWDDPagwVoUPC1sNXpr7CBy21ifcNes2bXpGEybSWT4pm8ktL7gMasnKZ9N6jZ4sY5fnEXTrLmu2awspidpaVP via VaultTransactionExecute+WithdrawLiquidity+RemoveAllLiquidity+ClaimPositionFee)
 - ACCRUE: treasury USDC account mismatch (account HWiQ29jqE9VqsjAX4DCJawH8idz7bewbCLJbicEEo9Dg now owned by BVZJTpa7bJRbEzdBM2M2T4ZqZyoHbntHBVjgrNyYS9Ss, holds 0.000000 USDC; owner changed 2026-11-12T20:34:03.000Z in 4TfVvyzwC9CdPkDmNyUMnfDo2EGSovmtjdMAPTPd2bzbVBqgv1K3eGReKEBBdkJNCqp6NmddJZ6meyLuFdogHreL via VaultTransactionExecute+WithdrawLiquidity)
 - TSET: treasury USDC account mismatch (account G9LEB5YfRkvV65BVo3ykqyRrvejAvTEP59P4SgEPLmfS now owned by F55oyPK49nBhXJX1XR3iKasbfHLc2sqcCeLhypqU2ZqQ, holds 0.000000 USDC; owner changed 2026-11-12T20:34:01.000Z in 51Ud4HUjvmBdiMB1HeDp4qxp9L7UarCz9JDS4oBuA5mMeioaRNP6Bqmce3BXufC42CWKTwqeUBV3Tr6m2gurn25k via VaultTransactionExecute+WithdrawLiquidity)

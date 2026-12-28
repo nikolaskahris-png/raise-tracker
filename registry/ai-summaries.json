@@ -851,9 +851,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta": {
-   "batch_id": "msgbatch_01Mj2tNTapSuLTZB8ggPza5c",
+   "batch_id": "msgbatch_01SxostmMJDtGkKmAEefp7Fi",
    "error": null,
-   "hash": "7b83ae0faf420db01456fc958d581245776f66e4bcef155b658a6e814a577fe7",
+   "hash": "33d630afce95d69e878da9c167e5bb9a7982b577e99ed640ff2cced419abaf70",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -862,31 +862,25 @@
       "facts": [
        "ARL.team_page"
       ],
-      "text": "Who are the people on the Areal Finance team, given that the company page names no people?"
-     },
-     {
-      "facts": [
-       "ARL.team_budget"
-      ],
-      "text": "What did the team spend the $8,000.00 drawn through its spending limit on?"
-     },
-     {
-      "facts": [
-       "ARL-3.done"
-      ],
-      "text": "Which instructions did ARL-3 contain, and why was a transfer of 10,000,000.00 ARL proposed?"
+      "text": "Who are the people on the team behind Areal Finance?"
      },
      {
       "facts": [
        "ARL.releases"
       ],
-      "text": "Can the team explain why no GitHub releases have been published since the raise?"
+      "text": "What GitHub releases has the team published since the raise?"
      },
      {
       "facts": [
-       "ARL.code"
+       "ARL-6.done"
       ],
-      "text": "What is the planned next step for the code after the last commit on 2026-10-09?"
+      "text": "Which recipient received the 14,000.00 USDC paid under ARL-6?"
+     },
+     {
+      "facts": [
+       "ARL-7.done"
+      ],
+      "text": "Can the team explain what the 0.00 SOL transfer in ARL-7 is for?"
      }
     ],
     "report": [
@@ -894,7 +888,7 @@
       "facts": [
        "ARL.raise"
       ],
-      "text": "Areal Finance (ARL) raised $10,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $10,010.00 against a $10,000.00 minimum, completed on 2026-06-24."
+      "text": "Areal Finance (ARL) raised $10,000.00 on the MetaDAO launchpad, with investors committing $10,010.00 and the raise completing on 2026-06-24."
      },
      {
       "facts": [
@@ -912,7 +906,7 @@
       "facts": [
        "ARL.limit_same"
       ],
-      "text": "The spending limit allows $1,650.00 a month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set: $1,650.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -923,7 +917,7 @@
        "ARL-3.done",
        "ARL-4.done"
       ],
-      "text": "5 proposals were launched for trading: 4 Failed and 1 Passed; ARL-6 (Passed) paid 14,000.00 USDC as asked to the same recipient, while ARL-1, ARL-2, ARL-3 and ARL-4 failed with no treasury movement linked to them."
+      "text": "Of 6 proposals launched for trading, 4 Failed, 1 Passed and 1 Pending; ARL-6 passed and paid 14,000.00 USDC as asked, while ARL-1, ARL-2, ARL-3 and ARL-4 failed with no treasury movement linked to them."
      }
     ]
    },
@@ -932,7 +926,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people, and public GitHub code (ArealFinance) shows 11 commits in the last 6 months with the last commit on 2026-10-09, while 0 GitHub releases were published since the raise."
+     "text": "The team's company page on metadao.fi, read on 12 December 2026, names no people, and the public GitHub code (ArealFinance) shows 11 commits in the last 6 months with the last commit on 2026-10-09."
     }
    ],
    "usage": {
@@ -943,15 +937,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3337,
-    "output_tokens": 795,
+    "input_tokens": 3474,
+    "output_tokens": 690,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-21T20:48:25+00:00"
+   "written_utc": "2026-12-28T22:05:14+00:00"
   },
   "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -1905,9 +1899,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta": {
-   "batch_id": "msgbatch_015Sd5gxa81wDTFwz91SA7L4",
+   "batch_id": "msgbatch_01SxostmMJDtGkKmAEefp7Fi",
    "error": null,
-   "hash": "1c347ee69f6c7ad3607e252151770fc9a8bd09b1b808d5c0b8e84fbddbf3dd32",
+   "hash": "864b928e5aff31d92671eb48eb5fa1dceb95f895ff986069b48b370ab53a5ae0",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -1916,20 +1910,19 @@
       "facts": [
        "ORDR.code"
       ],
-      "text": "Which code repositories does the team plan to make public, given the filing says its code is private?"
-     },
-     {
-      "facts": [
-       "ORDR.treasury",
-       "ORDR-1.done"
-      ],
-      "text": "Can the team explain how the $45,000.00 USDC treasury balance is planned to be used after ORDR-1 failed?"
+      "text": "Which parts of the team's code are kept private, and when will any of it be published?"
      },
      {
       "facts": [
        "ORDR.team_budget"
       ],
-      "text": "What has the team spent the $75,000.00 drawn through its spending limit on?"
+      "text": "What were the $90,000.00 drawn from the spending limit used for?"
+     },
+     {
+      "facts": [
+       "ORDR-1.done"
+      ],
+      "text": "Can the team explain what the $45,000.00 USDC in ORDR-1 was meant to fund?"
      }
     ],
     "report": [
@@ -1937,39 +1930,39 @@
       "facts": [
        "ORDR.raise"
       ],
-      "text": "ORDR (ORDR) raised $150,000.00 on the MetaDAO launchpad (permissionless track) with investors committing $9,286,571.00, and the raise completed on 2026-07-31."
+      "text": "ORDR (ORDR) raised $150,000.00 on the MetaDAO launchpad (permissionless track) and the raise completed on 2026-07-31, with investors committing $9,286,571.00."
      },
      {
       "facts": [
        "ORDR.treasury"
       ],
-      "text": "The DAO treasury held $45,000.00 USDC."
+      "text": "The DAO treasury held $30,000.00 USDC."
      },
      {
       "facts": [
        "ORDR.team_budget"
       ],
-      "text": "The team drew $75,000.00 through its spending limit, which is 100.0% of the $75,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $90,000.00 through its spending limit, which is 100.0% of the $90,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "ORDR.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set, $15,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows the same monthly amount the launch budget set: $15,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
        "ORDR.team",
        "ORDR.code"
       ],
-      "text": "The team's Blockworks filing names Vinaya Prasad R (CEO & Co-Founder), Avhi Mazumder (CTO & Co-Founder), Manoj Dasari (CIO & Co-Founder) and Arjun Cheviri (COO & Co-Founder), and the filing says the code is private."
+      "text": "The team's own Blockworks filing names Vinaya Prasad R (CEO & Co-Founder), Avhi Mazumder (CTO & Co-Founder), Manoj Dasari (CIO & Co-Founder) and Arjun Cheviri (COO & Co-Founder), and the filing says its code is private."
      },
      {
       "facts": [
        "ORDR.proposals",
        "ORDR-1.done"
       ],
-      "text": "1 proposal was launched for trading, ORDR-1, which Failed; its instructions transfer 45,000.00 USDC and no treasury movement is linked to it."
+      "text": "1 proposal was launched for trading and it Failed; ORDR-1 would have transferred 45,000.00 USDC, and no treasury movement is linked to it."
      }
     ]
    },
@@ -1978,7 +1971,7 @@
     {
      "part": "questions[1]",
      "reason": "contains a URL or domain",
-     "text": "Who are the team members named on the metadao.fi company page, and do they match the Blockworks filing names?"
+     "text": "Who are the team members named on the metadao.fi company page, and do they match the Blockworks filing?"
     }
    ],
    "usage": {
@@ -1990,14 +1983,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3318,
-    "output_tokens": 715,
+    "output_tokens": 693,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-19T20:52:51+00:00"
+   "written_utc": "2026-12-28T22:05:14+00:00"
   },
   "FoLiouEEwAbCRfjTwmVMCYD5Q6cpVHeGfh2gLZXMmeta": {
    "batch_id": "msgbatch_01QU2oD562z63C6SiRHUM6d4",
@@ -3985,6 +3978,41 @@
     "speed": "standard"
    },
    "written_utc": "2026-12-19T20:52:51+00:00"
+  },
+  "ARL-7": {
+   "batch_id": "msgbatch_01SxostmMJDtGkKmAEefp7Fi",
+   "error": null,
+   "hash": "ab87be15c1d6804fe9d003fbfffd368d17f397120bcce516987ea96c896c12dc",
+   "model": "claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "output": {
+    "line": {
+     "facts": [
+      "ARL-7.ask"
+     ],
+     "text": "ARL-7 asks the DAO to transfer 0.00 SOL to the owner DeVT9FCSEgQNCsdKKh3s1tXyvoGt6PPyCvgEKiXWYWZm if it passes."
+    },
+    "memo_quote": null
+   },
+   "prompt_version": "g5g-2026-12-11",
+   "rejected": [],
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1386,
+    "output_tokens": 113,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "batch",
+    "speed": "standard"
+   },
+   "written_utc": "2026-12-28T22:05:14+00:00"
   },
   "AVICI-1": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
