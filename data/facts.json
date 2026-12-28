@@ -19,7 +19,7 @@
    "done_usdc": "",
    "done_signatures": [],
    "memo": null,
-   "hash": "8a3549141c0ba368d203e5694f56fce60a493316cd4f39523a22f296a4faca2b",
+   "hash": "9fb425c9993df24205993114047144e95100f01407920bc1f99a777d3cb43588",
    "facts": [
     {
      "id": "7GjDNRzY-1.state",
@@ -35,14 +35,13 @@
     {
      "id": "7GjDNRzY-1.ask",
      "kind": "ask",
-     "text": "If 7GjDNRzY-1 passes, its instructions transfer 6.33 USDC from the DAO to the owner HeivpfCmDQ2xa4A4Nt4uGkimy5mzogDgfi4XrnEDrqdY.",
+     "text": "If 7GjDNRzY-1 passes, its instructions transfer 6.33 USDC from the DAO (the owner of the receiving account was not read).",
      "display_values": [
       "6.33 USDC",
       "6.33",
       "$6.33",
       "$6",
       "USDC",
-      "HeivpfCmDQ2xa4A4Nt4uGkimy5mzogDgfi4XrnEDrqdY",
       "7GjDNRzY-1"
      ],
      "url": "https://explorer.solana.com/address/C65tkWma5xbDt1r5JyrSib4UHeyhikcVp4pUPAzvikAj",
@@ -7285,7 +7284,7 @@
    "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
    "symbol": "UMBRA",
    "name": "Umbra",
-   "hash": "839c1e53d35aeba96cefe4603ebd493ec01f3a5e5e8aa9dca919c01de000d795",
+   "hash": "590cec7b435ae16dddd788f848a03747c5c95af8530a2f6739e34e229df2e92a",
    "facts": [
     {
      "id": "UMBRA.raise",
@@ -7314,11 +7313,11 @@
     {
      "id": "UMBRA.treasury",
      "kind": "treasury",
-     "text": "The DAO treasury held $589,408.41 USDC.",
+     "text": "The DAO treasury held $489,408.41 USDC.",
      "display_values": [
-      "$589,408.41",
-      "$589,408",
-      "$589.4K",
+      "$489,408.41",
+      "$489,408",
+      "$489.4K",
       "USDC",
       "UMBRA"
      ],
@@ -7328,10 +7327,10 @@
     {
      "id": "UMBRA.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486834892, 14.57 months after the raise.",
+     "text": "That balance was read at slot 487024603, 14.59 months after the raise.",
      "display_values": [
-      "486834892",
-      "14.57",
+      "487024603",
+      "14.59",
       "UMBRA"
      ],
      "url": "https://explorer.solana.com/address/43GopUATK1nhWwmj1cm2mN1TocvaxdXgKg8VD64ZtviR",
@@ -7340,13 +7339,13 @@
     {
      "id": "UMBRA.team_budget",
      "kind": "budget",
-     "text": "The team drew $1,363,531.00 through its spending limit; that is 266.6% of the $511,365.00 the launch budget allowed for the months started so far.",
+     "text": "The team drew $1,463,531.00 through its spending limit; that is 286.2% of the $511,365.00 the launch budget allowed for the months started so far.",
      "display_values": [
-      "$1,363,531.00",
-      "$1,363,531",
-      "$1.36M",
-      "266.6%",
-      "267%",
+      "$1,463,531.00",
+      "$1,463,531",
+      "$1.46M",
+      "286.2%",
+      "286%",
       "$511,365.00",
       "$511,365",
       "$511.4K",
@@ -7405,14 +7404,14 @@
     {
      "id": "UMBRA.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.2071 and the pool held $498,477.08 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.2065 and the pool held $497,805.52 USDC.",
      "display_values": [
-      "$0.2071",
+      "$0.2065",
       "$0.21",
-      "0.2071 USDC",
-      "$498,477.08",
-      "$498,477",
-      "$498.5K",
+      "0.2065 USDC",
+      "$497,805.52",
+      "$497,806",
+      "$497.8K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -7718,10 +7717,10 @@
     {
      "id": "AVICI.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486836019, 14.31 months after the raise.",
+     "text": "That balance was read at slot 487025743, 14.32 months after the raise.",
      "display_values": [
-      "486836019",
-      "14.31",
+      "487025743",
+      "14.32",
       "AVICI"
      ],
      "url": "https://explorer.solana.com/address/4e7mRSZZHtG86YMG6N5yv8uTJgDEXV4uJKUMAoxjgm4B",
@@ -7761,14 +7760,14 @@
     {
      "id": "AVICI.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.1864 and the pool held $510,902.16 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.1808 and the pool held $503,180.46 USDC.",
      "display_values": [
-      "$0.1864",
-      "$0.19",
-      "0.1864 USDC",
-      "$510,902.16",
-      "$510,902",
-      "$510.9K",
+      "$0.1808",
+      "$0.18",
+      "0.1808 USDC",
+      "$503,180.46",
+      "$503,180",
+      "$503.2K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -7862,7 +7861,7 @@
    "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
    "symbol": "LOYAL",
    "name": "Loyal",
-   "hash": "c685cc2606e9e834d999ec25affcf327d343a685bffb7f038f14527524f6dc05",
+   "hash": "4fe4d10e2fe6a696a13b1aca543388fa1ca166fa33ab3754c54c359c8280670f",
    "facts": [
     {
      "id": "LOYAL.raise",
@@ -7904,10 +7903,10 @@
     {
      "id": "LOYAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486836076, 14.17 months after the raise.",
+     "text": "That balance was read at slot 487025793, 14.18 months after the raise.",
      "display_values": [
-      "486836076",
-      "14.17",
+      "487025793",
+      "14.18",
       "LOYAL"
      ],
      "url": "https://explorer.solana.com/address/FujHwQAccqyq4yCLYBZ9v2XxvDN3bLckB21iH3LSNhyW",
@@ -7975,13 +7974,13 @@
     {
      "id": "LOYAL.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0286 and the pool held $42,261.52 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0286 and the pool held $42,261.41 USDC.",
      "display_values": [
       "$0.0286",
       "$0.03",
       "0.0286 USDC",
-      "$42,261.52",
-      "$42,262",
+      "$42,261.41",
+      "$42,261",
       "$42.3K",
       "2026-12-28",
       "28 December 2026",
@@ -8023,13 +8022,13 @@
     {
      "id": "LOYAL.code",
      "kind": "code",
-     "text": "Public code on GitHub (loyal-labs): 2709 commits in the last 6 months read; the last commit was on 2026-12-25.",
+     "text": "Public code on GitHub (loyal-labs): 2712 commits in the last 6 months read; the last commit was on 2026-12-27.",
      "display_values": [
       "loyal-labs",
-      "2709",
+      "2712",
       "6",
-      "2026-12-25",
-      "25 December 2026",
+      "2026-12-27",
+      "27 December 2026",
       "December 2026",
       "LOYAL"
      ],
@@ -8170,10 +8169,10 @@
     {
      "id": "ZKFG.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486836178, 14.12 months after the raise.",
+     "text": "That balance was read at slot 487025894, 14.14 months after the raise.",
      "display_values": [
-      "486836178",
-      "14.12",
+      "487025894",
+      "14.14",
       "ZKFG"
      ],
      "url": "https://explorer.solana.com/address/964VGXgMGmmFC4LSmyDZpq9Kfr814jafazXNxcrM9ReW",
@@ -8466,10 +8465,10 @@
     {
      "id": "PAYS.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486838340, 14.01 months after the raise.",
+     "text": "That balance was read at slot 487028077, 14.02 months after the raise.",
      "display_values": [
-      "486838340",
-      "14.01",
+      "487028077",
+      "14.02",
       "PAYS"
      ],
      "url": "https://explorer.solana.com/address/Fh6vP8zYdheJk9BdTTkSv879pBQFPZD25JctuYC83Nyt",
@@ -8684,10 +8683,10 @@
     {
      "id": "SOLO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486838428, 13.28 months after the raise.",
+     "text": "That balance was read at slot 487028161, 13.30 months after the raise.",
      "display_values": [
-      "486838428",
-      "13.28",
+      "487028161",
+      "13.30",
       "SOLO"
      ],
      "url": "https://explorer.solana.com/address/5fXTMYU4CDN4giWraBoexRVarZZ9TtMrn3MhRpxCeKeR",
@@ -8741,14 +8740,14 @@
     {
      "id": "SOLO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.4204 and the pool held $927,952.72 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.4199 and the pool held $927,374.75 USDC.",
      "display_values": [
-      "$0.4204",
+      "$0.4199",
       "$0.42",
-      "0.4204 USDC",
-      "$927,952.72",
-      "$927,953",
-      "$928K",
+      "0.4199 USDC",
+      "$927,374.75",
+      "$927,375",
+      "$927.4K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -8964,10 +8963,10 @@
     {
      "id": "RNGR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486838474, 11.54 months after the raise.",
+     "text": "That balance was read at slot 487028210, 11.56 months after the raise.",
      "display_values": [
-      "486838474",
-      "11.54",
+      "487028210",
+      "11.56",
       "RNGR"
      ],
      "url": "https://explorer.solana.com/address/8Q1WPniUvGLTKordbcLsZiE5KpCvjez4REm8Px4W9bb7",
@@ -9205,10 +9204,10 @@
     {
      "id": "FUTARDIO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486839793, 9.80 months after the raise.",
+     "text": "That balance was read at slot 487029551, 9.82 months after the raise.",
      "display_values": [
-      "486839793",
-      "9.80",
+      "487029551",
+      "9.82",
       "FUTARDIO"
      ],
      "url": "https://explorer.solana.com/address/5nX4ejGFqTZTL3aLrU9QgLUwMHrZtQAPVPWXHpumRUMA",
@@ -9280,13 +9279,13 @@
     {
      "id": "FUTARDIO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0039 and the pool held $8,832.45 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0039 and the pool held $8,837.50 USDC.",
      "display_values": [
       "$0.0039",
       "$0.00",
       "0.0039 USDC",
-      "$8,832.45",
-      "$8,832",
+      "$8,837.50",
+      "$8,838",
       "$8.8K",
       "2026-12-28",
       "28 December 2026",
@@ -9482,10 +9481,10 @@
     {
      "id": "SUPER.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486839997, 9.77 months after the raise.",
+     "text": "That balance was read at slot 487029749, 9.79 months after the raise.",
      "display_values": [
-      "486839997",
-      "9.77",
+      "487029749",
+      "9.79",
       "SUPER"
      ],
      "url": "https://explorer.solana.com/address/HnWaWCP686PhVa1RM8bL6Cf7rKjHJCjUzMMc7xKxsqU9",
@@ -9645,10 +9644,10 @@
     {
      "id": "P2P.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840009, 8.89 months after the raise.",
+     "text": "That balance was read at slot 487029763, 8.90 months after the raise.",
      "display_values": [
-      "486840009",
-      "8.89",
+      "487029763",
+      "8.90",
       "P2P"
      ],
      "url": "https://explorer.solana.com/address/iXhNzbR1wJigh6e1mybgwmatkKT5F68tWYb1SjNNaEb",
@@ -9702,13 +9701,13 @@
     {
      "id": "P2P.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.3444 and the pool held $909,098.53 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.3443 and the pool held $909,082.75 USDC.",
      "display_values": [
-      "$0.3444",
+      "$0.3443",
       "$0.34",
-      "0.3444 USDC",
-      "$909,098.53",
-      "$909,099",
+      "0.3443 USDC",
+      "$909,082.75",
+      "$909,083",
       "$909.1K",
       "2026-12-28",
       "28 December 2026",
@@ -9835,7 +9834,7 @@
    "mint": "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
    "symbol": "RAWR",
    "name": "Jurassic",
-   "hash": "c7a8ab9535c9f416eb8573de1e9327de33a4d4bf255b85e110b9b2dfaf34867a",
+   "hash": "470d596a3e976fd2c78520b7b4d7c493ebfce4b9d30883e06cd7becf8adc2a3a",
    "facts": [
     {
      "id": "RAWR.raise",
@@ -9861,11 +9860,11 @@
     {
      "id": "RAWR.treasury",
      "kind": "treasury",
-     "text": "The DAO treasury held $150,217.99 USDC.",
+     "text": "The DAO treasury held $146,217.99 USDC.",
      "display_values": [
-      "$150,217.99",
-      "$150,218",
-      "$150.2K",
+      "$146,217.99",
+      "$146,218",
+      "$146.2K",
       "USDC",
       "RAWR"
      ],
@@ -9875,10 +9874,10 @@
     {
      "id": "RAWR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840040, 7.45 months after the raise.",
+     "text": "That balance was read at slot 487029791, 7.46 months after the raise.",
      "display_values": [
-      "486840040",
-      "7.45",
+      "487029791",
+      "7.46",
       "RAWR"
      ],
      "url": "https://explorer.solana.com/address/3RpZfvt2MDPL7w62RSMPk6t3kPcEXGcFUHTHMRd4oU7d",
@@ -9887,16 +9886,13 @@
     {
      "id": "RAWR.team_budget",
      "kind": "budget",
-     "text": "The team drew $60,000.00 through its spending limit; that is 93.8% of the $64,000.00 the launch budget allowed for the months started so far.",
+     "text": "The team drew $64,000.00 through its spending limit; that is 100.0% of the $64,000.00 the launch budget allowed for the months started so far.",
      "display_values": [
-      "$60,000.00",
-      "$60,000",
-      "$60K",
-      "93.8%",
-      "94%",
       "$64,000.00",
       "$64,000",
       "$64K",
+      "100.0%",
+      "100%",
       "RAWR"
      ],
      "url": "site:company/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta/",
@@ -9932,14 +9928,14 @@
     {
      "id": "RAWR.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0300 and the pool held $48,994.52 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0305 and the pool held $49,409.51 USDC.",
      "display_values": [
-      "$0.0300",
+      "$0.0305",
       "$0.03",
-      "0.0300 USDC",
-      "$48,994.52",
-      "$48,995",
-      "$49K",
+      "0.0305 USDC",
+      "$49,409.51",
+      "$49,410",
+      "$49.4K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -10086,10 +10082,10 @@
     {
      "id": "GSIM.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840071, 6.61 months after the raise.",
+     "text": "That balance was read at slot 487029824, 6.63 months after the raise.",
      "display_values": [
-      "486840071",
-      "6.61",
+      "487029824",
+      "6.63",
       "GSIM"
      ],
      "url": "https://explorer.solana.com/address/FCSLr3yz9bHtXjGjxoYV9hDHZYUpU4VNvxpVh3K3EKtF",
@@ -10234,10 +10230,10 @@
     {
      "id": "ARL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840089, 6.12 months after the raise.",
+     "text": "That balance was read at slot 487029842, 6.14 months after the raise.",
      "display_values": [
-      "486840089",
-      "6.12",
+      "487029842",
+      "6.14",
       "ARL"
      ],
      "url": "https://explorer.solana.com/address/Gz93odC2mDLKeUyfyaTocd2WAWbfToPQ4APBacpgrrRj",
@@ -10434,7 +10430,7 @@
    "mint": "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta",
    "symbol": "LASO",
    "name": "Laso Finance",
-   "hash": "37877d0c11df9db766dbf0f4b52b21b2b9ad8d4de685453cee04f445e5b03199",
+   "hash": "2c7acccf19897adc627480a48c5ef42c277bb67b0b22844401a47a4952c7c172",
    "facts": [
     {
      "id": "LASO.raise",
@@ -10477,10 +10473,10 @@
     {
      "id": "LASO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840112, 5.79 months after the raise.",
+     "text": "That balance was read at slot 487029863, 5.81 months after the raise.",
      "display_values": [
-      "486840112",
-      "5.79",
+      "487029863",
+      "5.81",
       "LASO"
      ],
      "url": "https://explorer.solana.com/address/65RTavxs9UogjpNCSoQiHn93atVxJ4cXPc7nqgKGLx1V",
@@ -10573,13 +10569,13 @@
     {
      "id": "LASO.code",
      "kind": "code",
-     "text": "Public code on GitHub (LasoFinance): 399 commits in the last 6 months read; the last commit was on 2026-12-26.",
+     "text": "Public code on GitHub (LasoFinance): 408 commits in the last 6 months read; the last commit was on 2026-12-28.",
      "display_values": [
       "LasoFinance",
-      "399",
+      "408",
       "6",
-      "2026-12-26",
-      "26 December 2026",
+      "2026-12-28",
+      "28 December 2026",
       "December 2026",
       "LASO"
      ],
@@ -10668,10 +10664,10 @@
     {
      "id": "CRED.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840469, 5.37 months after the raise.",
+     "text": "That balance was read at slot 487030221, 5.38 months after the raise.",
      "display_values": [
-      "486840469",
-      "5.37",
+      "487030221",
+      "5.38",
       "CRED"
      ],
      "url": "https://explorer.solana.com/address/461tLQmVQurKgdCHmVt8nY9CELXtzJq3EFgxgeRD4hXJ",
@@ -10725,14 +10721,14 @@
     {
      "id": "CRED.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.6572 and the pool held $1,025,408.45 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.6560 and the pool held $1,024,494.72 USDC.",
      "display_values": [
-      "$0.6572",
+      "$0.6560",
       "$0.66",
-      "0.6572 USDC",
-      "$1,025,408.45",
-      "$1,025,408",
-      "$1.03M",
+      "0.6560 USDC",
+      "$1,024,494.72",
+      "$1,024,495",
+      "$1.02M",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -10899,10 +10895,10 @@
     {
      "id": "CARS.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840495, 5.10 months after the raise.",
+     "text": "That balance was read at slot 487030247, 5.12 months after the raise.",
      "display_values": [
-      "486840495",
-      "5.10",
+      "487030247",
+      "5.12",
       "CARS"
      ],
      "url": "https://explorer.solana.com/address/Dw8o34ELfUSMLaVSVB6XLhoz21Frqva79viToMMVZ66P",
@@ -10956,14 +10952,14 @@
     {
      "id": "CARS.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.1451 and the pool held $120,452.12 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.1459 and the pool held $120,778.17 USDC.",
      "display_values": [
-      "$0.1451",
+      "$0.1459",
       "$0.15",
-      "0.1451 USDC",
-      "$120,452.12",
-      "$120,452",
-      "$120.5K",
+      "0.1459 USDC",
+      "$120,778.17",
+      "$120,778",
+      "$120.8K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -11134,10 +11130,10 @@
     {
      "id": "ORDR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840533, 4.91 months after the raise.",
+     "text": "That balance was read at slot 487030283, 4.93 months after the raise.",
      "display_values": [
-      "486840533",
-      "4.91",
+      "487030283",
+      "4.93",
       "ORDR"
      ],
      "url": "https://explorer.solana.com/address/13gvwmEVPGei7kF3ipKW9B4p61SRrs1yhJyBES5hXo9",
@@ -11174,14 +11170,14 @@
     {
      "id": "ORDR.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0041 and the pool held $15,758.89 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0042 and the pool held $15,870.63 USDC.",
      "display_values": [
-      "$0.0041",
+      "$0.0042",
       "$0.00",
-      "0.0041 USDC",
-      "$15,758.89",
-      "$15,759",
-      "$15.8K",
+      "0.0042 USDC",
+      "$15,870.63",
+      "$15,871",
+      "$15.9K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -11465,10 +11461,10 @@
     {
      "id": "KIMIA.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840651, 4.75 months after the raise.",
+     "text": "That balance was read at slot 487030403, 4.76 months after the raise.",
      "display_values": [
-      "486840651",
-      "4.75",
+      "487030403",
+      "4.76",
       "KIMIA"
      ],
      "url": "https://explorer.solana.com/address/6PkkonfbPccDaxDhJbbYE6FiiBVi6VvKoUcQUqeZQf2X",
@@ -11628,10 +11624,10 @@
     {
      "id": "LFOWN.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840663, 3.64 months after the raise.",
+     "text": "That balance was read at slot 487030423, 3.65 months after the raise.",
      "display_values": [
-      "486840663",
-      "3.64",
+      "487030423",
+      "3.65",
       "LFOWN"
      ],
      "url": "https://explorer.solana.com/address/J7WMa7anKSRQsbNU5y2Fgo4HfjSGwr7XusJGVSWSFfxD",
@@ -11829,10 +11825,10 @@
     {
      "id": "NECTAR.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840700, 3.43 months after the raise.",
+     "text": "That balance was read at slot 487030452, 3.45 months after the raise.",
      "display_values": [
-      "486840700",
-      "3.43",
+      "487030452",
+      "3.45",
       "NECTAR"
      ],
      "url": "https://explorer.solana.com/address/Dy3HpD2HuhZRYqBt5cEu43LtqdU2ZpDtnKAYG1Bk5cri",
@@ -11869,14 +11865,14 @@
     {
      "id": "NECTAR.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0067 and the pool held $19,383.57 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0073 and the pool held $20,280.46 USDC.",
      "display_values": [
-      "$0.0067",
+      "$0.0073",
       "$0.01",
-      "0.0067 USDC",
-      "$19,383.57",
-      "$19,384",
-      "$19.4K",
+      "0.0073 USDC",
+      "$20,280.46",
+      "$20,280",
+      "$20.3K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -12221,10 +12217,10 @@
     {
      "id": "PREDICT.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840729, 3.17 months after the raise.",
+     "text": "That balance was read at slot 487030486, 3.18 months after the raise.",
      "display_values": [
-      "486840729",
-      "3.17",
+      "487030486",
+      "3.18",
       "PREDICT"
      ],
      "url": "https://explorer.solana.com/address/HdLPMNJ9M65hzrDbzAyeBZAuLz95fq61C9xUCRv65QN6",
@@ -12439,10 +12435,10 @@
     {
      "id": "GANG.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840772, 2.54 months after the raise.",
+     "text": "That balance was read at slot 487030531, 2.56 months after the raise.",
      "display_values": [
-      "486840772",
-      "2.54",
+      "487030531",
+      "2.56",
       "GANG"
      ],
      "url": "https://explorer.solana.com/address/B9fLzGEPUyEoomMEz5PpLP9n2dbodiuJiwrH9deNHDjM",
@@ -12479,14 +12475,14 @@
     {
      "id": "GANG.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0217 and the pool held $72,180.99 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0217 and the pool held $72,141.45 USDC.",
      "display_values": [
       "$0.0217",
       "$0.02",
       "0.0217 USDC",
-      "$72,180.99",
-      "$72,181",
-      "$72.2K",
+      "$72,141.45",
+      "$72,141",
+      "$72.1K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -12608,10 +12604,10 @@
     {
      "id": "KREW.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840785, 2.48 months after the raise.",
+     "text": "That balance was read at slot 487030537, 2.49 months after the raise.",
      "display_values": [
-      "486840785",
-      "2.48",
+      "487030537",
+      "2.49",
       "KREW"
      ],
      "url": "https://explorer.solana.com/address/5qJtcjiHbstwK4o5ubBwDvNDWRibkKeU6qkx3QSKadg1",
@@ -12774,10 +12770,10 @@
     {
      "id": "ORENDAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840797, 2.11 months after the raise.",
+     "text": "That balance was read at slot 487030556, 2.12 months after the raise.",
      "display_values": [
-      "486840797",
-      "2.11",
+      "487030556",
+      "2.12",
       "ORENDAL"
      ],
      "url": "https://explorer.solana.com/address/6MrNJCcKxgaA6kSwhkMwWDZFrbGACNDgZqXQTKkN8xs9",
@@ -12946,10 +12942,10 @@
     {
      "id": "DRAWUP.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840812, 2.25 months after the raise.",
+     "text": "That balance was read at slot 487030563, 2.27 months after the raise.",
      "display_values": [
-      "486840812",
-      "2.25",
+      "487030563",
+      "2.27",
       "DRAWUP"
      ],
      "url": "https://explorer.solana.com/address/2pXDjVYQD1wXyZHc48imA5oQYcWQQjNuS9s7igr2KPuQ",
@@ -13116,10 +13112,10 @@
     {
      "id": "POKER.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840817, 2.12 months after the raise.",
+     "text": "That balance was read at slot 487030573, 2.13 months after the raise.",
      "display_values": [
-      "486840817",
-      "2.12",
+      "487030573",
+      "2.13",
       "POKER"
      ],
      "url": "https://explorer.solana.com/address/J7vVwyygychfzueE6WzQsYLrvAMQCqNce5CNdjfNjk3s",
@@ -13255,10 +13251,10 @@
     {
      "id": "COPE.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840832, 1.79 months after the raise.",
+     "text": "That balance was read at slot 487030586, 1.80 months after the raise.",
      "display_values": [
-      "486840832",
-      "1.79",
+      "487030586",
+      "1.80",
       "COPE"
      ],
      "url": "https://explorer.solana.com/address/Hn9UVjz3cog1ZKT9ZNA9awJZbUKDxHniZz5qfD5QVnnN",
@@ -13390,10 +13386,10 @@
     {
      "id": "SAT.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840842, 1.59 months after the raise.",
+     "text": "That balance was read at slot 487030595, 1.60 months after the raise.",
      "display_values": [
-      "486840842",
-      "1.59",
+      "487030595",
+      "1.60",
       "SAT"
      ],
      "url": "https://explorer.solana.com/address/Ed9XYo25hmoTtyf3HE3BsTTVxBoyx78JkKM7YqKnpbk3",
@@ -13550,10 +13546,10 @@
     {
      "id": "FINAL.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840847, 1.58 months after the raise.",
+     "text": "That balance was read at slot 487030599, 1.60 months after the raise.",
      "display_values": [
-      "486840847",
-      "1.58",
+      "487030599",
+      "1.60",
       "FINAL"
      ],
      "url": "https://explorer.solana.com/address/8t3k3WqFvjUAes6QnZxrRjjvZVhUr8GhkL7HdYB7rdXr",
@@ -13590,14 +13586,14 @@
     {
      "id": "FINAL.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0072 and the pool held $12,137.42 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0058 and the pool held $10,825.12 USDC.",
      "display_values": [
-      "$0.0072",
+      "$0.0058",
       "$0.01",
-      "0.0072 USDC",
-      "$12,137.42",
-      "$12,137",
-      "$12.1K",
+      "0.0058 USDC",
+      "$10,825.12",
+      "$10,825",
+      "$10.8K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -13698,10 +13694,10 @@
     {
      "id": "MORI.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840852, 1.46 months after the raise.",
+     "text": "That balance was read at slot 487030609, 1.47 months after the raise.",
      "display_values": [
-      "486840852",
-      "1.46",
+      "487030609",
+      "1.47",
       "MORI"
      ],
      "url": "https://explorer.solana.com/address/7zSTByEHDcCHXhYmpB2AbyKdqBRd6UjD5swViR6iNYsm",
@@ -13738,14 +13734,14 @@
     {
      "id": "MORI.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0419 and the pool held $64,734.97 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0399 and the pool held $63,179.44 USDC.",
      "display_values": [
-      "$0.0419",
+      "$0.0399",
       "$0.04",
-      "0.0419 USDC",
-      "$64,734.97",
-      "$64,735",
-      "$64.7K",
+      "0.0399 USDC",
+      "$63,179.44",
+      "$63,179",
+      "$63.2K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -13855,10 +13851,10 @@
     {
      "id": "DFD.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840857, 1.10 months after the raise.",
+     "text": "That balance was read at slot 487030612, 1.12 months after the raise.",
      "display_values": [
-      "486840857",
-      "1.10",
+      "487030612",
+      "1.12",
       "DFD"
      ],
      "url": "https://explorer.solana.com/address/7rqtRF6R6ra7r1i83T1JA4CSXNUZLNUSqHqDhxSitpgV",
@@ -13912,12 +13908,12 @@
     {
      "id": "DFD.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0001 and the pool held $587.95 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0001 and the pool held $588.02 USDC.",
      "display_values": [
       "$0.0001",
       "$0.00",
       "0.0001 USDC",
-      "$587.95",
+      "$588.02",
       "$588",
       "2026-12-28",
       "28 December 2026",
@@ -14059,10 +14055,10 @@
     {
      "id": "GARDEN.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840874, 0.54 months after the raise.",
+     "text": "That balance was read at slot 487030631, 0.55 months after the raise.",
      "display_values": [
-      "486840874",
-      "0.54",
+      "487030631",
+      "0.55",
       "GARDEN"
      ],
      "url": "https://explorer.solana.com/address/CxQZpUNkyvnpK4dkrJtx2Lsu81dNwPAMvHrWpXsr1okt",
@@ -14099,14 +14095,14 @@
     {
      "id": "GARDEN.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0026 and the pool held $7,163.21 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0026 and the pool held $7,252.76 USDC.",
      "display_values": [
       "$0.0026",
       "$0.00",
       "0.0026 USDC",
-      "$7,163.21",
-      "$7,163",
-      "$7.2K",
+      "$7,252.76",
+      "$7,253",
+      "$7.3K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -14207,10 +14203,10 @@
     {
      "id": "FOLIO.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840882, 0.31 months after the raise.",
+     "text": "That balance was read at slot 487030635, 0.32 months after the raise.",
      "display_values": [
-      "486840882",
-      "0.31",
+      "487030635",
+      "0.32",
       "FOLIO"
      ],
      "url": "https://explorer.solana.com/address/CprT5GjZSUWfVRGJzmPCaU5KgCWjEqPvB3JCH61ogb4S",
@@ -14249,14 +14245,14 @@
     {
      "id": "FOLIO.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0140 and the pool held $37,371.34 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0239 and the pool held $48,844.81 USDC.",
      "display_values": [
-      "$0.0140",
-      "$0.01",
-      "0.0140 USDC",
-      "$37,371.34",
-      "$37,371",
-      "$37.4K",
+      "$0.0239",
+      "$0.02",
+      "0.0239 USDC",
+      "$48,844.81",
+      "$48,845",
+      "$48.8K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",
@@ -14342,10 +14338,10 @@
     {
      "id": "SLIK.treasury_read",
      "kind": "treasury",
-     "text": "That balance was read at slot 486840886, 0.14 months after the raise.",
+     "text": "That balance was read at slot 487030637, 0.16 months after the raise.",
      "display_values": [
-      "486840886",
-      "0.14",
+      "487030637",
+      "0.16",
       "SLIK"
      ],
      "url": "https://explorer.solana.com/address/DwUrP4GJort8tuWsE6ULuknNyw6Fd2thzXPxF2moENKp",
@@ -14384,14 +14380,14 @@
     {
      "id": "SLIK.market",
      "kind": "market",
-     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0074 and the pool held $9,401.45 USDC.",
+     "text": "At the scan of 2026-12-28 the token's price in the DAO pool was $0.0046 and the pool held $7,468.82 USDC.",
      "display_values": [
-      "$0.0074",
-      "$0.01",
-      "0.0074 USDC",
-      "$9,401.45",
-      "$9,401",
-      "$9.4K",
+      "$0.0046",
+      "$0.00",
+      "0.0046 USDC",
+      "$7,468.82",
+      "$7,469",
+      "$7.5K",
       "2026-12-28",
       "28 December 2026",
       "December 2026",

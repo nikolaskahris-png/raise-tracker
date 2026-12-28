@@ -287,9 +287,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta": {
-   "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
+   "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
    "error": null,
-   "hash": "c7a8ab9535c9f416eb8573de1e9327de33a4d4bf255b85e110b9b2dfaf34867a",
+   "hash": "470d596a3e976fd2c78520b7b4d7c493ebfce4b9d30883e06cd7becf8adc2a3a",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -298,20 +298,13 @@
       "facts": [
        "RAWR.code"
       ],
-      "text": "Which repository holds the team's code, given the filing says the code is open but no repository was found?"
+      "text": "Which repository holds the open code the team's filing describes?"
      },
      {
       "facts": [
        "RAWR-2.done"
       ],
-      "text": "What does RAWR-2 do to the treasury's money, given it is listed as passed but not decoded?"
-     },
-     {
-      "facts": [
-       "RAWR.team",
-       "RAWR.team_page"
-      ],
-      "text": "Can the team explain how Sora and Aleksandar Pavlovic relate to each other in the company's CEO role?"
+      "text": "What does the RAWR-2 proposal do to the team's funds, since it was not decoded?"
      }
     ],
     "report": [
@@ -319,19 +312,19 @@
       "facts": [
        "RAWR.raise"
       ],
-      "text": "Jurassic (RAWR) raised $200,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $15,287,173.30 and the raise completing on 2026-05-15."
+      "text": "Jurassic (RAWR) raised $200,000.00 on the MetaDAO launchpad (permissionless track), with investors committing $15,287,173.30 against a minimum of $200,000.00, completed on 2026-05-15."
      },
      {
       "facts": [
        "RAWR.treasury"
       ],
-      "text": "The DAO treasury held $150,217.99 USDC."
+      "text": "The DAO treasury held $146,217.99 USDC."
      },
      {
       "facts": [
        "RAWR.team_budget"
       ],
-      "text": "The team drew $60,000.00 through its spending limit, which is 93.8% of the $64,000.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $64,000.00 through its spending limit, which is 100.0% of the $64,000.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
@@ -341,12 +334,12 @@
      },
      {
       "facts": [
-       "RAWR.code",
        "RAWR.proposals",
        "RAWR-1.done",
-       "RAWR-2.done"
+       "RAWR-2.done",
+       "RAWR.code"
       ],
-      "text": "The team's filing says its code is open, but no repository was found; 2 proposals passed, and RAWR-1 paid 19,000.00 USDC as asked while RAWR-2's effect on money was not decoded."
+      "text": "2 proposals were launched for trading and both passed; RAWR-1 transferred 19,000.00 USDC and was done as asked, while RAWR-2 was not decoded, and the team's filing says its code is open but no repository was found."
      }
     ]
    },
@@ -355,12 +348,17 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names Aleksandar Pavlovic (CEO) and Vukan Ljubojevic (COO), while its metadao.fi company page, read on 12 December 2026, names Sora (CEO) and Vukan (COO)."
+     "text": "The team's Blockworks filing names Aleksandar Pavlovic (CEO) and Vukan Ljubojevic (COO), while the team's metadao.fi page, read on 12 December 2026, names Sora (CEO) and Vukan (COO)."
+    },
+    {
+     "part": "questions[1]",
+     "reason": "contains a URL or domain",
+     "text": "Who is the CEO of Jurassic, given that the Blockworks filing and the metadao.fi page name different people?"
     },
     {
      "part": "questions[3]",
-     "reason": "cites what the team says on its metadao.fi page without saying that the team says it (\"says\", \"stated\", \"according to\")",
-     "text": "What is the team's own list of clients and the basis for the 100+ inbound inquiries it reports?"
+     "reason": "contains a URL or domain",
+     "text": "Can the team explain how the claims on its metadao.fi company page, such as the 3,300+ waitlist sign-ups, were verified?"
     }
    ],
    "usage": {
@@ -371,15 +369,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 3373,
-    "output_tokens": 721,
+    "input_tokens": 3348,
+    "output_tokens": 738,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-12T22:41:07+00:00"
+   "written_utc": "2026-12-28T14:34:11+00:00"
   },
   "4WSZkN6p4wfqGqQSwTnvpCTnjNMdazDebYQJu14nmeta": {
    "batch_id": "msgbatch_01PrshyDMM7UXzx6EP5Hg89d",
@@ -2465,9 +2463,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01TcPFJ2BzK9VKJAk9fg2SF8",
+   "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
    "error": null,
-   "hash": "37877d0c11df9db766dbf0f4b52b21b2b9ad8d4de685453cee04f445e5b03199",
+   "hash": "2c7acccf19897adc627480a48c5ef42c277bb67b0b22844401a47a4952c7c172",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2476,20 +2474,26 @@
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "Which proposal or steps account for the team's drawn amount of $354,999.00 through its spending limit?"
+      "text": "Which spending the team made under its spending limit does the team's records explain beyond the $354,999.00 drawn?"
      },
      {
       "facts": [
-       "LASO.releases",
-       "LASO.code"
+       "LASO.team",
+       "LASO.team_page"
       ],
-      "text": "Can the team explain what the 0 GitHub releases since the raise mean for the next planned release?"
+      "text": "Who are the people behind Laso Finance beyond the names in the Blockworks filing?"
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "What does the team plan to do with the DAO treasury of $593,141.43 USDC?"
+      "text": "What is the planned use of the DAO treasury's $593,141.43 USDC?"
+     },
+     {
+      "facts": [
+       "LASO.releases"
+      ],
+      "text": "When will the team publish a GitHub release, given that 0 have been published since the raise?"
      }
     ],
     "report": [
@@ -2497,7 +2501,7 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, and the raise completed on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors committing $25,637,316.00, completing on 2026-07-04."
      },
      {
       "facts": [
@@ -2515,7 +2519,7 @@
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "The spending limit now allows $68,333.00 per month, against $50,000.00 set at launch, and the limit was last set on 30 September 2026 by a proposal that passed a market vote."
+      "text": "The spending limit now allows $68,333.00 per month, against $50,000.00 at launch, and it was last set on 30 September 2026 by a proposal that passed a market vote."
      },
      {
       "facts": [
@@ -2524,7 +2528,7 @@
        "LASO.proposals",
        "LASO-1.done"
       ],
-      "text": "Public code on GitHub (LasoFinance) shows 399 commits in the last 6 months, with the last commit on 2026-12-26, and 0 GitHub releases were published since the raise; 1 proposal was launched for trading and it passed, with no transfer in its instructions."
+      "text": "Public code on GitHub (LasoFinance) shows 408 commits in the last 6 months read, with the last commit on 2026-12-28, and 0 GitHub releases published since the raise; 1 proposal was launched, LASO-1, which passed and has no transfer in its instructions."
      }
     ]
    },
@@ -2533,12 +2537,7 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own company page on metadao.fi names no people."
-    },
-    {
-     "part": "questions[1]",
-     "reason": "contains a URL or domain",
-     "text": "Who are the team members behind Laso Finance, and can the team explain why its metadao.fi company page names no people?"
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own metadao.fi company page, read on 12 December 2026, names no people."
     }
    ],
    "usage": {
@@ -2550,28 +2549,34 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 728,
+    "output_tokens": 716,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-28T03:09:44+00:00"
+   "written_utc": "2026-12-28T14:34:11+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
-   "batch_id": "msgbatch_01SNSFpgYuAWYJFRKgUqM2ub",
+   "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
    "error": null,
-   "hash": "c685cc2606e9e834d999ec25affcf327d343a685bffb7f038f14527524f6dc05",
+   "hash": "4fe4d10e2fe6a696a13b1aca543388fa1ca166fa33ab3754c54c359c8280670f",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
+       "LOYAL-2.done"
+      ],
+      "text": "What does the token:burn instruction in LOYAL-2 do to the treasury's money?"
+     },
+     {
+      "facts": [
        "LOYAL-5.done"
       ],
-      "text": "What does the futarchy:withdraw_liquidity action in LOYAL-5 do to the treasury funds?"
+      "text": "Can the team explain what the futarchy:withdraw_liquidity instruction in LOYAL-5 did to the treasury?"
      }
     ],
     "report": [
@@ -2579,34 +2584,36 @@
       "facts": [
        "LOYAL.raise"
       ],
-      "text": "Loyal (LOYAL) raised $2,500,000.00 on the MetaDAO launchpad curated track, with investors committing $75,898,233.00 and the raise completing on 2025-10-22."
+      "text": "Loyal (LOYAL) raised $2,500,000.00 on the MetaDAO launchpad after investors committed $75,898,233.00, with the raise completing on 2025-10-22."
      },
      {
       "facts": [
-       "LOYAL.treasury"
-      ],
-      "text": "The DAO treasury held $0.09 USDC."
-     },
-     {
-      "facts": [
+       "LOYAL.treasury",
        "LOYAL.team_budget"
       ],
-      "text": "The team drew $656,035.00 through its spending limit, which is 72.9% of the $900,000.00 the launch budget allowed for the months started so far."
+      "text": "The DAO treasury held $0.09 USDC, and the team drew $656,035.00 through its spending limit, which is 72.9% of the $900,000.00 launch budget for the months started so far."
+     },
+     {
+      "facts": [
+       "LOYAL.limit_same"
+      ],
+      "text": "The spending limit allows the same monthly amount the launch budget set: $60,000.00, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
        "LOYAL.code",
        "LOYAL.releases"
       ],
-      "text": "The public GitHub code (loyal-labs) shows 2709 commits in the last 6 months read, with the last commit on 2026-12-25, and 13 GitHub releases published since the raise."
+      "text": "The public GitHub repository loyal-labs shows 2712 commits in the last 6 months, with the last commit on 2026-12-27, and 13 GitHub releases since the raise."
      },
      {
       "facts": [
        "LOYAL.proposals",
        "LOYAL-1.done",
+       "LOYAL.admin_after_vote",
        "LOYAL-4.done"
       ],
-      "text": "Of 4 proposals launched for trading, all 4 Passed; LOYAL-1 paid 1,500,000.00 USDC as asked, while the chain does not link the admin-key movement in LOYAL-4 to that proposal."
+      "text": "4 proposals were launched for trading and all 4 passed; LOYAL-1 paid 1,500,000.00 USDC as asked, while USDC moved by an admin key after a vote totalled $176,688.00 and the chain does not link it to a proposal."
      }
     ]
    },
@@ -2615,22 +2622,17 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Chris Cherniakov, Rodion Aleksandrov, Basil Tiselko and Vasiliy Kondyrev as initial members and co-founders, while the team's company page on metadao.fi names no people."
+     "text": "The team's Blockworks filing names four initial members and co-founders: Chris Cherniakov, Rodion Aleksandrov, Basil Tiselko and Vasiliy Kondyrev, while the company page on metadao.fi names no people."
     },
     {
      "part": "questions[0]",
-     "reason": "not in the cited facts: USDC",
-     "text": "Which wallet or account received the USDC transferred under LOYAL-2, and what did that instruction do to the money?"
-    },
-    {
-     "part": "questions[2]",
      "reason": "cites an admin-key movement without \"not linked\" / \"does not link\"",
-     "text": "Can the team explain who authorised the $176,688.00 of USDC moved by an admin key after a vote passed?"
+     "text": "Which wallet or account received the USDC moved by the admin key after the LOYAL-4 vote?"
     },
     {
      "part": "questions[3]",
-     "reason": "says \"change\" of a spending limit the facts give as the same monthly amount the launch budget set, with no change recorded since launch; no fact says that limit moved",
-     "text": "Can the team explain why the spending limit still allows $60,000.00 per month and whether any change to it is planned?"
+     "reason": "contains a URL or domain",
+     "text": "Who is named on the company page on metadao.fi as the team, given that it names no people?"
     }
    ],
    "usage": {
@@ -2642,14 +2644,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 3730,
-    "output_tokens": 804,
+    "output_tokens": 864,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-27T12:08:50+00:00"
+   "written_utc": "2026-12-28T14:34:11+00:00"
   },
   "MoR1whCWjcLiUqAan4GHLRcn8wK4Jktk2DyDryNmeta": {
    "batch_id": "msgbatch_01PrshyDMM7UXzx6EP5Hg89d",
@@ -2933,37 +2935,38 @@
    "written_utc": "2026-12-21T20:48:25+00:00"
   },
   "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta": {
-   "batch_id": "msgbatch_019B9RLnAbLEPMpSzhDgT2m3",
+   "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
    "error": null,
-   "hash": "839c1e53d35aeba96cefe4603ebd493ec01f3a5e5e8aa9dca919c01de000d795",
+   "hash": "590cec7b435ae16dddd788f848a03747c5c95af8530a2f6739e34e229df2e92a",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "questions": [
      {
       "facts": [
+       "UMBRA.team",
+       "UMBRA.team_page"
+      ],
+      "text": "Which people from the Blockworks filing are currently active on the team, and what roles do they hold?"
+     },
+     {
+      "facts": [
        "UMBRA-9.done"
       ],
-      "text": "What is the recipient and purpose of the 300,000.00 USDC linked to UMBRA-9 through program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz?"
+      "text": "Can the team explain the 300,000.00 USDC movement linked to program ChnryP5RcZtMvP8vvVyPGUhwCg6uDJc53vCe3sxr11Sz under UMBRA-9?"
      },
      {
       "facts": [
-       "UMBRA-11.done"
+       "UMBRA-10.done"
       ],
-      "text": "Can the team explain what the 546,890.00 UMBRA requested by UMBRA-11 is for and where that token transfer was recorded?"
-     },
-     {
-      "facts": [
-       "UMBRA.limit_now"
-      ],
-      "text": "Who approved the spending limit change of 27 October 2026 that set the limit at $150,000.00 per month?"
+      "text": "What does the damm-v2 instruction in UMBRA-10 do, and where is it documented?"
      },
      {
       "facts": [
        "UMBRA.releases",
        "UMBRA.code"
       ],
-      "text": "When will GitHub releases be published for the umbra-defi repositories after the raise?"
+      "text": "When will the team publish GitHub releases for umbra-defi, given that 0 releases were published since the raise?"
      }
     ],
     "report": [
@@ -2977,20 +2980,20 @@
       "facts": [
        "UMBRA.treasury"
       ],
-      "text": "The DAO treasury held $589,408.41 USDC."
+      "text": "The DAO treasury held $489,408.41 USDC."
      },
      {
       "facts": [
        "UMBRA.team_budget"
       ],
-      "text": "The team drew $1,363,531.00 through its spending limit, which is 266.6% of the $511,365.00 the launch budget allowed for the months started so far."
+      "text": "The team drew $1,463,531.00 through its spending limit, which is 286.2% of the $511,365.00 the launch budget allowed for the months started so far."
      },
      {
       "facts": [
        "UMBRA.code",
        "UMBRA.releases"
       ],
-      "text": "The public GitHub repository umbra-defi shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases published since the raise."
+      "text": "The GitHub repository umbra-defi shows 3 commits in the last 6 months, with the last commit on 2026-11-20, and 0 GitHub releases published since the raise."
      },
      {
       "facts": [
@@ -2999,9 +3002,9 @@
        "UMBRA-2.done",
        "UMBRA-7.done",
        "UMBRA-14.done",
-       "UMBRA-4.done"
+       "UMBRA.admin_after_vote"
       ],
-      "text": "Of 11 proposals launched for trading, 9 Passed and 2 Failed; UMBRA-1, UMBRA-2, UMBRA-7 and UMBRA-14 were paid as asked, while UMBRA-4 had an admin-key movement that the chain does not link to it."
+      "text": "Of 11 proposals launched for trading, 9 Passed and 2 Failed, and UMBRA-1, UMBRA-2, UMBRA-7 and UMBRA-14 were paid as asked, while USDC moved by an admin key after a vote passed totalled $250,000.00 and the chain does not link these movements to a proposal."
      }
     ]
    },
@@ -3010,12 +3013,12 @@
     {
      "part": "report[3]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's own company page on metadao.fi, read on 12 December 2026, names no people."
+     "text": "The Blockworks filing names 10 people, including Krutarth Shah (CEO / Co-Founder) and Calisto Abel (CTO / Co-Founder), while the team's company page on metadao.fi names no people."
     },
     {
-     "part": "questions[0]",
+     "part": "questions[3]",
      "reason": "cites an admin-key movement without \"not linked\" / \"does not link\"",
-     "text": "Which specific proposals or approvals authorised the $250,000.00 of USDC moved by an admin key after a vote passed?"
+     "text": "Who approved the admin-key USDC movements of $250,000.00 that followed a passed vote?"
     }
    ],
    "usage": {
@@ -3027,14 +3030,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 5344,
-    "output_tokens": 959,
+    "output_tokens": 946,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-22T13:01:51+00:00"
+   "written_utc": "2026-12-28T14:34:11+00:00"
   },
   "RNGRtJMbCveqCp7AC6U95KmrdKecFckaJZiWbPGmeta": {
    "batch_id": "msgbatch_01Efesxohjx8nD69PUWnHqPr",
@@ -3556,17 +3559,18 @@
    "written_utc": "2026-12-12T12:41:09+00:00"
   },
   "7GjDNRzY-1": {
-   "batch_id": "msgbatch_01HxsbM8deYnc82jKfs1mZUm",
+   "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
    "error": null,
-   "hash": "8a3549141c0ba368d203e5694f56fce60a493316cd4f39523a22f296a4faca2b",
+   "hash": "9fb425c9993df24205993114047144e95100f01407920bc1f99a777d3cb43588",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
     "line": {
      "facts": [
-      "7GjDNRzY-1.ask"
+      "7GjDNRzY-1.ask",
+      "7GjDNRzY-1.state"
      ],
-     "text": "If 7GjDNRzY-1 passes, it transfers 6.33 USDC from the DAO to the owner HeivpfCmDQ2xa4A4Nt4uGkimy5mzogDgfi4XrnEDrqdY."
+     "text": "Proposal 7GjDNRzY-1 asks to transfer 6.33 USDC from the DAO F3APFzjG4ekCohguP7emX2pEwE3CoVQR9s8zwNYfZq4R if it passes."
     },
     "memo_quote": null
    },
@@ -3580,15 +3584,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 1443,
-    "output_tokens": 124,
+    "input_tokens": 1362,
+    "output_tokens": 137,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-25T12:32:37+00:00"
+   "written_utc": "2026-12-28T14:34:11+00:00"
   },
   "8HW2EN4e-4": {
    "batch_id": "msgbatch_011rMDZePmdeZD5sdVN1Etba",
