@@ -2456,9 +2456,9 @@
    "written_utc": "2026-12-12T22:41:07+00:00"
   },
   "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": {
-   "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
+   "batch_id": "msgbatch_012M2krDAR4TMsE6poErpyGb",
    "error": null,
-   "hash": "2c7acccf19897adc627480a48c5ef42c277bb67b0b22844401a47a4952c7c172",
+   "hash": "f9a360c3716987dcb6cfd98e8612be9357b239ef59b8db21863e34a7c878793f",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -2467,26 +2467,19 @@
       "facts": [
        "LASO.team_budget"
       ],
-      "text": "Which spending the team made under its spending limit does the team's records explain beyond the $354,999.00 drawn?"
+      "text": "Which proposal or item explains the drawn amount of $354,999.00 against the launch budget?"
      },
      {
       "facts": [
-       "LASO.team",
-       "LASO.team_page"
+       "LASO.team_budget"
       ],
-      "text": "Who are the people behind Laso Finance beyond the names in the Blockworks filing?"
+      "text": "Can the team explain how the 118.3% draw relates to the months started so far?"
      },
      {
       "facts": [
-       "LASO.treasury"
+       "LASO-1.done"
       ],
-      "text": "What is the planned use of the DAO treasury's $593,141.43 USDC?"
-     },
-     {
-      "facts": [
-       "LASO.releases"
-      ],
-      "text": "When will the team publish a GitHub release, given that 0 have been published since the raise?"
+      "text": "What does the instruction set for LASO-1 cover, given it contains no transfer?"
      }
     ],
     "report": [
@@ -2494,13 +2487,13 @@
       "facts": [
        "LASO.raise"
       ],
-      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors committing $25,637,316.00, completing on 2026-07-04."
+      "text": "Laso Finance (LASO) raised $1,000,000.00 on the MetaDAO launchpad (curated track) from investors who committed $25,637,316.00, with the raise completed on 2026-07-04."
      },
      {
       "facts": [
        "LASO.treasury"
       ],
-      "text": "The DAO treasury held $593,141.43 USDC."
+      "text": "The DAO treasury held $593,420.73 USDC."
      },
      {
       "facts": [
@@ -2512,7 +2505,7 @@
       "facts": [
        "LASO.limit_now"
       ],
-      "text": "The spending limit now allows $68,333.00 per month, against $50,000.00 at launch, and it was last set on 30 September 2026 by a proposal that passed a market vote."
+      "text": "The spending limit now allows $68,333.00 per month, and the limit was last set on 30 September 2026 by a proposal that passed a market vote; at launch the budget was set to $50,000.00."
      },
      {
       "facts": [
@@ -2521,7 +2514,7 @@
        "LASO.proposals",
        "LASO-1.done"
       ],
-      "text": "Public code on GitHub (LasoFinance) shows 408 commits in the last 6 months read, with the last commit on 2026-12-28, and 0 GitHub releases published since the raise; 1 proposal was launched, LASO-1, which passed and has no transfer in its instructions."
+      "text": "Public code on GitHub (LasoFinance) shows 408 commits in the last 6 months, with the last commit on 2026-12-28, and 0 GitHub releases published since the raise; 1 proposal was launched for trading and it passed, with LASO-1 having no transfer in its instructions."
      }
     ]
    },
@@ -2530,7 +2523,17 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's own metadao.fi company page, read on 12 December 2026, names no people."
+     "text": "The team's own Blockworks filing names Hunter Monk (Founder) and Daniel Kelly (Marketing and UX), while the team's company page on metadao.fi, read on 12 December 2026, names no people."
+    },
+    {
+     "part": "questions[2]",
+     "reason": "contains a URL or domain",
+     "text": "Who are the people named on the team page at metadao.fi, given it names no people?"
+    },
+    {
+     "part": "questions[3]",
+     "reason": "asks about \"roadmap\", which no fact it cites mentions",
+     "text": "What roadmap is planned for the GitHub repositories given there were 0 releases since the raise?"
     }
    ],
    "usage": {
@@ -2542,14 +2545,14 @@
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
     "input_tokens": 2873,
-    "output_tokens": 716,
+    "output_tokens": 770,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-28T14:34:11+00:00"
+   "written_utc": "2026-12-29T05:01:32+00:00"
   },
   "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": {
    "batch_id": "msgbatch_01BDRm5bPeEv77MSMA5cwfAE",
