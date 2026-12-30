@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-29T19:25:09.555Z
+# Treasury report — 2026-12-30T03:49:13.888Z
 
-Read raises.json sha256: 9430d0b6c35783e9cd689a020dc8d5d5e21c727e666c73a84fc223a04df06808, from the scan at slot 487504355
+Read raises.json sha256: 4890895d48b18edc2e9d6c8cf92a2f19f5ba803962f4cde547b6ff46117a4250, from the scan at slot 487644013
 
-Treasuries: 34 of 37. RPC calls: 7069.
+Treasuries: 34 of 37. RPC calls: 6817.
 Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 202 (decode errors: 0)
@@ -37,7 +37,7 @@ Futarchy proposals indexed: 202 (decode errors: 0)
 - PAYS: drew 279500 over 15 period(s) of 33500/month at launch (allowed 502500); limit now ? ; changed: unknown (by 2026-06-21T23:44:42.000Z|wwYEQmcqQWmvCszMZABUDYmHdZULo7g5vJuzAC4o6TYcCCoARMpfwH85Xuh4JKJ77WN3FuNT4nDtkhzWWTcx8FQ|admin|removed|| 2026-07-29T22:23:26.000Z|5zmDF9Yp1UPstbgYk7ZrDqWW2F7kBQ9n6qLz8WC2UjHzphCcLPP9ooc3f4MeovsgE4SwjwVxt28mx5s8Qz4SaamS|admin|set|11500.000000|Month 2026-09-01T22:32:29.000Z|65mghNNUj74uP886PHiazrELTv3pmMLiprBe4X8oCwWFFxQ4236PXHkEHQzjkSbvSjqiUHhhbXEdvBAauGkeT8EM|admin|removed||); largest 30-day draw 67000
 - SOLO: drew 1300000 over 14 period(s) of 100000/month at launch (allowed 1400000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
 - RNGR: drew 500000 over 12 period(s) of 250000/month at launch (allowed 3000000); limit now 250000.00 Month; changed: no; largest 30-day draw 250000
-- FUTARDIO: drew 450 over 10 period(s) of 2500/month at launch (allowed 25000); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
+- FUTARDIO: drew 450 over 11 period(s) of 2500/month at launch (allowed 27500); limit now 50.00 Month; changed: yes (by 2026-03-08T19:32:52.000Z|254ygGTyVHRrEJYK7kjWohQYYZFeU3oB5cUorSsysjv6XUXgfbswtJqHyCkUZkeY6NcTsF1vHYPX4ZXfZWfEFrYW|admin|set|50.000000|Month); largest 30-day draw 100
 - SUPER: drew 39998 over 10 period(s) of 5000/month at launch (allowed 50000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - P2P: drew 1750000 over 10 period(s) of 175000/month at launch (allowed 1750000); limit now 175000.00 Month; changed: no; largest 30-day draw 350000
 - RAWR: drew 64000 over 8 period(s) of 8000/month at launch (allowed 64000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
