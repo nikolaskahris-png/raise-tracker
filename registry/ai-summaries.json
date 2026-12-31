@@ -3232,9 +3232,9 @@
    "written_utc": "2026-12-24T03:34:22+00:00"
   },
   "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta": {
-   "batch_id": "msgbatch_01MJ3yQ9QJKfwZaq8s5DDBUz",
+   "batch_id": "msgbatch_01K9zG2yGzcUTfvY78U9XtCZ",
    "error": null,
-   "hash": "fe00c447a711f637c5f6d9a17f9a3cef28768ac30eccf7dbe70f29ca5bddc396",
+   "hash": "8494df9db13983b67f2e1fc59f0a8bea9baab7923f7c096d9d1b7794ce96d1f3",
    "model": "claude-haiku-5-5",
    "model_name": "Claude Haiku 5.5",
    "output": {
@@ -3243,25 +3243,25 @@
       "facts": [
        "SOLO-5.done"
       ],
-      "text": "Can the team explain what the instruction of damm-v2 in SOLO-5 does with money?"
+      "text": "What were the instructions of SOLO-5 (damm-v2) that could not be decoded from the program's source?"
+     },
+     {
+      "facts": [
+       "SOLO.team_says"
+      ],
+      "text": "What does the team say about the Solana programs audit it names on its company page?"
+     },
+     {
+      "facts": [
+       "SOLO.releases"
+      ],
+      "text": "Can the team explain why no GitHub releases were published since the raise?"
      },
      {
       "facts": [
        "SOLO-6.done"
       ],
-      "text": "Can the team explain what the instructions of system and token:set_authority in SOLO-6 do with money?"
-     },
-     {
-      "facts": [
-       "SOLO-1.done"
-      ],
-      "text": "How is the 150,000.00 USDC transfer under SOLO-1 described in its paid-as-asked record?"
-     },
-     {
-      "facts": [
-       "SOLO.team"
-      ],
-      "text": "Who is the team member listed in the Blockworks filing as Head of Growth?"
+      "text": "What were the instructions behind SOLO-6 that the program's source does not identify?"
      }
     ],
     "report": [
@@ -3269,13 +3269,13 @@
       "facts": [
        "SOLO.raise"
       ],
-      "text": "Solomon (SOLO) raised $8,000,000.00 on the MetaDAO launchpad (curated track), with investors committing $102,932,673.08 against a $2,000,000.00 minimum, and the raise completed on 2025-11-18."
+      "text": "Solomon (SOLO) raised $8,000,000.00 on the MetaDAO launchpad (curated track) against a $2,000,000.00 minimum, with investors committing $102,932,673.08, and the raise completed on 2025-11-18."
      },
      {
       "facts": [
        "SOLO.treasury"
       ],
-      "text": "The DAO treasury held $0.05 USDC."
+      "text": "The DAO treasury held $100,000.05 USDC."
      },
      {
       "facts": [
@@ -3287,7 +3287,7 @@
       "facts": [
        "SOLO.limit_same"
       ],
-      "text": "The spending limit allows the same monthly amount the launch budget set, $100,000.00, and no change to the limit has been recorded since launch."
+      "text": "The spending limit allows $100,000.00 a month, the same monthly amount the launch budget set, and no change to the limit has been recorded since launch."
      },
      {
       "facts": [
@@ -3295,7 +3295,7 @@
        "SOLO.releases",
        "SOLO.proposals"
       ],
-      "text": "Public GitHub code under SolomonLabs shows 30 commits in the last 6 months read, with the last commit on 2026-09-18, and 0 GitHub releases published since the raise; 5 proposals were launched and all 5 Passed."
+      "text": "Public GitHub code under SolomonLabs shows 30 commits in the last 6 months read, with the last commit on 2026-09-18, and 0 GitHub releases since the raise; 5 proposals launched for trading all Passed."
      }
     ]
    },
@@ -3304,12 +3304,17 @@
     {
      "part": "report[4]",
      "reason": "contains a URL or domain",
-     "text": "The team's Blockworks filing names Hamza Choudhry (CEO), Joshua Richardson (CTO), Stephen Ptucha (Head of Growth) and Cobus Pietersen (Director), while the team's metadao.fi company page, read on 12 December 2026, names no people."
+     "text": "The Blockworks filing names Hamza Choudhry (CEO), Joshua Richardson (CTO), Stephen Ptucha (Head of Growth) and Cobus Pietersen (Director), while the team's metadao.fi company page, read on 12 December 2026, names no people."
+    },
+    {
+     "part": "report[6]",
+     "reason": "more than 6 sentences",
+     "text": "SOLO-1 transferred 150,000.00 USDC and SOLO-2 transferred 1,000,000.00 USDC, both paid as asked, while SOLO-4 transferred 4,500,000.00 USDC and was also paid as asked; SOLO-5 and SOLO-6 instructions were not decoded."
     },
     {
      "part": "questions[0]",
      "reason": "contains a URL or domain",
-     "text": "Which audit covers the Solana programs named in the team's metadao.fi company page?"
+     "text": "Which people are named on the team's metadao.fi company page, given that it names no people?"
     }
    ],
    "usage": {
@@ -3320,15 +3325,15 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "global",
-    "input_tokens": 4028,
-    "output_tokens": 787,
+    "input_tokens": 4041,
+    "output_tokens": 970,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
     "service_tier": "batch",
     "speed": "standard"
    },
-   "written_utc": "2026-12-13T20:17:50+00:00"
+   "written_utc": "2026-12-31T19:22:24+00:00"
   },
   "ZKFHiLAfAFMTcDAuCtjNW54VzpERvoe7PBF9mYgmeta": {
    "batch_id": "msgbatch_013RzVBWjY8XTpvHrTdT1c7E",

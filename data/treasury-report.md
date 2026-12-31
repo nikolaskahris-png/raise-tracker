@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-31T13:23:46.937Z
+# Treasury report — 2026-12-31T19:20:16.154Z
 
-Read raises.json sha256: c3ac1e828655dc18d953f1906af30cbd6291d7fa0794789f0bea183522d8b986, from the scan at slot 488203036
+Read raises.json sha256: b7a4528813031f54ec8de10f033f78c64de9284fff4a121ec2058d3ecd407738, from the scan at slot 488301882
 
-Treasuries: 34 of 37. RPC calls: 6964.
+Treasuries: 34 of 37. RPC calls: 6772.
 Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 203 (decode errors: 0)
@@ -73,7 +73,7 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
-- squads:VaultTransactionExecute: 72
+- squads:VaultTransactionExecute: 73
 - spl_token:GetAccountDataSize: 62
 - spl_token:InitializeImmutableOwner: 62
 - futarchy:InitializeDao: 34
