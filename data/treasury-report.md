@@ -1,15 +1,15 @@
-# Treasury report — 2027-01-01T04:06:01.757Z
+# Treasury report — 2027-01-01T14:04:10.247Z
 
-Read raises.json sha256: 42cb047fdf1c94be8f4f7ccc647251c91dd68fb4316af46f93c1f08c8d8bf3e5, from the scan at slot 488447785
+Read raises.json sha256: 33fc36a323303f0b5483974ba4b9a42050f97075df8ab6c74ef3bad820fd2a4f, from the scan at slot 488612308
 
-Treasuries: 34 of 37. RPC calls: 7076.
-Reconciled (history sums exactly to today's balance): 34/34
+Treasuries: 33 of 37. RPC calls: 6803.
+Reconciled (history sums exactly to today's balance): 33/33
 
 Futarchy proposals indexed: 203 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 10296495
-- market_approved (linked proposal Passed): 12496168
+- team_budget: 10295162
+- market_approved (linked proposal Passed): 12489501
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
 - admin_vote_no_finalize (admin key; a Passed proposal whose FinalizeProposal was not found): 0
@@ -60,7 +60,6 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - SAT: drew 32000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - MORI: drew 80000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
-- DFD: drew 1333 over 2 period(s) of 1333/month at launch (allowed 2666); limit now 1333.00 Month; changed: no; largest 30-day draw 1333
 - GARDEN: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - FOLIO: drew 0 over 1 period(s) of 25000/month at launch (allowed 25000); limit now 25000.00 Month; changed: no; largest 30-day draw 0
 - SLIK: drew 0 over 1 period(s) of 2000/month at launch (allowed 2000); limit now 2000.00 Month; changed: no; largest 30-day draw 0
@@ -120,7 +119,8 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - LBUZKhRx:AddLiquidityOneSidePrecise2: 1
 - futarchy:SpotSwap: 1
 
-## Problems: 3
+## Problems: 4
 - BASKET: treasury USDC account mismatch (account CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje now owned by 88vFujujBVAeTQKF9qKQohfnfmeh2mngawvgoNfGMVyC, holds 0.000000 USDC; owner changed 2026-12-22T14:37:00.000Z in 2PnWDDPagwVoUPC1sNXpr7CBy21ifcNes2bXpGEybSWT4pm8ktL7gMasnKZ9N6jZ4sY5fnEXTrLmu2awspidpaVP via VaultTransactionExecute+WithdrawLiquidity+RemoveAllLiquidity+ClaimPositionFee)
 - ACCRUE: treasury USDC account mismatch (account HWiQ29jqE9VqsjAX4DCJawH8idz7bewbCLJbicEEo9Dg now owned by BVZJTpa7bJRbEzdBM2M2T4ZqZyoHbntHBVjgrNyYS9Ss, holds 0.000000 USDC; owner changed 2026-11-12T20:34:03.000Z in 4TfVvyzwC9CdPkDmNyUMnfDo2EGSovmtjdMAPTPd2bzbVBqgv1K3eGReKEBBdkJNCqp6NmddJZ6meyLuFdogHreL via VaultTransactionExecute+WithdrawLiquidity)
 - TSET: treasury USDC account mismatch (account G9LEB5YfRkvV65BVo3ykqyRrvejAvTEP59P4SgEPLmfS now owned by F55oyPK49nBhXJX1XR3iKasbfHLc2sqcCeLhypqU2ZqQ, holds 0.000000 USDC; owner changed 2026-11-12T20:34:01.000Z in 51Ud4HUjvmBdiMB1HeDp4qxp9L7UarCz9JDS4oBuA5mMeioaRNP6Bqmce3BXufC42CWKTwqeUBV3Tr6m2gurn25k via VaultTransactionExecute+WithdrawLiquidity)
+- DFD: terminated

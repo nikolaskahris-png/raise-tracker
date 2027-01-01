@@ -1,0 +1,25 @@
+{
+ "batch_id": "msgbatch_018XHSidrGrS2Nyti9fyGtM6",
+ "collected_utc": "2027-01-01T14:05:46+00:00",
+ "created_utc": "2027-01-01T14:04:15+00:00",
+ "hashes": {
+  "c_6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta": "16df454714c8b8b0966444703550ba21f9c9e7af54248a8cb8bad2d17be73ecf",
+  "c_BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta": "b243b2147bae98c6b8b3cc7d06a190394683cc459e966a0652781a3309232d09",
+  "c_GKLX8mz6fyNcHxVjgaWzd543EqAi1asDGtWetK3Zmeta": "e6a7aa09676a12bef5c833b8f0945aee5335adc2c0515ce9f538bf70e95daa2b",
+  "c_LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta": "164d245d9b775ef6686a0a6ef70cc9b52ad686708804b29ba45472900e77e8e9",
+  "c_LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta": "1605399ba3f71f7b869b816cead1b0bfabc76779e2f40bbf16124824d48d15ab",
+  "c_P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta": "6cea2aec6fa3436c95fa79d5bad63b7effda1aa48eee9036a5755b4b8def8f0d",
+  "c_SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta": "c5dc6e322ab38f6abf3efe21a0bc076254de5a9dc04fe5e9984bded8f3a447b3",
+  "c_syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta": "6ae32f15ea68765ba8880f8ce74ae8555086ce904ba02fc2af60d83edc39393a",
+  "p_DFD-5": "f7530ce10ae8630038d4d90f6120587905620c6a4047746bf38b787c4430a617",
+  "p_GANG-1": "dde26499a1d2514e814702bb36a913383c92687f5075dd78019b04bfca3fd407"
+ },
+ "kind": "ai-summaries",
+ "status": "collected",
+ "usage": {
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 28795,
+  "output_tokens": 6208
+ }
+}
