@@ -1,8 +1,8 @@
-# Treasury report — 2026-12-31T19:20:16.154Z
+# Treasury report — 2027-01-01T04:06:01.757Z
 
-Read raises.json sha256: b7a4528813031f54ec8de10f033f78c64de9284fff4a121ec2058d3ecd407738, from the scan at slot 488301882
+Read raises.json sha256: 42cb047fdf1c94be8f4f7ccc647251c91dd68fb4316af46f93c1f08c8d8bf3e5, from the scan at slot 488447785
 
-Treasuries: 34 of 37. RPC calls: 6772.
+Treasuries: 34 of 37. RPC calls: 7076.
 Reconciled (history sums exactly to today's balance): 34/34
 
 Futarchy proposals indexed: 203 (decode errors: 0)
@@ -43,7 +43,7 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - RAWR: drew 64000 over 8 period(s) of 8000/month at launch (allowed 64000); limit now 8000.00 Month; changed: no; largest 30-day draw 16000
 - GSIM: drew 32200 over 7 period(s) of 4600/month at launch (allowed 32200); limit now 4600.00 Month; changed: no; largest 30-day draw 9200
 - ARL: drew 8000 over 7 period(s) of 1650/month at launch (allowed 11550); limit now 1650.00 Month; changed: no; largest 30-day draw 3300
-- LASO: drew 423332 over 6 period(s) of 50000/month at launch (allowed 300000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
+- LASO: drew 423332 over 7 period(s) of 50000/month at launch (allowed 350000); limit now 68333.00 Month; changed: yes (by 2026-09-30T00:09:57.000Z|22nFERVAHMbRSGpD7Y6XQoNP7zccCzieeBes61kedaYGfVQKZQ9StNEoQTBB4JVsqNK46mcHWHqpPMaR6yaMhLbG|proposal|set|68333.000000|Month); largest 30-day draw 136666
 - CRED: drew 1250000 over 6 period(s) of 250000/month at launch (allowed 1500000); limit now 250000.00 Month; changed: no; largest 30-day draw 500000
 - CARS: drew 220000 over 6 period(s) of 40000/month at launch (allowed 240000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
 - ORDR: drew 90000 over 6 period(s) of 15000/month at launch (allowed 90000); limit now 15000.00 Month; changed: no; largest 30-day draw 30000
