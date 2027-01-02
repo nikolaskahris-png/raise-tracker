@@ -1,15 +1,15 @@
-# Treasury report — 2027-01-01T14:04:10.247Z
+# Treasury report — 2027-01-02T04:53:11.442Z
 
-Read raises.json sha256: 33fc36a323303f0b5483974ba4b9a42050f97075df8ab6c74ef3bad820fd2a4f, from the scan at slot 488612308
+Read raises.json sha256: 16d9f0e3b44ff3499d44a45898b822c90da0cd8ed001a1cbb6a32592b3d7fcde, from the scan at slot 488766396
 
-Treasuries: 33 of 37. RPC calls: 6803.
-Reconciled (history sums exactly to today's balance): 33/33
+Treasuries: 34 of 37. RPC calls: 116640.
+Reconciled (history sums exactly to today's balance): 34/34
 
-Futarchy proposals indexed: 203 (decode errors: 0)
+Futarchy proposals indexed: 204 (decode errors: 0)
 
 ## Outflows, all treasuries (USD)
-- team_budget: 10295162
-- market_approved (linked proposal Passed): 12489501
+- team_budget: 10346495
+- market_approved (linked proposal Passed): 12496168
 - admin_after_vote (admin key; a proposal on this DAO finalized as Passed in the 60 days before): 6038457
 - admin_vote_passed_after (admin key; a proposal enqueued before the movement finalized as Passed after it): 0
 - admin_vote_no_finalize (admin key; a Passed proposal whose FinalizeProposal was not found): 0
@@ -30,7 +30,7 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - 2026-05-26T22:00:25.000Z FUTARDIO -1000.000000 USDC to 3gXzFVWE2J4Pcy5yDy7LY2yomiyB6P1ZfxmwF8QKf3b9 — class admin_after_vote, proposal #4 E5AEP2hCTfYVq4Rnc1TKZjTauSSEYFFBr8g49ktoN3pU finalized 2026-05-14T20:17:00.000Z (5mmQmQnQVKXy1EJ297ckjDsWTFfL7WosVgBeBEFVQrFMiMtLP52ZMDZRju96FYqpGMszcU9rkJLbTqLbup2SoY7q) — admin_approved by A4THR6vJ6LWJ75681gfRrDhgRfxHbxhjdJV9Bz5v97GK CWGawadYU8CzRVBecnJymNw97H7E3ndDinV5sMzesgY2 EP3SoC2SvR3d4c2eXVBvhEMWSr2j3YtoCY3UMiQV7BPD proposal=D97syiUw2JZy1j83FZBB4arhWhT33jXvSWH6ZaNymuFS
 
 ## Team budget
-- UMBRA: drew 1463531 over 15 period(s) of 34091/month at launch (allowed 511365); limit now 150000.00 Month; changed: yes (by 2026-01-21T01:07:52.000Z|46p752ga7Gu1sdib1jQsAoZ5YGReUo3menhDWxWHvwoUCFagJeSguGbdHVg3ki1KeMZZdKN3vftNZMoSPWKkTjkd|admin|set|100000.000000|Month 2026-10-27T16:48:26.000Z|4CbDxocathyhoRAm1wFiU2TGTH7fRkvDYrHHVUmYnRrcHCVm3Ygp96msaZC7TNitGQTuKVCviqdVzAE3Pxy6mKjB|proposal|set|150000.000000|Month); largest 30-day draw 249900
+- UMBRA: drew 1513531 over 15 period(s) of 34091/month at launch (allowed 511365); limit now 150000.00 Month; changed: yes (by 2026-01-21T01:07:52.000Z|46p752ga7Gu1sdib1jQsAoZ5YGReUo3menhDWxWHvwoUCFagJeSguGbdHVg3ki1KeMZZdKN3vftNZMoSPWKkTjkd|admin|set|100000.000000|Month 2026-10-27T16:48:26.000Z|4CbDxocathyhoRAm1wFiU2TGTH7fRkvDYrHHVUmYnRrcHCVm3Ygp96msaZC7TNitGQTuKVCviqdVzAE3Pxy6mKjB|proposal|set|150000.000000|Month); largest 30-day draw 249900
 - AVICI: drew 1400000 over 15 period(s) of 100000/month at launch (allowed 1500000); limit now 100000.00 Month; changed: no; largest 30-day draw 200000
 - LOYAL: drew 656035 over 15 period(s) of 60000/month at launch (allowed 900000); limit now 60000.00 Month; changed: no; largest 30-day draw 120000
 - ZKFG: drew 400000 over 15 period(s) of 50000/month at launch (allowed 750000); limit now ? ; changed: unknown (by 2026-02-24T20:00:54.000Z|3fBHz3BFjs1Mp3SKPq846XH4wiFr3SC14K7k8FKn3UK1RnwJyQs6K8vEDhSx7yz7vfU8726ARcVxYJ4qy1jYDJoj|admin|set|50000.000000|Month 2026-06-23T00:46:09.000Z|3f9gjjy5DhRPZvhSd35932BTBeKrqtKgdcBsQyzx9wEH3Q3B1LxCF9EjfwKTSTHHkWUmfpKejo1dkCBaGBcvvh52|admin|removed||); largest 30-day draw 100000
@@ -60,6 +60,7 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - SAT: drew 32000 over 2 period(s) of 16000/month at launch (allowed 32000); limit now 16000.00 Month; changed: no; largest 30-day draw 16000
 - FINAL: drew 10000 over 2 period(s) of 5000/month at launch (allowed 10000); limit now 5000.00 Month; changed: no; largest 30-day draw 10000
 - MORI: drew 80000 over 2 period(s) of 40000/month at launch (allowed 80000); limit now 40000.00 Month; changed: no; largest 30-day draw 80000
+- DFD: drew 1333 over 2 period(s) of 1333/month at launch (allowed 2666); limit now ? ; changed: unknown (by 2027-01-01T07:33:00.000Z|5QbFpbbes7xAHMUdkniGr1vLBFYnRArLnarxqcv2QTGwiu77fg3cdwXn9rrgHKQxmtw4DZRijekYJwRuCnv8CSa2|proposal|removed||); largest 30-day draw 1333
 - GARDEN: drew 5000 over 1 period(s) of 5000/month at launch (allowed 5000); limit now 5000.00 Month; changed: no; largest 30-day draw 5000
 - FOLIO: drew 0 over 1 period(s) of 25000/month at launch (allowed 25000); limit now 25000.00 Month; changed: no; largest 30-day draw 0
 - SLIK: drew 0 over 1 period(s) of 2000/month at launch (allowed 2000); limit now 2000.00 Month; changed: no; largest 30-day draw 0
@@ -68,7 +69,7 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - 2026-04-15T23:59:57.000Z FUTARDIO -2976.000000 USDC to D4L2F4U9ZLza7BbaRQEEBnNSBpTSfxHRNo8epCsUjGT1 — squads:BatchExecuteTransaction LBUZKhRx:AddLiquidityOneSidePrecise2 spl_token:TransferChecked
 
 ## Instruction names seen on treasury movements (for review)
-- squads:SpendingLimitUse: 372
+- squads:SpendingLimitUse: 373
 - spl_token:TransferChecked: 165
 - spl_token:Transfer: 102
 - spl_token:InitializeAccount3: 80
@@ -119,8 +120,7 @@ Futarchy proposals indexed: 203 (decode errors: 0)
 - LBUZKhRx:AddLiquidityOneSidePrecise2: 1
 - futarchy:SpotSwap: 1
 
-## Problems: 4
+## Problems: 3
 - BASKET: treasury USDC account mismatch (account CBRU89Jx4EqfF4m3fdiLkiYAWPVWmCN5t3yvSWwCzFje now owned by 88vFujujBVAeTQKF9qKQohfnfmeh2mngawvgoNfGMVyC, holds 0.000000 USDC; owner changed 2026-12-22T14:37:00.000Z in 2PnWDDPagwVoUPC1sNXpr7CBy21ifcNes2bXpGEybSWT4pm8ktL7gMasnKZ9N6jZ4sY5fnEXTrLmu2awspidpaVP via VaultTransactionExecute+WithdrawLiquidity+RemoveAllLiquidity+ClaimPositionFee)
 - ACCRUE: treasury USDC account mismatch (account HWiQ29jqE9VqsjAX4DCJawH8idz7bewbCLJbicEEo9Dg now owned by BVZJTpa7bJRbEzdBM2M2T4ZqZyoHbntHBVjgrNyYS9Ss, holds 0.000000 USDC; owner changed 2026-11-12T20:34:03.000Z in 4TfVvyzwC9CdPkDmNyUMnfDo2EGSovmtjdMAPTPd2bzbVBqgv1K3eGReKEBBdkJNCqp6NmddJZ6meyLuFdogHreL via VaultTransactionExecute+WithdrawLiquidity)
 - TSET: treasury USDC account mismatch (account G9LEB5YfRkvV65BVo3ykqyRrvejAvTEP59P4SgEPLmfS now owned by F55oyPK49nBhXJX1XR3iKasbfHLc2sqcCeLhypqU2ZqQ, holds 0.000000 USDC; owner changed 2026-11-12T20:34:01.000Z in 51Ud4HUjvmBdiMB1HeDp4qxp9L7UarCz9JDS4oBuA5mMeioaRNP6Bqmce3BXufC42CWKTwqeUBV3Tr6m2gurn25k via VaultTransactionExecute+WithdrawLiquidity)
-- DFD: terminated
